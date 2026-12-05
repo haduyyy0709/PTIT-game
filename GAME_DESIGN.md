@@ -30,7 +30,7 @@
 - **Hội trường A2:** 3 tầng kể cả tầng trệt. Tầng trệt là hầm xe. Hai tầng trên có lối nối sang tháp A2; trên khối thô mới là dấu hiệu nhìn thấy, chưa đi được.
 - **Tạm, chưa chốt:** P Coffee là ki-ốt riêng, đang đặt phía tây Hội trường A2. Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu. Cả hai có nhãn "(tạm)".
 - **Cổng chính:** hình theo ảnh ngoại thất — biển rộng trên hai trụ màu be, nhà bảo vệ bên trái (nhìn từ đường vào), hàng rào bên phải. Kích thước mét vẫn là **ước lượng** (lỗ rộng 12 m).
-- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám. Lối vào có hai cột tròn, bậc ngoài trời ở giữa, và biển chữ "SAMSUNG LAB" với "FPT Telecom Lab" bên trái cửa. Chữ là dạng khối đơn giản, không chép file logo. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
+- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám. Lối vào có bốn cột tròn, bậc ngoài trời ở giữa, hai cờ khối đơn giản hai bên bậc, và biển chữ "A2" trên cánh trái. Ảnh mới hơn này thay cho ảnh cận trước (hai cột và biển lab). Chữ và cờ là khối đơn giản, không chép logo hay họa tiết. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
 
 ## Phong cách hình ảnh
 

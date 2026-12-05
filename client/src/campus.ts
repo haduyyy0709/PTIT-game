@@ -16,7 +16,8 @@ import { MAX_STEP } from "./movement";
  * bridge) are labeled placeholders — side and length are not confirmed.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
  * two beige piers, a guard house and a fence; a beige tower with a green
- * glass center, a PTIT pediment and a grey columned podium. Metres for the
+ * glass center, a PTIT pediment, and a grey podium with four columns,
+ * stairs, simple flags and an A2 sign on the left wing. Metres for the
  * gate are still an estimate. No interiors.
  */
 
@@ -153,7 +154,7 @@ const RED_STAIR: Stair = {
   rise: G,
   along: "z",
 };
-/** Outdoor steps between the two A2 columns. The door behind them stays solid. */
+/** Outdoor steps in front of the four A2 columns. The door behind them stays solid. */
 const PODIUM_STAIR: Stair = {
   x0: 51.5,
   x1: 57.5,
@@ -359,27 +360,6 @@ function addA1() {
   addLabel("A1", x + w / 2, roof + 2.4, z + d / 2, 2.4);
 }
 
-function signBoard(text: string, ink: string, bg: string, w: number, h: number): THREE.Mesh {
-  const canvas = document.createElement("canvas");
-  canvas.width = 768;
-  canvas.height = 180;
-  const ctx = canvas.getContext("2d");
-  const material = new THREE.MeshLambertMaterial();
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
-  if (!ctx) return mesh;
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = ink;
-  ctx.font = "700 68px system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  material.map = texture;
-  return mesh;
-}
-
 function textPlane(text: string, color: string, w: number, h: number): THREE.Mesh {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
@@ -457,23 +437,35 @@ function addTower() {
   mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
   group.add(mark);
 
-  // Two round columns flank the entrance stair. The door behind them stays closed.
+  // Four round columns across the entrance. The door behind them stays closed.
   const faceZ = z + d + podSouth;
   const colY = 7.55;
-  for (const cx of [50.35, 58.65]) {
-    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.54, colY, 10), mat(C.a2Column));
-    column.position.set(cx, colY / 2, faceZ + 0.55);
+  for (const cx of [50.15, 52.95, 55.85, 58.65]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, colY, 10), mat(C.a2Column));
+    column.position.set(cx, colY / 2, faceZ + 0.5);
     group.add(column);
-    solid(cx - 0.54, 0, faceZ + 0.02, 1.08, colY, 1.08);
+    solid(cx - 0.48, 0, faceZ + 0.02, 0.96, colY, 0.96);
   }
-  box(49.5, colY, faceZ + 0.08, 9.9, 0.42, 1.35, C.a2Podium);
-  box(52.3, 1.15, faceZ + 0.04, 4.4, 4.3, 0.08, 0x163c44);
-  const samsung = signBoard("SAMSUNG LAB", "#1d4e89", "#f7f5f0", 6.4, 0.95);
-  samsung.position.set(44.6, 5.15, faceZ + 0.08);
-  group.add(samsung);
-  const fpt = signBoard("FPT Telecom Lab", "#243044", "#f0c84a", 6.4, 0.9);
-  fpt.position.set(44.6, 3.55, faceZ + 0.08);
-  group.add(fpt);
+  box(49.4, colY, faceZ + 0.08, 10.0, 0.42, 1.25, C.a2Podium);
+  box(51.2, 1.05, faceZ + 0.04, 6.5, 4.5, 0.08, 0x163c44);
+  // Left wing of the podium, as seen from the court: a plain "A2" board, not a copied logo.
+  box(41.5, 2.15, faceZ + 0.04, 1.55, 1.25, 0.06, C.a2Win);
+  box(41.5, 5.15, faceZ + 0.04, 1.55, 1.15, 0.06, C.a2Win);
+  box(44.15, 3.25, faceZ + 0.05, 2.7, 1.45, 0.07, 0xe4e7eb);
+  const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
+  a2mark.position.set(45.5, 3.97, faceZ + 0.12);
+  group.add(a2mark);
+  // Two plain flags beside the stair. No emblem or copied flag artwork.
+  const addFlag = (fx: number, fz: number, cloth: number) => {
+    const poleH = 5.2;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, poleH, 6), mat(0xc5c8cc));
+    pole.position.set(fx, poleH / 2, fz);
+    group.add(pole);
+    solid(fx - 0.08, 0, fz - 0.08, 0.16, poleH, 0.16);
+    box(fx + 0.05, poleH - 0.82, fz, 1.05, 0.64, 0.04, cloth);
+  };
+  addFlag(48.7, 22.7, 0xc4322a);
+  addFlag(60.1, 22.7, 0xd8a23a);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
   }
