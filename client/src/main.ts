@@ -3,6 +3,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { createAvatar } from "./avatar";
 import { SPAWN, WALK_BOUNDS, createCampus, sampleCampus } from "./campus";
 import { createInput } from "./input";
+import { mountLogin, type ClientSession } from "./login";
 import { stepMovement, stepVertical, type VerticalState } from "./movement";
 import { PLACEHOLDER_NAME, createNameTag, formatName } from "./nameTag";
 const CAMERA_TARGET_HEIGHT = 1.3;
@@ -41,6 +42,12 @@ scene.add(avatar.root);
 const nameTag = createNameTag(formatName({ displayName: PLACEHOLDER_NAME }, false));
 nameTag.sprite.position.y = NAME_TAG_HEIGHT;
 avatar.lift.add(nameTag.sprite);
+
+let activeSession: ClientSession | null = null;
+mountLogin((session) => {
+  activeSession = session;
+  nameTag.setText(formatName({ displayName: session?.displayName ?? PLACEHOLDER_NAME }, false));
+});
 
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
 camera.position.set(SPAWN.x, CAMERA_TARGET_HEIGHT + 4.2, SPAWN.z + 9);
@@ -84,6 +91,15 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (dt <= 0) return;
+
+  // The login window is up. Keep drawing the campus, and do not walk.
+  if (!activeSession) {
+    input.read();
+    controls.update();
+    nameTag.update(camera);
+    renderer.render(scene, camera);
+    return;
+  }
 
   const move = input.read();
   const pos = avatar.root.position;

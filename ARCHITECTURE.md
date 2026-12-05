@@ -7,7 +7,7 @@
 | Phần | Công nghệ | Trạng thái |
 |---|---|---|
 | Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đã merge) |
-| Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
+| Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Cửa sổ đăng nhập: HTML/CSS thuần, không Preact. Menu và chat vẫn dự kiến |
 | Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến; người dùng chốt làm **gần cuối giai đoạn phát triển** |
 | Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
 | Asset 3D | **Blender** (mô hình low-poly, nhân vật chibi) → glTF (.glb) | Dự kiến; thay cho MagicaVoxel / Blockbench (phong cách mới) |
@@ -45,7 +45,8 @@
         ├── avatar.ts   Nhân vật chibi low-poly (RoundedBoxGeometry), hoạt ảnh đi/chạy/nhảy
         ├── input.ts    Bàn phím (WASD/mũi tên, Shift, Space) + joystick và nút nhảy cho cảm ứng
         ├── movement.ts Đi/chạy theo hướng camera, nhảy theo mặt sàn, bước bậc tới 0,3 m
-        └── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)
+        ├── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)
+        └── login.ts    Cửa sổ đăng nhập; phiên khách trên localStorage
 ```
 
 ### Dự kiến (chưa có, cần duyệt từng phần)

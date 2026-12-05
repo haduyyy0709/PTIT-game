@@ -146,6 +146,14 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 - Bấm "Chơi với tư cách khách" → **xác nhận đủ 16 tuổi** → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
 
+### Trên client hiện tại
+
+> Không đổi luồng đã chốt ở trên. Đây là giới hạn của bước màn hình đăng nhập, vì game chưa có máy chủ. Chi tiết ở `DEVELOPMENT_STATUS.md`.
+
+- Cửa sổ đăng nhập đã có đủ các mục của màn hình đầu tiên, kể cả ô xác nhận 16+.
+- Chỉ **chơi khách** tạo được phiên. Phiên nằm trên trình duyệt (`localStorage` khi có tích "Ghi nhớ đăng nhập"). Bảng tên hiện tên hiển thị vừa nhập. Có nút đăng xuất.
+- Đăng nhập bằng mật khẩu, Google, Outlook, gửi mã email và quên mật khẩu **dừng**. Màn hình vẫn mở được. Không gửi thư và không giả lập là đã gửi. Chưa có đường thành sinh viên, nên chưa hiện mã SV.
+
 ## Nhân vật, điều khiển và camera
 
 > Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
@@ -167,8 +175,8 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 - **Bảng tên trên đầu** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Nhãn chữ trắng trên nền tối bo tròn, lơ lửng trên đầu nhân vật, luôn quay về phía camera.
   - Ở gần giữ kích thước cố định theo thế giới; khi camera ở xa thì nhãn to dần (tối đa khoảng 2,2 lần) để vẫn đọc được.
-  - Chưa có đăng nhập nên tạm hiện tên **"Người chơi"** (một hằng số trong code).
-  - Định dạng sau này: **"Tên - MSV"** (ví dụ "Hà Duy - B21DCCN123"); mã SV chỉ hiện khi người xem cũng là sinh viên, người khác chỉ thấy tên. Hàm định dạng đã sẵn sàng nhưng chưa dùng vai trò vì chưa có đăng nhập.
+  - Chưa vào game thì bảng tên hiện **"Người chơi"**. Sau khi chơi khách, bảng tên hiện **tên hiển thị** vừa nhập (phiên trên trình duyệt).
+  - Định dạng sau này: **"Tên - MSV"** (ví dụ "Hà Duy - B21DCCN123"); mã SV chỉ hiện khi người xem cũng là sinh viên, người khác chỉ thấy tên. Hàm định dạng đã sẵn sàng. Bước màn hình đăng nhập chưa tạo được vai trò sinh viên, nên mã SV chưa hiện.
 ## Đề xuất (chưa duyệt)
 
 - **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.

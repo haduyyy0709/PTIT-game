@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** Shown until login exists. */
+/** Shown until the player has a client session. */
 export const PLACEHOLDER_NAME = "Người chơi";
 
 export interface NameInfo {

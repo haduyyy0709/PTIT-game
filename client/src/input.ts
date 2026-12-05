@@ -34,6 +34,8 @@ export function createInput(touchControls: boolean): { read(): MoveInput } {
   let jumpQueued = false;
 
   addEventListener("keydown", (e) => {
+    // Typing in the login window must not move the avatar or eat the letter.
+    if (isFormEvent(e)) return;
     if (e.code in KEYS || RUN_KEYS.has(e.code)) {
       held.add(e.code);
       e.preventDefault();
@@ -73,6 +75,13 @@ export function createInput(touchControls: boolean): { read(): MoveInput } {
       };
     },
   };
+}
+
+function isFormEvent(e: Event): boolean {
+  const target = e.target;
+  if (!(target instanceof HTMLElement)) return false;
+  const field = target.closest("input, textarea, select");
+  return field instanceof HTMLElement && !field.closest(".login-backdrop[hidden]");
 }
 
 function mountJoystick(stick: { x: number; y: number }) {
