@@ -2,7 +2,7 @@
 
 > **Tài liệu phải được cập nhật liên tục.** Mọi PR thay đổi code, quyết định, dữ liệu hoặc phạm vi phải cập nhật file này (và các tài liệu bị ảnh hưởng) **trong cùng PR**. Quyết định mới của người dùng được ghi lại ngay. PR thiếu cập nhật tài liệu là **chưa hoàn thành** (xem `AGENTS.md`, mục 6).
 
-Cập nhật lần cuối: 2026-12-05
+Cập nhật lần cuối: 2026-12-06
 
 ## Đã xong
 
@@ -112,9 +112,22 @@ Cập nhật lần cuối: 2026-12-05
     - A3 và nhà ăn lấy hình mái từ ảnh vệ tinh; tường vẫn trơn vì chưa có ảnh mặt đứng. Hội trường A1 chỉ là khối trơn và nhãn. Sân bóng rổ nằm ngang phía trước chỗ KTX B5. Sân bóng đá nằm dọc phía trước sân rổ. Nhà xe, KTX B5, B9, B14, B16 không dựng. Sảnh tầng 1 A2 chỉ ghi chú.
   - Sương mù bắt đầu từ 150 m (trước là 60 m trên sân 48 m) và camera kéo xa tới 90 m để cả khu khoảng 150 m vẫn đọc được. Va chạm: không xuyên tường; bậc cao tối đa 0,3 m thì bước lên.
 
+- **Màn hình đăng nhập** ([PR #10](https://github.com/haduyyy0709/PTIT-game/pull/10), chưa merge):
+  - Cửa sổ hiện khi mở trang, đủ các mục đã chốt trong `GAME_DESIGN.md`: tên đăng nhập, mật khẩu, ô "Ghi nhớ đăng nhập", Google, Outlook, chơi khách, tạo tài khoản, quên mật khẩu, xác nhận 16+.
+  - Người dùng chốt cho bước này: phiên chỉ lưu trên trình duyệt. Khóa `localStorage` là `ptit-campus-session`. Chỉ lưu tên hiển thị, vai trò khách, đã xác nhận 16+ và cờ ghi nhớ. Không lưu mật khẩu.
+  - **Chơi khách** là đường vào game: nhập tên hiển thị, tích "Tôi đủ 16 tuổi". Bảng tên trên đầu đổi thành tên vừa nhập. Tích "Ghi nhớ đăng nhập" thì lần mở sau vào thẳng; không tích thì lần mở sau hỏi lại. Nút "Đăng xuất" (góc trên bên phải) xóa phiên và hiện lại cửa sổ.
+  - **Dừng vì cần máy chủ hoặc dịch vụ email** (không giả lập là đã gửi, không bịa backend):
+    - Đăng nhập tên + mật khẩu: có kiểm tra quy tắc tên và mật khẩu ít nhất 6 ký tự trên máy, rồi dừng. Không kiểm tra mật khẩu, không tạo phiên.
+    - Google và Outlook: chỉ là màn hình. Chưa nối nhà cung cấp xác thực. Chưa nhận `@stu.ptit.edu.vn` thành sinh viên.
+    - Tạo tài khoản: form đúng tài liệu (tên đăng nhập, mật khẩu, email, 16+). Bấm tiếp tục thì tới ô nhập mã, nhưng **không gửi email** và không tạo tài khoản. Bấm xác nhận mã không cho vào game.
+    - Quên mật khẩu: form email, **không gửi thư**, mật khẩu không đổi.
+  - Quy tắc tên trên form: tối đa 24 ký tự; chữ (kể cả tiếng Việt có dấu), số và dấu cách; không trống; không ký tự đặc biệt. Số được nhận vì không phải ký tự đặc biệt. Danh sách từ cấm đang trống (người dùng cung cấp sau). Dự kiến: tên chứa từ cấm thì bị từ chối, không đổi thành `*`. Trùng tên đăng nhập chưa kiểm tra được vì chưa có máy chủ.
+  - Chưa có màn nhập mã SV, khoa, lớp: chưa có đường nào thành sinh viên khi chưa có máy chủ.
+  - Không đổi cách đi, camera, khối campus. Không thêm thư viện, không thêm Colyseus hay Supabase.
+
 ## Đang làm
 
-- Không có việc đang dở. Khối thô khu cổng chính nằm trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9).
+- Màn hình đăng nhập nằm trong [PR #10](https://github.com/haduyyy0709/PTIT-game/pull/10) (chưa merge). Khối thô khu cổng chính đã xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9).
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
@@ -122,11 +135,11 @@ Người dùng đã chốt (2026-12-05):
 - Tư liệu campus PTIT Hà Đông làm trước, nghiên cứu tạm **ngoài repo**. Bản nháp đó đã đủ để dựng khối thô khu cổng chính trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9). Phần campus còn lại vẫn ở ngoài repo cho đến khi được duyệt.
 - **Nhiều người chơi (multiplayer) và chat để gần cuối giai đoạn phát triển**, làm cùng nhau (chat cần server).
 
-Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2 của khu cổng chính xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9). Bước 3–4 và các tòa còn lại chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2 của khu cổng chính xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9). Bước 3 là màn hình đăng nhập, đang ở [PR #10](https://github.com/haduyyy0709/PTIT-game/pull/10). Bước 4 và các tòa còn lại chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
 
 1. **Tư liệu campus PTIT và sơ đồ mặt bằng** — bản nháp ngoài repo đã đủ để dựng khu cổng chính. Phần campus còn lại chưa đưa vào game.
 2. **Khối thô khu cổng chính** — xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9) (cổng, Sân A2, A1, A2, hội trường, cầu kính). Các tòa khác chờ duyệt riêng, không gộp vào bước này.
-3. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
+3. **Màn hình đăng nhập** — đang làm trong [PR #10](https://github.com/haduyyy0709/PTIT-game/pull/10). Phiên khách lưu trên trình duyệt và bảng tên hiện tên vừa nhập. Google, Outlook, gửi mã email và khôi phục mật khẩu dừng vì chưa có máy chủ.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
 5. **Gần cuối (đã chốt):** server Colyseus + nhiều người chơi thấy nhau di chuyển; chat công khai + lọc từ cấm thay bằng `*` trên server.
 

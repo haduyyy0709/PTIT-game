@@ -2,7 +2,7 @@
 
 Game campus 3D low-poly phong cách chibi, nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
 
-Hiện tại: khối thô khu cổng chính (cổng, Sân A2, tòa A1, tòa A2, Hội trường A2, cầu kính) và **một nhân vật chibi low-poly đi, chạy, nhảy được** trong khu đó (bàn phím hoặc joystick cảm ứng), có bảng tên trên đầu, camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
+Hiện tại: mở trang là **cửa sổ đăng nhập**. Chơi với tư cách khách (nhập tên, xác nhận đủ 16 tuổi) để vào khối thô khu cổng chính; bảng tên hiện tên vừa nhập; phiên lưu trên trình duyệt nếu tích "Ghi nhớ đăng nhập". Đăng nhập bằng mật khẩu, Google, Outlook và gửi email chưa chạy vì chưa có máy chủ. Trong game: **một nhân vật chibi low-poly đi, chạy, nhảy được** (bàn phím hoặc joystick cảm ứng), camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, tài khoản thật, server hay chat.
 
 Tài liệu dự án: `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`. AI agent phải đọc `AGENTS.md` trước khi làm việc.
 
@@ -17,7 +17,9 @@ npm install
 npm run dev
 ```
 
-Mở trình duyệt tại <http://localhost:5173>.
+Mở trình duyệt tại <http://localhost:5173>. Trang mở bằng cửa sổ đăng nhập. Bấm **Chơi với tư cách khách**, nhập tên, tích **Tôi đủ 16 tuổi**, rồi **Vào chơi**. Tên đó hiện trên đầu nhân vật. Nút **Đăng xuất** ở góc trên bên phải đưa về cửa sổ đăng nhập.
+
+Nút đăng nhập bằng mật khẩu, Google, Outlook, tạo tài khoản và quên mật khẩu chỉ mở màn hình theo tài liệu. Game chưa gửi email và chưa tạo tài khoản.
 
 Muốn thử trên điện thoại: điện thoại và máy tính dùng chung một mạng Wi-Fi, mở địa chỉ `Network` mà lệnh `npm run dev` in ra (ví dụ `http://192.168.1.10:5173`).
 
@@ -50,4 +52,5 @@ client/            Giao diện game (Three.js + TypeScript + Vite)
   src/input.ts     Bàn phím, joystick và nút nhảy cảm ứng
   src/movement.ts  Đi, chạy, nhảy theo mặt sàn, bước bậc tới 0,3 m
   src/nameTag.ts   Bảng tên trên đầu nhân vật
+  src/login.ts     Cửa sổ đăng nhập và phiên khách trên trình duyệt
 ```

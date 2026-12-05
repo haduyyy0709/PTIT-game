@@ -40,6 +40,15 @@
 - **Khách:** bấm "Chơi với tư cách khách" → nhận phiên ẩn danh tạm thời, lưu trong trình duyệt. Phải tích ô xác nhận 16+ trước khi vào.
 - **Đăng ký** (đã chốt: dữ liệu khách chuyển sang tài khoản): liên kết tên đăng nhập, Google hoặc Microsoft vào chính phiên khách đó, nên dữ liệu khách (tên, ngoại hình) không mất.
 
+## Phiên trên client (bước màn hình đăng nhập)
+
+> Chưa có Supabase, chưa có bảng thật. Phần này là cách client đang làm, **không** thay schema nháp bên dưới. Người dùng chốt cho bước này: phiên chỉ lưu trên trình duyệt.
+
+- Phiên khách lưu trong `localStorage`, khóa `ptit-campus-session`, chỉ khi người chơi tích **"Ghi nhớ đăng nhập"**. Không tích thì phiên chỉ nằm trong bộ nhớ của trang đang mở; lần mở sau hiện lại cửa sổ đăng nhập.
+- Chỉ lưu: tên hiển thị, vai trò `guest`, `age_confirmed_16`, cờ ghi nhớ.
+- **Không** lưu mật khẩu, email hay mã xác minh.
+- Đăng nhập tài khoản, Google, Outlook và mã email không ghi gì, vì các nhánh đó cần máy chủ hoặc dịch vụ gửi email. Mã không được gửi.
+
 ## Bảng dự kiến (nháp)
 
 ### `players`: người chơi
