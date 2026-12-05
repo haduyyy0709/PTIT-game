@@ -16,10 +16,12 @@ import { MAX_STEP } from "./movement";
  * south face toward A1. The one-stop office rooms are not built, and the
  * grey kiosk that stood in front of A2 has been removed.
  * The A1 north gallery (17 m east of the bridge) is still a placeholder.
- * The gate opens onto Sân A2, which sits in front of the A2 tower. A1 is
- * west of the hall; the hall meets the tower. A simple grass pitch sits
- * west of A1 (sightline only, no stands). Volleyball and basketball courts
- * and a low canteen sit north of A2. The student garage stays out.
+ * The gate is south. Sân A2 sits in front of the A2 tower. A1 is southwest.
+ * Hội trường A2 is attached to the tower's west side. Hội trường A1 is the
+ * west block, north of A1. The canteen is north of A1 and west of A3.
+ * A3 sits against the north face of the tower. Volleyball and basketball
+ * stay on that west side. The football pitch, the student garage, KTX B5,
+ * and blocks B9, B14 and B16 are not in this blockout.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
  * two beige piers, red letters, a blue-green guard roof, a fence on a
  * concrete plinth; a beige tower with a green glass center, a red hip roof,
@@ -689,7 +691,7 @@ function addTower() {
   hip.position.set(x + w / 2, roofY + 3.7, z + d / 2 - 0.4);
   group.add(hip);
 
-  // North face, seen from the volleyball court. Plain letters, not a logo file.
+  // North face of the tower, toward A3. Plain letters, not a logo file.
   const northMark = textPlane("PTIT", "#d3262a", 4.4, 1.05);
   northMark.rotation.y = Math.PI;
   northMark.position.set(x + w / 2, podH + 2.6, z + 0.18);
@@ -1082,8 +1084,7 @@ export function createCampus(): THREE.Group {
   remember(-10, 30, 38.5, A1_NORTH - 30);
   remember(COURT.x, COURT.z, COURT.w, COURT.d);
   remember(CAMPUS_BOUNDS.minX, 94, CAMPUS_BOUNDS.maxX - CAMPUS_BOUNDS.minX, CAMPUS_BOUNDS.maxZ - 94);
-  flat.push({ minX: -114, maxX: -56, minZ: 38, maxZ: 76 });
-  flat.push({ minX: 40, maxX: 94, minZ: -74, maxZ: 8 });
+  flat.push({ minX: -74, maxX: -34, minZ: -22, maxZ: 4 });
 
   group.add(createGround(CAMPUS_BOUNDS, flat));
   for (const rect of pavements) {
@@ -1100,38 +1101,40 @@ export function createCampus(): THREE.Group {
   addBridge();
   addCoffee();
   addGate();
-  addPitch();
-  addNorthCourts();
+  addHallA1();
+  addWestCourts();
+  addA3();
   return group;
 }
 
-/** Grass pitch west of A1, for the sightline only. No stands. */
-function addPitch() {
-  const x = -114;
-  const z = 38;
-  const w = 58;
-  const d = 38;
-  box(x, 0.04, z, w, 0.06, d, 0x3c8f46);
-  plate(x, x + w, z, z + d, 0.1);
-  box(x + 0.5, 0.12, z + 0.4, w - 1, 0.02, 0.1, C.line);
-  box(x + 0.5, 0.12, z + d - 0.5, w - 1, 0.02, 0.1, C.line);
-  box(x + 0.4, 0.12, z + 0.4, 0.1, 0.02, d - 0.8, C.line);
-  box(x + w - 0.5, 0.12, z + 0.4, 0.1, 0.02, d - 0.8, C.line);
-  box(x + 0.4, 0.12, z + d / 2, w - 0.8, 0.02, 0.1, C.line);
-  const mid = x + w / 2;
-  for (const gz of [z + 0.7, z + d - 0.9]) {
-    box(mid - 3.4, 0.1, gz, 0.12, 2.2, 0.12, C.line);
-    box(mid + 3.2, 0.1, gz, 0.12, 2.2, 0.12, C.line);
-    box(mid - 3.4, 2.2, gz, 6.7, 0.1, 0.1, C.line);
+/**
+ * Hội trường A1, west of Hội trường A2 and north of A1.
+ * The Open Day map and the campus sign agree on the side, not the metres.
+ */
+function addHallA1() {
+  const x = -50;
+  const z = 4;
+  const w = 36;
+  const d = 16;
+  const h = 8.4;
+  wall(x, 0, z, w, h, d, 0xd5d0c6, 0.08);
+  box(x - 0.1, h, z - 0.1, w + 0.2, 0.28, d + 0.2, 0xc8c2b6);
+  const south = z + d;
+  pane(x + 14, 0.2, south - 0.04, 3.2, 2.8, 0.08, 0x9bb8c6, 0.78);
+  for (let col = 0; col < 5; col++) {
+    box(x + 2.2 + col * 6.4, 4.6, south - 0.06, 2.4, 1.3, 0.08, C.a2Win);
   }
-  addLabel("Sân bóng", mid, 3.4, z + d / 2, 1.6);
+  addLabel("HT A1", x + w / 2, h + 2.2, z + d / 2, 1.6);
 }
 
-/** Volleyball just north of A2, a canteen door beside it, basketball further north. */
-function addNorthCourts() {
-  // Long axis runs south, toward the A2 tower. The net crosses that axis.
-  const vx = 48.2;
-  const vz = -40.2;
+/**
+ * Volleyball and basketball west of Hội trường A1.
+ * The canteen is north of A1, in the same northern band as A3, not behind the tower.
+ * Metres are an estimate: neither map has a scale.
+ */
+function addWestCourts() {
+  const vx = -46;
+  const vz = -18;
   const vWid = 9;
   const vLen = 18;
   const rim = 1.35;
@@ -1158,66 +1161,48 @@ function addNorthCourts() {
     box(vx + (vWid * i) / 8, 1.15, netZ - 0.02, 0.02, 1.02, 0.02, 0xf7f7f7);
   }
 
-  const cx = 68.5;
-  const cz = -44;
-  wall(cx, 0, cz, 16, 4.2, 12, 0xe4e0d6);
-  box(cx - 0.2, 4.15, cz - 0.15, 16.4, 0.18, 12.3, 0xcfcabf);
-  pane(cx - 0.02, 0.15, -37.2, 0.06, 2.4, 1.7, 0x163238, 0.86);
+  const cx = -8;
+  const cz = -32;
+  const cw = 18;
+  const cd = 12;
+  wall(cx, 0, cz, cw, 4.2, cd, 0xe4e0d6);
+  box(cx - 0.2, 4.15, cz - 0.15, cw + 0.4, 0.18, cd + 0.3, 0xcfcabf);
+  pane(cx + 7, 0.15, cz + cd - 0.02, 3.2, 2.4, 0.06, 0x163238, 0.86);
   const canteen = textPlane("NHÀ ĂN", "#d3262a", 3.4, 0.55, 64);
-  canteen.rotation.y = -Math.PI / 2;
-  canteen.position.set(cx - 0.08, 3.35, -34.8);
+  canteen.position.set(cx + 9, 3.35, cz + cd + 0.08);
   group.add(canteen);
-  addLabel("Nhà ăn", cx + 8, 5.6, cz + 6, 1.2);
+  addLabel("Nhà ăn", cx + cw / 2, 5.6, cz + cd / 2, 1.2);
 
-  const bx = 44;
-  const bz = -64;
+  const bx = -68;
+  const bz = -16;
   box(bx, 0.04, bz, 16, 0.05, 14, 0xc47a3a);
   plate(bx, bx + 16, bz, bz + 14, 0.1);
   box(bx + 7.9, 0.1, bz - 0.1, 0.12, 3.2, 0.12, 0x4a4e52);
   box(bx + 6.6, 3.05, bz - 0.15, 1.5, 0.9, 0.08, C.line);
   addLabel("Sân bóng rổ", bx + 8, 3.6, bz + 7, 1.3);
-  addA3Passage();
 }
 
 /**
- * From the volleyball court, a narrow concrete passage between the grey A2
- * mass and a plain A3 block. The shutter closes the end of the passage.
- * A3 is only enough to read the gap. No interior.
+ * A3 against the north face of the A2 tower, matching the campus map.
+ * A plain block. No interior. B9, B14 and B16 are not built.
  */
-function addA3Passage() {
-  const greyEast = 70.9;
-  const gap = 4.2;
-  const a3x = greyEast + gap;
-  const a3z = -16.8;
-  const a3w = 16;
-  const a3d = 20;
+function addA3() {
+  const gap = 2;
+  const a3w = TOWER.w;
+  const a3d = 18;
   const a3h = 16.2;
-
-  box(62.5, 0.03, -28.4, a3x + 2 - 62.5, 0.05, 10.8, C.concrete);
-  plate(62.5, a3x + 2, -28.4, -17.6, 0.08);
-  plate(greyEast + 0.15, a3x - 0.1, -17.6, 4, 0.08);
-
-  box(a3x, 0.2, -16.2, 0.1, 2.7, 3.6, 0x2a2e32);
-  for (let i = 0; i < 7; i++) box(a3x + 0.08, 0.35 + i * 0.36, -16.1, 0.04, 0.05, 3.4, 0x141618);
+  const a3x = TOWER.x;
+  const a3z = TOWER.z - gap - a3d;
+  const south = a3z + a3d;
 
   wall(a3x, 0, a3z, a3w, a3h, a3d, 0xe7e2d6, 0.08);
-  box(a3x - 0.08, a3h, a3z - 0.1, a3w + 0.2, 0.35, a3d + 0.2, 0xd5d0c4);
+  box(a3x - 0.08, a3h, a3z - 0.1, a3w + 0.16, 0.35, a3d + 0.2, 0xd5d0c4);
   for (let row = 0; row < 3; row++) {
     const y0 = 4.4 + row * 3.4;
-    for (let col = 0; col < 3; col++) {
-      box(a3x - 0.06, y0, a3z + 2.2 + col * 4.6, 0.08, 1.5, 2.2, C.a2Win);
+    for (let col = 0; col < 4; col++) {
+      box(a3x + 2.4 + col * 6.2, y0, south - 0.08, 2.6, 1.5, 0.1, C.a2Win);
     }
   }
-  pane(a3x - 0.04, 0.15, a3z + 1.2, 0.06, 2.6, 2.4, 0x9bb8c6, 0.78);
+  pane(a3x + 11.2, 0.2, south - 0.04, 2.6, 2.6, 0.08, 0x9bb8c6, 0.78);
   addLabel("A3", a3x + a3w / 2, a3h + 2.2, a3z + a3d / 2, 1.8);
-
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 4.8, 7), mat(0x6b4a32));
-  trunk.position.set(54.6, 2.4, -20.4);
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(2.1, 6, 5), mat(0x2f7a3a));
-  crown.position.set(54.6, 5.4, -20.4);
-  group.add(trunk, crown);
-  solid(54.3, 0, -20.7, 0.6, 3.2, 0.6);
-  box(64.2, 0.42, -24.2, 1.7, 0.08, 0.42, 0xd7c4a2);
-  box(64.35, 0.2, -24.1, 0.08, 0.24, 0.08, 0x8a6844);
-  box(65.7, 0.2, -24.1, 0.08, 0.24, 0.08, 0x8a6844);
 }
