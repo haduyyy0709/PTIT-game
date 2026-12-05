@@ -16,7 +16,12 @@
   - Đăng nhập bằng Google, hoặc email + mật khẩu.
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
-- **Lịch sử chat:** chỉ lưu ngắn hạn (số ngày chưa chốt).
+  - Tên hiển thị không cần duy nhất (được trùng).
+- **Hai vai trò người chơi:**
+  - **Người ngoài:** không có mã SV/khoa/lớp, quyền hạn bị giới hạn.
+  - **Sinh viên PTIT:** xác minh email trường rồi nhập mã SV, khoa, lớp; có nhiều quyền hơn.
+  - Khác biệt quyền cụ thể và tên miền email trường: chưa chốt (xem câu hỏi mở).
+- **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
 
 ## Đề xuất (chưa duyệt)
@@ -46,4 +51,5 @@
 9. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
 10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT?
 11. **Thiết bị yếu nhất** cần hỗ trợ là gì?
-12. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?
+12. **Quyền theo vai trò:** "người ngoài" bị giới hạn gì và "sinh viên PTIT" được thêm gì trong gameplay (chat, minigame, khu vực, tùy biến…)? Tên miền email trường là gì? (Chi tiết trong `DATABASE.md`.)
+13. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?

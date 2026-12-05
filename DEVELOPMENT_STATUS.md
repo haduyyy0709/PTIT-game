@@ -19,8 +19,10 @@ Cập nhật lần cuối: 2026-12-05
     - Tài khoản lưu tên, ngoại hình, mã SV/khoa/lớp.
     - Đăng nhập Google hoặc email + mật khẩu.
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
-    - Chat chỉ lưu ngắn hạn.
+    - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.
+    - Hai vai trò "người ngoài" và "sinh viên PTIT" (xác minh email trường).
+    - Tên hiển thị được trùng.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
@@ -36,7 +38,7 @@ Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ v�
 ## Câu hỏi mở
 
 - Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
-- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: thông tin SV bắt buộc hay không, giới hạn email PTIT, thời hạn dữ liệu khách, quy tắc tên, cách xác nhận 16+, số ngày lưu chat, ai sửa từ cấm, quyền riêng tư).
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: khác biệt quyền giữa hai vai trò, tên miền email trường, khách có tính là người ngoài không, cách xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
 - Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).
