@@ -119,13 +119,24 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 - Bấm "Chơi với tư cách khách" → **xác nhận đủ 16 tuổi** → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
 
+## Nhân vật, điều khiển và camera
+
+> Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
+
+- **Nhân vật:** một avatar khối hộp cao khoảng 1,7 m (đầu, tóc, thân, tay, chân, giày), có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung khi đi.
+- **Điều khiển:**
+  - Máy tính: **WASD** hoặc **phím mũi tên**.
+  - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái (chỉ hiện trên thiết bị cảm ứng).
+  - Hướng đi tính theo hướng camera ("lên" là đi ra xa camera).
+- **Camera góc thứ ba:** đi theo sau nhân vật.
+  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ.
+  - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
+- **Giới hạn:** nhân vật không đi ra ngoài mép mặt đất.
+- Chưa có: chạy, nhảy, bảng tên trên đầu, va chạm với vật thể (chưa có vật thể).
+
 ## Đề xuất (chưa duyệt)
 
-- **Điều khiển:**
-  - Máy tính: WASD + chuột.
-  - Điện thoại: joystick ảo bên trái, kéo màn hình bên phải để xoay camera.
-- **Camera:** góc nhìn thứ ba.
-- **Nhân vật:** avatar khối hộp, có bảng tên; động tác đứng/đi/chạy/nhảy.
+- **Nhân vật:** bảng tên trên đầu; động tác chạy/nhảy.
 - **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.
 - **Lọc từ cấm:** xử lý trên server; chuẩn hóa trước khi so khớp (hoa/thường, có/không dấu, ký tự thay thế như `0`→`o`, khoảng trắng chen giữa).
 - **Emote** (vẫy tay, ngồi…).
@@ -168,4 +179,4 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
-12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
+12. Các mục trong phần **Đề xuất** ở trên (bảng tên, chạy/nhảy, chat, emote…) có được duyệt không?

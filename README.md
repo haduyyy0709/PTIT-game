@@ -2,7 +2,7 @@
 
 Game campus voxel nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
 
-Hiện tại mới là **khung dự án cơ bản**: một mặt đất khối vuông (voxel) phẳng, có ánh sáng và camera xoay quanh. Chưa có nhân vật, điều khiển, server hay chat.
+Hiện tại: một mặt đất khối vuông (voxel) phẳng và **một nhân vật khối hộp đi lại được** (bàn phím hoặc joystick cảm ứng), camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
 
 Tài liệu dự án: `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`. AI agent phải đọc `AGENTS.md` trước khi làm việc.
 
@@ -21,10 +21,13 @@ Mở trình duyệt tại <http://localhost:5173>.
 
 Muốn thử trên điện thoại: điện thoại và máy tính dùng chung một mạng Wi-Fi, mở địa chỉ `Network` mà lệnh `npm run dev` in ra (ví dụ `http://192.168.1.10:5173`).
 
-## Điều khiển camera
+## Điều khiển
 
-- Máy tính: kéo chuột để xoay, lăn chuột để phóng to/thu nhỏ.
-- Điện thoại: kéo một ngón để xoay, chụm/mở hai ngón để phóng to/thu nhỏ.
+| | Máy tính | Điện thoại |
+|---|---|---|
+| Đi lại | `W` `A` `S` `D` hoặc phím mũi tên | Joystick ảo ở góc dưới bên trái |
+| Xoay camera | Kéo chuột | Kéo một ngón (ngoài joystick) |
+| Phóng to/thu nhỏ | Lăn chuột | Chụm/mở hai ngón |
 
 ## Lệnh khác
 
@@ -38,6 +41,9 @@ Muốn thử trên điện thoại: điện thoại và máy tính dùng chung m
 ```
 client/            Giao diện game (Three.js + TypeScript + Vite)
   index.html
-  src/main.ts      Khởi tạo cảnh, ánh sáng, camera
+  src/main.ts      Khởi tạo cảnh, ánh sáng, camera, vòng lặp game
   src/ground.ts    Mặt đất voxel
+  src/avatar.ts    Nhân vật khối hộp và hoạt ảnh đi
+  src/input.ts     Bàn phím và joystick cảm ứng
+  src/movement.ts  Di chuyển theo hướng camera, giới hạn trong mặt đất
 ```

@@ -39,8 +39,11 @@
     ├── vite.config.ts
     ├── tsconfig.json
     └── src/
-        ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera
-        └── ground.ts   Mặt đất voxel (InstancedMesh)
+        ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera, vòng lặp game
+        ├── ground.ts   Mặt đất voxel (InstancedMesh)
+        ├── avatar.ts   Nhân vật khối hộp, hoạt ảnh vung tay chân
+        ├── input.ts    Bàn phím (WASD/mũi tên) + joystick ảo cho cảm ứng
+        └── movement.ts Di chuyển theo hướng camera, giới hạn trong mặt đất
 ```
 
 ### Dự kiến (chưa có, cần duyệt từng phần)
