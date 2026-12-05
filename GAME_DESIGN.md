@@ -1,0 +1,171 @@
+# Thiết kế game
+
+> Chỉ những mục trong phần **Đã chốt** là quyết định của người dùng. Mục **Đề xuất** là gợi ý trong kế hoạch, chưa được duyệt. Mục **Câu hỏi mở** đang chờ người dùng trả lời.
+
+## Đã chốt
+
+- **Vòng chơi chính:** đi dạo, giao lưu; một số khu vực có minigame đơn giản.
+- **Không** xây/phá khối, **không** trang trí phòng.
+- **Bối cảnh:** tái hiện campus PTIT cơ sở Hà Đông theo bố cục thật.
+- **Người chơi 16+.**
+- **Chat:** từ cấm được thay bằng dấu `*`. Danh sách từ cấm phải cấu hình được; người dùng sẽ cung cấp sau.
+- **Chơi trên trình duyệt**, không tải về; hỗ trợ điện thoại và máy tính.
+- **Phong cách:** voxel / low-poly.
+- **Quy mô:** hơn 100 người đồng thời mỗi thế giới.
+- **Tài khoản:** có chơi khách (chỉ nhập tên) và tài khoản tùy chọn để lưu tiến trình.
+  - Đăng nhập bằng tên đăng nhập + mật khẩu, Google, hoặc Outlook (Microsoft). Chi tiết ở mục "Luồng đăng nhập / đăng ký".
+  - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
+  - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
+  - Tên hiển thị tách riêng với tên đăng nhập, tối đa 24 ký tự, không cần duy nhất (được trùng).
+  - Tên hiện trên đầu của sinh viên = **tên hiển thị + mã SV**: giới hạn 24 ký tự chỉ tính phần tên, mã SV nối thêm phía sau (ví dụ "Hà Duy - B21DCCN123"); **mã SV chỉ sinh viên khác nhìn thấy**, khách và người ngoài chỉ thấy tên.
+  - *Thay đổi so với trước:* thêm đăng nhập Outlook (Microsoft); "email + mật khẩu" được thay bằng "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt).
+- **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
+- **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
+- **Vai trò admin/mod:** làm sau.
+
+## Cấp quyền người chơi
+
+> **Mô tả ban đầu, có thể chỉnh sửa.** Người dùng đã chốt hướng đi; chi tiết sẽ còn điều chỉnh. Ô ghi **"chưa chốt"** là chưa có quyết định.
+
+| Cấp | Ai | Cách có |
+|---|---|---|
+| **Khách** | Người chơi chưa đăng ký | Bấm "Chơi với tư cách khách"; dữ liệu tạm thời |
+| **Người ngoài** | Có tài khoản, chưa xác minh sinh viên | Mọi tài khoản mới đăng ký (trừ Outlook `@stu.ptit.edu.vn`) |
+| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` đã xác minh | Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn`, hoặc bấm "Xác minh sinh viên" trong hồ sơ và xác minh email trường bằng mã; sau đó nhập mã SV, khoa, lớp |
+
+| Quyền | Khách | Người ngoài | Sinh viên PTIT |
+|---|---|---|---|
+| Đi dạo khu vực công cộng | Có | Có | Có |
+| Chat công khai | Có (có thời gian chờ) | Có (có thời gian chờ) | Có |
+| Lưu dữ liệu lâu dài | Không (tạm thời, chuyển sang tài khoản khi đăng ký) | Có | Có |
+| Vào một số khu bị hạn chế | Không¹ | **Không** | Có |
+| Vào khu riêng dành cho sinh viên | Không¹ | Không | **Có** |
+| Trang phục đặc biệt | Không¹ | Không | **Có** |
+| Thời gian chờ giữa hai tin chat | **Khoảng 45 giây** (cấu hình được) | **Khoảng 30 giây** (cấu hình được) | Chưa chốt |
+| Hạn chế riêng của khách (ngoài các mục trên) | Chưa chốt | — | — |
+| Minigame | Mô tả sau, khi làm minigame | Mô tả sau | Mô tả sau |
+| Quyền thêm khác của sinh viên | — | — | Sẽ bổ sung sau |
+
+¹ Suy ra từ thứ tự "khách < người ngoài": khách không có quyền nào mà người ngoài không có. Danh sách hạn chế riêng của khách vẫn chưa chốt.
+
+Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa chốt** (phụ thuộc bố cục campus).
+
+## Luồng đăng nhập / đăng ký
+
+> **Mô tả ban đầu, có thể chỉnh sửa.**
+
+### Màn hình đầu tiên khi mở trang
+
+Cửa sổ đăng nhập gồm:
+
+- Ô **tên đăng nhập** và ô **mật khẩu**, nút đăng nhập
+- Ô tích **"Ghi nhớ đăng nhập"**
+- **Đăng nhập bằng Google**
+- **Đăng nhập bằng Outlook (Microsoft)**
+- **Chơi với tư cách khách**
+- **Tạo tài khoản**
+- **Quên mật khẩu**
+
+### Đăng ký
+
+- Đăng ký **không hỏi** người chơi có phải sinh viên hay không. Chỉ cần một trong các cách:
+  - **Tạo tài khoản** bằng tên đăng nhập + mật khẩu (chi tiết bên dưới);
+  - **Đăng nhập bằng Google**;
+  - **Đăng nhập bằng Outlook (Microsoft)**.
+- Khi đăng ký bằng Google hoặc Outlook, hệ thống tự gửi email xác minh.
+- Khi đăng ký phải **xác nhận đủ 16 tuổi**.
+- Sau khi đăng ký, người chơi mặc định là **người ngoài**, trừ hai trường hợp là **sinh viên PTIT ngay**:
+  - đăng nhập Outlook bằng tài khoản có đuôi `@stu.ptit.edu.vn` (không cần xác minh thêm);
+  - tạo tài khoản bằng tên đăng nhập với email `@stu.ptit.edu.vn` và xác minh mã thành công (xem dưới).
+
+#### Tạo tài khoản bằng tên đăng nhập + mật khẩu
+
+1. Nhập **tên đăng nhập** (tối đa 24 ký tự, không được trùng) và **mật khẩu** (ít nhất 6 ký tự).
+2. Nhập **email** (bắt buộc; **nhà cung cấp nào cũng được**). Email dùng để khôi phục mật khẩu ("Quên mật khẩu").
+3. Hệ thống **tự động** gửi **mã xác minh** tới email đó; nhập mã để hoàn tất đăng ký.
+4. Nếu email có đuôi `@stu.ptit.edu.vn`: mã được gửi về hộp thư Outlook của trường, và xác minh xong thì tài khoản là **sinh viên PTIT ngay**.
+5. Xác nhận đủ 16 tuổi.
+
+#### Quy tắc tên (tên đăng nhập và tên hiển thị)
+
+- Tối đa 24 ký tự.
+- Được dùng **chữ tiếng Việt có dấu** và **dấu cách**.
+- **Không** được để trống hoặc chỉ toàn dấu cách.
+- **Không** dùng ký tự đặc biệt.
+- **Lọc từ cấm**: tên chứa từ cấm thì không được chấp nhận hoặc bị thay `*` (cách xử lý cụ thể sẽ đề xuất khi làm).
+
+#### Xác nhận 16+
+
+- Chỉ là **ô tích** "Tôi đủ 16 tuổi", không hỏi ngày sinh.
+- Hiện khi đăng ký và khi bấm "Chơi với tư cách khách".
+
+#### Nhập thông tin sinh viên
+
+- Mọi sinh viên (là sinh viên ngay khi đăng ký, hoặc xác minh sau) nhập **mã SV, khoa, lớp** ở **lần đầu vào game** với vai trò sinh viên.
+
+### Xác minh sinh viên (trong game)
+
+Dành cho người chưa là sinh viên lúc đăng ký. Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng được **bất cứ lúc nào**. Tài khoản tên đăng nhập và tài khoản Google dùng **chung một luồng**:
+
+1. Bấm "Xác minh sinh viên".
+2. Nhập email `@stu.ptit.edu.vn`.
+3. Nhận **mã xác minh** gửi về hộp thư trường.
+4. Nhập mã để xác nhận → vai trò thành **sinh viên PTIT**.
+5. Ở lần vào game tiếp theo (lần đầu với vai trò sinh viên), nhập **mã SV, khoa, lớp**.
+
+Một email sinh viên chỉ được liên kết với **một tài khoản**.
+
+### Chơi với tư cách khách
+
+- Bấm "Chơi với tư cách khách" → **xác nhận đủ 16 tuổi** → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
+
+## Đề xuất (chưa duyệt)
+
+- **Điều khiển:**
+  - Máy tính: WASD + chuột.
+  - Điện thoại: joystick ảo bên trái, kéo màn hình bên phải để xoay camera.
+- **Camera:** góc nhìn thứ ba.
+- **Nhân vật:** avatar khối hộp, có bảng tên; động tác đứng/đi/chạy/nhảy.
+- **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.
+- **Lọc từ cấm:** xử lý trên server; chuẩn hóa trước khi so khớp (hoa/thường, có/không dấu, ký tự thay thế như `0`→`o`, khoảng trắng chen giữa).
+- **Emote** (vẫy tay, ngồi…).
+- **Khu minigame:** đi vào vùng → hiện nút tham gia → hàng chờ → phiên chơi.
+- **Tỷ lệ:** 1 khối voxel chi tiết = 0,25 m cho công trình; avatar cao khoảng 1,7 m.
+
+## Dự định tương lai (ngoài phạm vi hiện tại)
+
+> Ghi lại ý tưởng của người dùng để không quên. **Chưa làm, chưa thiết kế chi tiết.**
+
+### Ví (wallet)
+
+- **Tiền ảo** trong game.
+  - Nạp được bằng tiền thật.
+  - **Không bao giờ rút ra** thành tiền thật.
+- Nhận **một lần khi đăng ký**: **người ngoài 10k**, **sinh viên PTIT 20k**.
+- Người ngoài sau đó xác minh sinh viên được **cộng thêm 10k** (tổng cộng 20k).
+- Sau này có thể thêm **thưởng đăng nhập hằng ngày**.
+- Dùng để mua đồng phục, trang phục, đồ ăn… trong game.
+- Câu hỏi mở (trả lời sau, khi làm tính năng này):
+  1. Nạp tiền bằng phương thức thanh toán nào?
+  2. Tỷ giá quy đổi tiền thật sang tiền ảo là bao nhiêu?
+  3. Khách có được nhận gì không?
+  4. Thưởng đăng nhập hằng ngày: có làm không, thưởng bao nhiêu?
+
+### Minigame
+
+- Người dùng sẽ mô tả chi tiết (trò nào, ở khu nào, luật chơi, điểm, quyền theo cấp) **khi bắt đầu phát triển tính năng minigame**. Hiện chưa cần trả lời.
+
+## Câu hỏi mở
+
+1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
+2. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
+3. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu voxel?
+4. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
+5. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
+6. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
+7. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
+8. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
+9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
+10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
+11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
+12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?

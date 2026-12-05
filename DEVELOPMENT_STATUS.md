@@ -1,0 +1,60 @@
+# Tình trạng phát triển
+
+> **Tài liệu phải được cập nhật liên tục.** Mọi PR thay đổi code, quyết định, dữ liệu hoặc phạm vi phải cập nhật file này (và các tài liệu bị ảnh hưởng) **trong cùng PR**. Quyết định mới của người dùng được ghi lại ngay. PR thiếu cập nhật tài liệu là **chưa hoàn thành** (xem `AGENTS.md`, mục 6).
+
+Cập nhật lần cuối: 2026-12-05
+
+## Đã xong
+
+- **Kế hoạch kỹ thuật** và đề xuất công nghệ (lưu ngoài repo, đang chờ duyệt chính thức).
+- **Khung dự án client cơ bản** ([PR #1](https://github.com/haduyyy0709/PTIT-game/pull/1), **đã merge**):
+  - Three.js + TypeScript + Vite trong thư mục `client/`.
+  - Mặt đất voxel phẳng 48×48 ô, ánh sáng cơ bản, camera xoay quanh (chuột/cảm ứng), tự co giãn theo màn hình.
+  - README tiếng Việt hướng dẫn cài đặt và chạy.
+
+- **Bộ tài liệu dự án** ([PR #2](https://github.com/haduyyy0709/PTIT-game/pull/2), **đã merge**): `AGENTS.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md` và mẫu PR `.github/pull_request_template.md` có checklist "Đã cập nhật tài liệu".
+  - Quy tắc bắt buộc: tài liệu được cập nhật liên tục; PR thiếu cập nhật tài liệu là chưa hoàn thành.
+  - Đã ghi các quyết định về dữ liệu (2026-12-05):
+    - Tài khoản lưu tên, ngoại hình, mã SV/khoa/lớp.
+    - Đăng nhập: tên đăng nhập + mật khẩu, Google, Outlook (Microsoft) (mô tả ban đầu; thay cho "email + mật khẩu" trước đây).
+    - Luồng đăng nhập / đăng ký và màn hình đăng nhập đầu tiên (mô tả ban đầu, trong `GAME_DESIGN.md`).
+    - Đăng ký không hỏi tư cách sinh viên; ai cũng bắt đầu là người ngoài. Xác minh sinh viên bằng nút "Xác minh sinh viên" trong hồ sơ (dùng bất cứ lúc nào). Ngoại lệ: Outlook `@stu.ptit.edu.vn` là sinh viên ngay.
+    - Tạo tài khoản bằng tên đăng nhập: bắt buộc email, xác minh bằng mã (email `@stu.ptit.edu.vn` → sinh viên ngay); tên đăng nhập ≤ 24 ký tự, mật khẩu ≥ 6 ký tự.
+    - Tên hiển thị tách riêng, ≤ 24 ký tự, được trùng. Xác nhận 16+ khi đăng ký và khi chơi khách. Một email sinh viên một tài khoản. Có ô "Ghi nhớ đăng nhập".
+    - Email đăng ký: nhà cung cấp nào cũng được, mã gửi tự động. Xác nhận 16+ chỉ là ô tích.
+    - Quy tắc tên: có dấu tiếng Việt và dấu cách, không trống, không ký tự đặc biệt, lọc từ cấm.
+    - Sinh viên nhập mã SV/khoa/lớp ở lần đầu vào game; tên hiện = tên hiển thị + mã SV (vd. "Hà Duy - B21DCCN123"; 24 ký tự chỉ tính phần tên; mã SV chỉ sinh viên khác thấy).
+    - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
+    - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
+    - Admin/mod làm sau.
+    - Ba cấp quyền: khách < người ngoài < sinh viên PTIT (mô tả ban đầu, có thể chỉnh sửa).
+      - Sinh viên xác minh email `@stu.ptit.edu.vn` bằng mã gửi về hộp thư trường.
+      - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
+      - Khách có thời gian chờ chat khoảng 45 giây.
+      - Sinh viên có khu riêng và trang phục đặc biệt.
+    - Ghi chú "Dự định tương lai" (ngoài phạm vi hiện tại):
+      - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k); xác minh sinh viên sau được +10k.
+      - Minigame: người dùng sẽ mô tả khi bắt đầu làm.
+
+## Đang làm
+
+- Chưa có. Đang chờ người dùng duyệt bước tiếp theo.
+
+## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
+
+Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+
+1. Một avatar khối hộp đứng trên mặt đất.
+2. Điều khiển avatar: WASD trên máy tính, joystick ảo trên điện thoại; camera góc thứ ba.
+3. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
+4. Màn hình vào game: nhập tên khách + xác nhận 16+; bảng tên trên đầu.
+5. Chat công khai + lọc từ cấm thay bằng `*` trên server.
+6. Lint, test và CI cơ bản.
+
+## Câu hỏi mở
+
+- Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
+- Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
+- Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
+- Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).
