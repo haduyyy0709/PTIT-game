@@ -16,7 +16,7 @@
   - Đăng nhập bằng tên đăng nhập + mật khẩu, Google, hoặc Outlook (Microsoft). Chi tiết ở mục "Luồng đăng nhập / đăng ký".
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
-  - Tên hiển thị không cần duy nhất (được trùng).
+  - Tên hiển thị tách riêng với tên đăng nhập, tối đa 24 ký tự, không cần duy nhất (được trùng).
   - *Thay đổi so với trước:* thêm đăng nhập Outlook (Microsoft); "email + mật khẩu" được thay bằng "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt).
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
@@ -58,6 +58,7 @@ Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa ch�
 Cửa sổ đăng nhập gồm:
 
 - Ô **tên đăng nhập** và ô **mật khẩu**, nút đăng nhập
+- Ô tích **"Ghi nhớ đăng nhập"**
 - **Đăng nhập bằng Google**
 - **Đăng nhập bằng Outlook (Microsoft)**
 - **Chơi với tư cách khách**
@@ -67,16 +68,26 @@ Cửa sổ đăng nhập gồm:
 ### Đăng ký
 
 - Đăng ký **không hỏi** người chơi có phải sinh viên hay không. Chỉ cần một trong các cách:
-  - **Tạo tài khoản** bằng tên đăng nhập + mật khẩu;
+  - **Tạo tài khoản** bằng tên đăng nhập + mật khẩu (chi tiết bên dưới);
   - **Đăng nhập bằng Google**;
   - **Đăng nhập bằng Outlook (Microsoft)**.
 - Khi đăng ký bằng Google hoặc Outlook, hệ thống tự gửi email xác minh.
-- Sau khi đăng ký, mọi người đều bắt đầu là **người ngoài**.
-- **Ngoại lệ:** tài khoản Outlook có đuôi `@stu.ptit.edu.vn` là **sinh viên PTIT ngay**, không cần xác minh thêm.
+- Khi đăng ký phải **xác nhận đủ 16 tuổi**.
+- Sau khi đăng ký, người chơi mặc định là **người ngoài**, trừ hai trường hợp là **sinh viên PTIT ngay**:
+  - đăng nhập Outlook bằng tài khoản có đuôi `@stu.ptit.edu.vn` (không cần xác minh thêm);
+  - tạo tài khoản bằng tên đăng nhập với email `@stu.ptit.edu.vn` và xác minh mã thành công (xem dưới).
+
+#### Tạo tài khoản bằng tên đăng nhập + mật khẩu
+
+1. Nhập **tên đăng nhập** (tối đa 24 ký tự, không được trùng) và **mật khẩu** (ít nhất 6 ký tự).
+2. Nhập **email** (bắt buộc; người dùng nêu ví dụ là Gmail). Email dùng để khôi phục mật khẩu ("Quên mật khẩu").
+3. Hệ thống gửi **mã xác minh** tới email đó; nhập mã để hoàn tất đăng ký.
+4. Nếu email có đuôi `@stu.ptit.edu.vn`: mã được gửi về hộp thư Outlook của trường, và xác minh xong thì tài khoản là **sinh viên PTIT ngay**.
+5. Xác nhận đủ 16 tuổi.
 
 ### Xác minh sinh viên (trong game)
 
-Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng được **bất cứ lúc nào** sau khi đăng ký. Tài khoản tên đăng nhập và tài khoản Google dùng **chung một luồng**:
+Dành cho người chưa là sinh viên lúc đăng ký. Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng được **bất cứ lúc nào**. Tài khoản tên đăng nhập và tài khoản Google dùng **chung một luồng**:
 
 1. Bấm "Xác minh sinh viên".
 2. Nhập email `@stu.ptit.edu.vn`.
@@ -84,9 +95,11 @@ Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng đượ
 4. Nhập mã để xác nhận → vai trò thành **sinh viên PTIT**.
 5. Nhập **mã SV, khoa, lớp**.
 
+Một email sinh viên chỉ được liên kết với **một tài khoản**.
+
 ### Chơi với tư cách khách
 
-- Bấm "Chơi với tư cách khách" → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
+- Bấm "Chơi với tư cách khách" → **xác nhận đủ 16 tuổi** → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
 
 ## Đề xuất (chưa duyệt)
 
@@ -139,9 +152,6 @@ Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng đượ
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
 13. **Đăng nhập / đăng ký** (mô tả ban đầu ở mục "Luồng đăng nhập / đăng ký"):
-    - Người ngoài chỉ có tên đăng nhập + mật khẩu có cần email khôi phục để dùng "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
-    - Quy tắc tên đăng nhập và mật khẩu (độ dài, ký tự cho phép…)?
-    - Bước xác nhận 16+ đặt ở đâu (màn hình đăng nhập, khi đăng ký, khi bấm chơi khách)?
-    - Một email sinh viên chỉ được liên kết với một tài khoản?
-    - Sinh viên đăng nhập bằng Outlook `@stu.ptit.edu.vn` nhập mã SV, khoa, lớp ở đâu (ngay sau lần đăng nhập đầu hay trong hồ sơ)?
-    - Tên hiển thị có tách riêng với tên đăng nhập không?
+    - Tạo tài khoản bằng tên đăng nhập: chỉ chấp nhận Gmail, hay mọi nhà cung cấp email?
+    - Sinh viên trở thành sinh viên ngay lúc đăng ký (Outlook `@stu.ptit.edu.vn` hoặc email `@stu.ptit.edu.vn`) nhập mã SV, khoa, lớp lúc nào (ngay sau đăng ký hay sau trong hồ sơ)?
+    - Ký tự nào được phép trong tên đăng nhập và tên hiển thị? Có lọc từ cấm trong tên không?

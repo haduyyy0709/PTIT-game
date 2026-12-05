@@ -15,7 +15,14 @@
   - **Khách:** chưa đăng ký, ít quyền hơn người ngoài; chat có thời gian chờ khoảng 45 giây (cấu hình được).
   - **Người ngoài:** có tài khoản, không có mã SV/khoa/lớp. Không vào được một số khu; chat có thời gian chờ khoảng 30 giây (cấu hình được).
   - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**. Đăng ký không hỏi tư cách sinh viên; mọi tài khoản mới là người ngoài. Sau đó bấm **"Xác minh sinh viên"** trong hồ sơ (bất cứ lúc nào), xác minh email trường bằng **mã gửi về hộp thư**, rồi nhập mã SV, khoa, lớp. Ngoại lệ: đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn` là sinh viên ngay. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
-- **Tên hiển thị:** không cần duy nhất (được trùng tên).
+- **Tên hiển thị:** tách riêng với tên đăng nhập, tối đa 24 ký tự, không cần duy nhất (được trùng tên).
+- **Tạo tài khoản bằng tên đăng nhập** (*mô tả ban đầu, có thể chỉnh sửa*):
+  - tên đăng nhập tối đa 24 ký tự, không trùng; mật khẩu ít nhất 6 ký tự;
+  - **bắt buộc email**, xác minh bằng mã khi đăng ký (dùng để khôi phục mật khẩu);
+  - email `@stu.ptit.edu.vn` xác minh thành công → sinh viên PTIT ngay.
+- **Xác nhận 16+:** khi đăng ký và khi chơi khách.
+- **Một email sinh viên chỉ liên kết được một tài khoản.**
+- **"Ghi nhớ đăng nhập":** có ô tích trên màn hình đăng nhập (giữ phiên đăng nhập trên trình duyệt).
 - **Lịch sử chat:** lưu **1 ngày**. Nếu tải quá nặng có thể giảm xuống **2 giờ**, nên thời gian lưu phải **cấu hình được** (không viết cứng trong code).
 - **Từ cấm:** thay bằng `*`, danh sách cấu hình được.
 - **Vai trò quản trị viên/điều hành viên (admin/mod):** để sau, chưa đưa vào schema.
@@ -38,11 +45,13 @@
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
 | `id` | uuid | Khóa chính, trùng với id của Supabase Auth |
-| `username` | text | Tên đăng nhập; **unique** (nháp); chỉ có khi đăng ký bằng tên đăng nhập + mật khẩu; quy tắc: chưa chốt |
-| `display_name` | text | Tên hiển thị; **không unique**; có tách riêng với `username` không: chưa chốt |
+| `username` | text | Tên đăng nhập; **unique**, tối đa 24 ký tự; chỉ có khi đăng ký bằng tên đăng nhập + mật khẩu (mật khẩu ≥ 6 ký tự, chỉ lưu bản băm, do hệ thống Auth quản lý) |
+| `display_name` | text | Tên hiển thị; tách riêng với `username`; **không unique**; tối đa 24 ký tự |
+| `email` | text | Email tài khoản; **bắt buộc** với mọi tài khoản đã đăng ký (khách không có); với tài khoản tên đăng nhập dùng để khôi phục mật khẩu; với Google/Microsoft lấy từ nhà cung cấp |
+| `email_verified_at` | timestamptz | Thời điểm xác minh email; tài khoản tên đăng nhập phải xác minh xong mới hoàn tất đăng ký |
 | `role` | text | `guest` (khách), `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT); tài khoản mới là `outsider` (trừ Outlook `@stu.ptit.edu.vn`) |
-| `age_confirmed_16` | boolean | Đã xác nhận đủ 16 tuổi; cách xác nhận: chưa chốt |
-| `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student`; có unique (một email chỉ một tài khoản) không: chưa chốt |
+| `age_confirmed_16` | boolean | Đã xác nhận đủ 16 tuổi (khi đăng ký hoặc khi chơi khách); xác nhận bằng ô tích hay ngày sinh: chưa chốt |
+| `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student`; **unique** (một email chỉ một tài khoản). Nếu email tài khoản là `@stu.ptit.edu.vn` thì trùng với `email` |
 | `school_email_verified_at` | timestamptz | Thời điểm xác minh email trường |
 | `student_id` | text | Mã sinh viên; chỉ có ở `ptit_student` |
 | `faculty` | text | Khoa; chỉ có ở `ptit_student` |
@@ -113,14 +122,11 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 3. **Khu bị hạn chế:** khu nào người ngoài không vào được, khu nào là khu riêng của sinh viên?
 4. **Mã xác minh email:** mã có hiệu lực bao lâu, được nhập sai mấy lần?
 5. **Dữ liệu khách:** giữ bao lâu thì xóa nếu khách không đăng ký?
-6. **Tên hiển thị:** độ dài tối đa? Có lọc từ cấm trong tên không?
+6. **Tên hiển thị, tên đăng nhập:** ký tự nào được phép? Có lọc từ cấm trong tên không?
 7. **Xác nhận 16+:** chỉ cần tích ô xác nhận, hay phải nhập ngày sinh? Có cần lưu ngày sinh không?
 8. **Lịch sử chat:** lưu bản gốc hay bản đã lọc từ cấm?
 9. **Danh sách từ cấm:** trước khi có vai trò admin, ai sửa và sửa ở đâu (database hay file)? Có cần phân biệt từ cấm hoàn toàn và từ chỉ cảnh báo không?
 10. **Đăng nhập / đăng ký** (danh sách đầy đủ trong `GAME_DESIGN.md`, câu hỏi mở 13):
-    - Người ngoài chỉ có tên đăng nhập có cần email khôi phục cho "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
-    - Quy tắc tên đăng nhập, mật khẩu?
-    - Một email sinh viên chỉ liên kết được một tài khoản?
-    - Sinh viên Outlook `@stu.ptit.edu.vn` nhập mã SV, khoa, lớp ở đâu?
-    - Tên hiển thị có tách riêng với tên đăng nhập không?
+    - Tạo tài khoản bằng tên đăng nhập: chỉ chấp nhận Gmail hay mọi nhà cung cấp email?
+    - Người là sinh viên ngay lúc đăng ký nhập mã SV, khoa, lớp lúc nào?
 11. **Quyền riêng tư:** có cần cho người chơi xóa tài khoản và dữ liệu không? Cần chính sách quyền riêng tư ở mức nào (vì có lưu mã SV, khoa, lớp)?

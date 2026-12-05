@@ -21,6 +21,8 @@ Cập nhật lần cuối: 2026-12-05
     - Đăng nhập: tên đăng nhập + mật khẩu, Google, Outlook (Microsoft) (mô tả ban đầu; thay cho "email + mật khẩu" trước đây).
     - Luồng đăng nhập / đăng ký và màn hình đăng nhập đầu tiên (mô tả ban đầu, trong `GAME_DESIGN.md`).
     - Đăng ký không hỏi tư cách sinh viên; ai cũng bắt đầu là người ngoài. Xác minh sinh viên bằng nút "Xác minh sinh viên" trong hồ sơ (dùng bất cứ lúc nào). Ngoại lệ: Outlook `@stu.ptit.edu.vn` là sinh viên ngay.
+    - Tạo tài khoản bằng tên đăng nhập: bắt buộc email, xác minh bằng mã (email `@stu.ptit.edu.vn` → sinh viên ngay); tên đăng nhập ≤ 24 ký tự, mật khẩu ≥ 6 ký tự.
+    - Tên hiển thị tách riêng, ≤ 24 ký tự, được trùng. Xác nhận 16+ khi đăng ký và khi chơi khách. Một email sinh viên một tài khoản. Có ô "Ghi nhớ đăng nhập".
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
     - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.
@@ -48,7 +50,7 @@ Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ v�
 ## Câu hỏi mở
 
 - Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
-- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: các câu về đăng nhập/đăng ký như email khôi phục, quy tắc tên đăng nhập/mật khẩu, vị trí xác nhận 16+, một email SV một tài khoản; mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: chỉ Gmail hay mọi email khi tạo tài khoản, lúc nào nhập mã SV/khoa/lớp với người là sinh viên ngay khi đăng ký, ví +10k khi xác minh sinh viên sau; mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
 - Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).
