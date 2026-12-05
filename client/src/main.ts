@@ -58,6 +58,19 @@ controls.minPolarAngle = Math.PI * 0.15;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.update();
 
+// OrbitControls turns a left-drag into a pan while Shift/Ctrl/Meta is held, and panning is
+// disabled, so holding Shift to run would block camera rotation. Swapping the left button to
+// PAN for modified presses makes OrbitControls invert it back to rotate. Capture phase runs
+// before OrbitControls' own pointerdown listener.
+renderer.domElement.addEventListener(
+  "pointerdown",
+  (e) => {
+    const modified = e.shiftKey || e.ctrlKey || e.metaKey;
+    controls.mouseButtons.LEFT = modified ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  },
+  { capture: true },
+);
+
 let dragging = false;
 let sinceDrag = Infinity;
 controls.addEventListener("start", () => (dragging = true));

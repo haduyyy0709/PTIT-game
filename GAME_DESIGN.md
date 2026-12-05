@@ -129,7 +129,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
   - Hướng đi tính theo hướng camera ("lên" là đi ra xa camera).
 - **Camera góc thứ ba:** đi theo sau nhân vật.
-  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ.
+  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ. Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
   - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
 - **Chạy và nhảy** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh và rộng hơn.
