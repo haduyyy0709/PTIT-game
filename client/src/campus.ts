@@ -401,8 +401,15 @@ function addTower() {
   const podH = 8.1;
   const podSouth = 5.4;
   const podEast = 2.4;
-  // Grey podium, wider than the shaft, with the entrance facing Sân A2.
-  wall(x - 0.15, 0, z - 0.15, w + 0.15 + podEast, podH, d + 0.15 + podSouth, C.a2Podium, 0.06);
+  // Grey base under the tower. The southwest corner is cut back so the hall
+  // and this base share one diagonal face (the one-stop office).
+  const podX = x - 0.15;
+  const podZ = z - 0.15;
+  const podW = w + 0.15 + podEast;
+  const frontX = 42.2;
+  const cutZ = 13.2;
+  wall(podX, 0, podZ, podW, podH, cutZ - podZ, C.a2Podium, 0.06);
+  wall(frontX, 0, cutZ, podX + podW - frontX, podH, z + d + podSouth - cutZ, C.a2Podium, 0.06);
   wall(x + 0.4, podH, z + 0.4, w - 0.8, roofY - podH, d - 0.8, C.a2, 0.1);
   box(x + 1.1, roofY, z + 1.1, w - 2.2, 0.55, d - 3.4, C.a2Roof, 0.05);
 
@@ -467,18 +474,8 @@ function addTower() {
   pane(54.7, 1.4, faceZ + 0.1, 2.05, 4.35, 0.05, 0x2f6f6c, 0.82);
   for (const mx of [52.3, 54.5, 56.8]) box(mx, 1.3, faceZ + 0.14, 0.1, 4.55, 0.07, 0xd7dbdf);
   box(52.3, 3.45, faceZ + 0.14, 4.6, 0.08, 0.07, 0xd7dbdf);
-  // One-stop office: the dark glass room left of the columns. Not an interior.
-  const officeX = 40.85;
-  const officeW = 8.6;
-  box(officeX, 0.12, faceZ - 0.02, officeW, 3.5, 0.22, 0x1a3036);
-  pane(officeX + 0.12, 0.28, faceZ + 0.18, officeW - 0.24, 3.15, 0.05, 0x102e34, 0.78);
-  for (let i = 0; i <= 4; i++) {
-    box(officeX + (officeW / 4) * i - 0.04, 0.22, faceZ + 0.22, 0.08, 3.25, 0.05, 0xd5d8dc);
-  }
-  box(officeX, 1.8, faceZ + 0.22, officeW, 0.07, 0.05, 0xd5d8dc);
-  addLabel("Văn phòng một cửa", officeX + officeW / 2, 4.7, faceZ + 0.8, 1.25);
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
-  a2mark.position.set(officeX + 1.5, 6.05, faceZ + 0.16);
+  a2mark.position.set(45.6, 4.15, faceZ + 0.16);
   group.add(a2mark);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
@@ -494,9 +491,25 @@ function addHall() {
   const bayX0 = -3.2;
   const bayX1 = 14;
   const bayZ0 = HALL_SOUTH - 6.4;
-  wall(x, 0, z, w, roofY, bayZ0 - z, C.hall);
-  wall(x, 0, bayZ0, bayX0 - x, roofY, HALL_SOUTH - bayZ0, C.hall);
-  wall(bayX1, 0, bayZ0, x + w - bayX1, roofY, HALL_SOUTH - bayZ0, C.hall);
+  // Same grey as the A2 podium: the hall and the tower base are one mass.
+  // Above the base the hall keeps its rectangle. The base turns on a diagonal
+  // between the hall front and the podium front; that face is the one-stop office.
+  const wingX1 = 34;
+  const joinX = 42.2;
+  const joinZ = 17.9;
+  const noseZ = 24;
+  wall(x, 0, z, w, roofY, bayZ0 - z, C.a2Podium);
+  wall(x, 0, bayZ0, bayX0 - x, roofY, HALL_SOUTH - bayZ0, C.a2Podium);
+  wall(bayX1, 0, bayZ0, wingX1 - bayX1, F2, HALL_SOUTH - bayZ0, C.a2Podium);
+  wall(bayX1, F2, bayZ0, x + w - bayX1, roofY - F2, HALL_SOUTH - bayZ0, C.a2Podium);
+  const run = joinX - wingX1;
+  const drop = noseZ - joinZ;
+  for (let i = 0; i < 6; i++) {
+    const xb = wingX1 + (run * (i + 1)) / 6;
+    const zSouth = noseZ - ((xb - wingX1) / run) * drop;
+    wall(wingX1 + (run * i) / 6, 0, bayZ0, run / 6 + 0.08, F2, zSouth - bayZ0, C.a2Podium);
+  }
+  addOfficeChamfer(wingX1, noseZ, joinX, joinZ, F2);
   box(x - 0.12, roofY, z - 0.12, w + 0.24, 0.7, d + 0.28, C.hallDark, 0.06);
 
   // Upper lobby floor west of the stair, level with floor 2, open to the bridge.
@@ -507,14 +520,13 @@ function addHall() {
   wall(hallDeckX0, F2, bayZ0, HALL_STAIR.x1 - hallDeckX0, 1.15, 0.28, C.rail);
   addStair(HALL_STAIR, C.lobby);
 
-  strip(x + 1, G + 0.7, HALL_SOUTH + 0.08, 14, 1.7, 0.08, C.hallGlass);
-  strip(34.8, G + 0.7, HALL_SOUTH + 0.08, 5.2, 1.7, 0.08, C.hallGlass);
+  strip(x + 1, G + 0.7, HALL_SOUTH + 0.08, 12, 1.7, 0.08, C.hallGlass);
   strip(x + 1, F2 + 0.55, HALL_SOUTH + 0.08, bayX0 - x - 0.5, 1.5, 0.08, C.hallGlass);
-  strip(bayX1 + 0.4, F2 + 0.55, HALL_SOUTH + 0.08, x + w - bayX1 - 1, 1.5, 0.08, C.hallGlass);
+  strip(bayX1 + 0.4, F2 + 0.55, HALL_SOUTH + 0.08, wingX1 - bayX1 - 0.8, 1.5, 0.08, C.hallGlass);
 
   // Passages to the tower on both upper floors (visual; the buildings stay solid).
-  box(x + w - 4.2, G + 0.45, HALL_SOUTH + 0.05, 3.4, 2.3, 0.1, C.passage);
-  box(x + w - 4.2, F2 + 0.4, HALL_SOUTH + 0.05, 3.4, 2.2, 0.1, C.passage);
+  box(30.2, G + 0.45, HALL_SOUTH + 0.05, 3.2, 2.3, 0.1, C.passage);
+  box(30.2, F2 + 0.4, HALL_SOUTH + 0.05, 3.2, 2.2, 0.1, C.passage);
 
   // Garage door on the north face, toward the canteen.
   box(x + w * 0.35, 0.12, z - 0.12, 9, 3.3, 0.14, C.garage);
@@ -541,6 +553,45 @@ function addHall() {
   pane(doorX, sill + 2.28, HALL_SOUTH + 0.28, doorW, 0.05, 4.0, 0x8fd8e6, 0.5);
 
   addLabel("Hội trường A2", x + 8, roofY + 2.6, z + d * 0.45, 2.2);
+}
+
+/** Diagonal face where the hall meets the A2 base. That face is the one-stop office. */
+function addOfficeChamfer(x0: number, z0: number, x1: number, z1: number, height: number) {
+  const dx = x1 - x0;
+  const dz = z1 - z0;
+  const len = Math.hypot(dx, dz);
+  const theta = Math.atan2(-dz, dx);
+  const thick = 0.42;
+  const cx = (x0 + x1) / 2;
+  const cz = (z0 + z1) / 2;
+  const shell = new THREE.Mesh(new THREE.BoxGeometry(len, height, thick), mat(C.a2Podium));
+  shell.position.set(cx, height / 2, cz);
+  shell.rotation.y = theta;
+  group.add(shell);
+  const outward = thick / 2 + 0.04;
+  const ox = Math.sin(theta) * outward;
+  const oz = Math.cos(theta) * outward;
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(len - 0.5, 3.7, 0.06), mat(0x102e34, 0.82));
+  glass.position.set(cx + ox, 2.05, cz + oz);
+  glass.rotation.y = theta;
+  group.add(glass);
+  for (let i = 0; i <= 4; i++) {
+    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.7, 0.05), mat(0xd5d8dc));
+    const along = -len / 2 + 0.3 + ((len - 0.6) * i) / 4;
+    mullion.position.set(cx + ox + Math.cos(theta) * along, 2.05, cz + oz - Math.sin(theta) * along);
+    mullion.rotation.y = theta;
+    group.add(mullion);
+  }
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(len - 0.5, 0.07, 0.05), mat(0xd5d8dc));
+  rail.position.set(cx + ox, 2.05, cz + oz);
+  rail.rotation.y = theta;
+  group.add(rail);
+  addLabel("Văn phòng một cửa", cx + Math.sin(theta) * 1.4, 5.4, cz + Math.cos(theta) * 1.4, 1.2);
+  const steps = 7;
+  for (let i = 0; i < steps; i++) {
+    const t = (i + 0.5) / steps;
+    solid(x0 + dx * t - 0.65, 0, z0 + dz * t - 0.65, 1.3, height, 1.3);
+  }
 }
 
 function addBridge() {
