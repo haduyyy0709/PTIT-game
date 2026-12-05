@@ -2,7 +2,7 @@
 
 Game campus voxel nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
 
-Hiện tại: một mặt đất khối vuông (voxel) phẳng và **một nhân vật khối hộp đi lại được** (bàn phím hoặc joystick cảm ứng), camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
+Hiện tại: một mặt đất khối vuông (voxel) phẳng và **một nhân vật khối hộp đi lại được** (bàn phím hoặc joystick cảm ứng) có bảng tên trên đầu, camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
 
 Tài liệu dự án: `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`. AI agent phải đọc `AGENTS.md` trước khi làm việc.
 
@@ -46,4 +46,5 @@ client/            Giao diện game (Three.js + TypeScript + Vite)
   src/avatar.ts    Nhân vật khối hộp và hoạt ảnh đi
   src/input.ts     Bàn phím và joystick cảm ứng
   src/movement.ts  Di chuyển theo hướng camera, giới hạn trong mặt đất
+  src/nameTag.ts   Bảng tên trên đầu nhân vật
 ```
