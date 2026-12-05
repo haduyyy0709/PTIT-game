@@ -12,7 +12,7 @@
 - **Đăng nhập:** Google, và email + mật khẩu.
 - **Khách:** dữ liệu tạm thời; khi đăng ký tài khoản thì dữ liệu khách được chuyển sang tài khoản.
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (*mô tả ban đầu, có thể chỉnh sửa*; bảng quyền trong `GAME_DESIGN.md`):
-  - **Khách:** chưa đăng ký, ít quyền hơn người ngoài.
+  - **Khách:** chưa đăng ký, ít quyền hơn người ngoài; chat có thời gian chờ khoảng 45 giây (cấu hình được).
   - **Người ngoài:** có tài khoản, không có mã SV/khoa/lớp. Không vào được một số khu; chat có thời gian chờ khoảng 30 giây (cấu hình được).
   - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**, xác minh bằng **mã gửi về hộp thư trường (Outlook)**, sau đó nhập mã SV, khoa, lớp. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
 - **Tên hiển thị:** không cần duy nhất (được trùng tên).
@@ -92,6 +92,7 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 - Báo cáo/chặn người chơi (đề xuất trong kế hoạch, chưa duyệt).
 - Vị trí cuối, điểm minigame, bạn bè: người dùng đã chốt là **tạm thời không lưu**.
 - Vật phẩm, thành tựu: chưa bàn.
+- **Ví (dự định tương lai, chỉ là ghi chú nháp):** người ngoài nhận 10k, sinh viên PTIT nhận 20k khi đăng nhập để dùng dịch vụ trong game (xem `GAME_DESIGN.md`, mục "Dự định tương lai"). Chưa thiết kế bảng. Nếu làm, có thể cần số dư theo người chơi và lịch sử giao dịch; cách thiết kế phụ thuộc vào câu trả lời: tiền thật (VND) hay tiền ảo, nhận một lần hay định kỳ, mua được gì, khách có được nhận không.
 
 ## Câu hỏi mở về dữ liệu
 

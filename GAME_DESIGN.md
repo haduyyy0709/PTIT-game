@@ -34,12 +34,12 @@
 | Quyền | Khách | Người ngoài | Sinh viên PTIT |
 |---|---|---|---|
 | Đi dạo khu vực công cộng | Có | Có | Có |
-| Chat công khai | Chưa chốt | Có (có thời gian chờ) | Có |
+| Chat công khai | Có (có thời gian chờ) | Có (có thời gian chờ) | Có |
 | Lưu dữ liệu lâu dài | Không (tạm thời, chuyển sang tài khoản khi đăng ký) | Có | Có |
 | Vào một số khu bị hạn chế | Không¹ | **Không** | Có |
 | Vào khu riêng dành cho sinh viên | Không¹ | Không | **Có** |
 | Trang phục đặc biệt | Không¹ | Không | **Có** |
-| Thời gian chờ giữa hai tin chat | Chưa chốt (ít nhất bằng người ngoài¹) | **Khoảng 30 giây** (cấu hình được) | Chưa chốt |
+| Thời gian chờ giữa hai tin chat | **Khoảng 45 giây** (cấu hình được) | **Khoảng 30 giây** (cấu hình được) | Chưa chốt |
 | Hạn chế riêng của khách (ngoài các mục trên) | Chưa chốt | — | — |
 | Minigame | Chưa chốt | Chưa chốt | Chưa chốt |
 | Quyền thêm khác của sinh viên | — | — | Sẽ bổ sung sau |
@@ -62,6 +62,19 @@ Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa ch�
 - **Khu minigame:** đi vào vùng → hiện nút tham gia → hàng chờ → phiên chơi.
 - **Tỷ lệ:** 1 khối voxel chi tiết = 0,25 m cho công trình; avatar cao khoảng 1,7 m.
 
+## Dự định tương lai (ngoài phạm vi hiện tại)
+
+> Ghi lại ý tưởng của người dùng để không quên. **Chưa làm, chưa thiết kế chi tiết.**
+
+### Ví (wallet)
+
+- Khi đăng nhập, **người ngoài nhận 10k**, **sinh viên PTIT nhận 20k** để dùng cho các dịch vụ trong game.
+- Câu hỏi mở:
+  1. Đây là tiền thật (VND) hay tiền ảo trong game?
+  2. Nhận một lần khi đăng ký, hay nhận định kỳ (mỗi ngày/tuần/tháng…)?
+  3. Dùng để mua những dịch vụ gì?
+  4. Khách có được nhận gì không?
+
 ## Câu hỏi mở
 
 1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
@@ -73,7 +86,7 @@ Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa ch�
 7. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
 8. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
 9. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
-10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT?
+10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT? (Liên quan tới ví trong mục "Dự định tương lai".)
 11. **Thiết bị yếu nhất** cần hỗ trợ là gì?
-12. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của khách và sinh viên là bao nhiêu? Quyền với minigame theo từng cấp?
+12. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)? Quyền với minigame theo từng cấp?
 13. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?

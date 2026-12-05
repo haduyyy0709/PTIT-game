@@ -24,6 +24,8 @@ Cập nhật lần cuối: 2026-12-05
     - Ba cấp quyền: khách < người ngoài < sinh viên PTIT (mô tả ban đầu, có thể chỉnh sửa).
       - Sinh viên xác minh email `@stu.ptit.edu.vn` bằng mã gửi về hộp thư trường.
       - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
+      - Khách có thời gian chờ chat khoảng 45 giây.
+    - Ghi chú "Dự định tương lai": ví (người ngoài nhận 10k, sinh viên nhận 20k), ngoài phạm vi hiện tại.
       - Sinh viên có khu riêng và trang phục đặc biệt.
     - Tên hiển thị được trùng.
 
