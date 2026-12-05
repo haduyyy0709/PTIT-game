@@ -13,8 +13,8 @@ import { MAX_STEP } from "./movement";
  * Map data: © OpenStreetMap contributors, ODbL 1.0.
  *
  * P Coffee is the hall's left ground corner: two faces, corner glass, the
- * south face toward A1. The one-stop office is a ground-floor kiosk on the
- * court side of the A2 porch, not a diagonal glass wall.
+ * south face toward A1. The one-stop office rooms are not built, and the
+ * grey kiosk that stood in front of A2 has been removed.
  * The A1 north gallery (17 m east of the bridge) is still a placeholder.
  * The gate opens onto Sân A2, which sits in front of the A2 tower. A1 is
  * west of the hall; the hall meets the tower. A simple grass pitch sits
@@ -208,17 +208,6 @@ const A1_EAST_STAIR: Stair = {
   rise: 0.96,
   along: "x",
 };
-/** Short stair on the one-stop office front, between the chamfer and the counter. */
-const OFFICE_STAIR: Stair = {
-  x0: 43.8,
-  x1: 46.2,
-  z0: 34.4,
-  z1: 32.85,
-  steps: 4,
-  rise: 0.64,
-  along: "z",
-};
-
 let group: THREE.Group;
 const materials = new Map<string, THREE.MeshLambertMaterial>();
 
@@ -437,17 +426,62 @@ function addA1BackGarden() {
     box(bx + 0.08, 0.2, 27.28, 0.08, 0.24, 0.08, 0x2c3136);
     box(bx + 1.38, 0.2, 27.28, 0.08, 0.24, 0.08, 0x2c3136);
   }
-  for (const [tx, tz] of [
-    [-28, 26.2],
-    [-14, 26.8],
-    [8.5, 26.4],
-  ] as const) {
-    box(tx, 0, tz, 0.4, 3.4, 0.4, 0x6b4a32);
-    solid(tx, 0, tz, 0.4, 2.2, 0.4);
-    box(tx - 1.05, 2.7, tz - 1.05, 2.5, 1.35, 2.5, 0x3d7a45);
+  box(-22, 0.04, 25.2, 7.5, 0.05, 3.4, brick);
+  box(-14, 0.04, 23.4, 6.2, 0.05, 3.2, brick);
+  for (const px of [-40, -30, -16, 8, 14]) {
+    box(px, 0.12, 26.15, 1.35, 0.42, 1.15, 0xc4a882);
+    box(px + 0.28, 0.5, 26.4, 0.78, 0.38, 0.65, 0x2f7a3a);
   }
+  addGardenTree(-9.5, 21.2, 5.2);
+  addGardenTree(8.2, 20.4, 4.2);
+  addGardenTree(-30, 22.6, 3.8);
+  addLovePtitSign(-18.5, 23.6);
+  addLabel("Thượng Uyển", -16, 4.2, 21.5, 1.3);
   addYouthParkSign(-24, 28.4, 31.2);
   addA1DoorAndSign();
+}
+
+function addGardenTree(x: number, z: number, crown: number) {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.45, 4.2, 7), mat(0x6b4a32));
+  trunk.position.set(x, 2.1, z);
+  const leaves = new THREE.Mesh(new THREE.SphereGeometry(crown, 7, 5), mat(0x2a7a38));
+  leaves.position.set(x, 4.6, z);
+  group.add(trunk, leaves);
+  solid(x - 0.4, 0, z - 0.4, 0.8, 3.2, 0.8);
+}
+
+/** Red I, heart, PTIT and a yellow star in the lawn. Simple shapes, not a copied logo. Faces north, into the garden. */
+function addLovePtitSign(x: number, z: number) {
+  const red = 0xd3262a;
+  const g = new THREE.Group();
+  const slab = (lx: number, ly: number, w: number, h: number) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.28), mat(red));
+    mesh.position.set(lx, ly, 0);
+    g.add(mesh);
+  };
+  slab(0, 1.15, 0.36, 1.55);
+  const heart = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.2, 0.26), heartMaterial());
+  heart.position.set(1.05, 1.2, 0);
+  g.add(heart);
+  slab(2.15, 1.15, 0.26, 1.55);
+  slab(2.4, 1.75, 0.5, 0.22);
+  slab(2.4, 1.15, 0.4, 0.2);
+  slab(2.7, 1.42, 0.18, 0.66);
+  slab(3.2, 1.8, 0.82, 0.22);
+  slab(3.2, 1.05, 0.24, 1.3);
+  slab(3.85, 1.15, 0.28, 1.55);
+  slab(4.6, 1.8, 0.82, 0.22);
+  slab(4.6, 1.05, 0.24, 1.3);
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), mat(0xf2c14e));
+  star.position.set(4.85, 2.25, 0.04);
+  g.add(star);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.2, 0.8), mat(0xe6e1d6));
+  base.position.set(2.4, 0.22, 0);
+  g.add(base);
+  g.position.set(x, 0, z);
+  g.rotation.y = Math.PI;
+  group.add(g);
+  solid(x - 5.6, 0, z - 0.35, 5.9, 2.2, 0.7);
 }
 
 /** Wood board over the brick path. Simple lettering, not a copied logo. */
@@ -469,10 +503,7 @@ function addYouthParkSign(x: number, z0: number, z1: number) {
   group.add(line1, line2);
 }
 
-/**
- * East end of A1: the door looks out over a concrete lot.
- * Red block letters I, a heart, PTIT, and a yellow star stand in front of it.
- */
+/** East end of A1: glass door, columns and a short stair over a concrete lot. */
 function addA1DoorAndSign() {
   const faceX = A1.x + A1.w;
   const doorZ = 40.2;
@@ -486,44 +517,7 @@ function addA1DoorAndSign() {
     group.add(column);
     solid(faceX + 0.85, doorY, cz - 0.32, 0.64, 3.5, 0.64);
   }
-  addLovePtitSign(faceX + 8.4, doorZ + 8.2);
   box(faceX + 0.3, 0.03, 36.5, 14, 0.05, 16, C.concrete);
-  addCar(faceX + 9, 41, 0xd9d5cc);
-  addCar(faceX + 11, 47.5, 0x3e5880);
-  addCar(faceX + 7.5, 51, 0xb5524a);
-}
-
-function addLovePtitSign(x: number, z: number) {
-  const red = 0xd3262a;
-  const g = new THREE.Group();
-  const slab = (lx: number, ly: number, w: number, h: number) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.32), mat(red));
-    mesh.position.set(lx, ly, 0);
-    g.add(mesh);
-  };
-  slab(0, 1.2, 0.4, 1.65);
-  const heart = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.35, 0.3), heartMaterial());
-  heart.position.set(1.15, 1.25, 0);
-  g.add(heart);
-  slab(2.35, 1.2, 0.28, 1.65);
-  slab(2.62, 1.82, 0.55, 0.26);
-  slab(2.62, 1.2, 0.42, 0.22);
-  slab(2.95, 1.5, 0.2, 0.72);
-  slab(3.45, 1.9, 0.9, 0.24);
-  slab(3.45, 1.1, 0.26, 1.4);
-  slab(4.15, 1.2, 0.3, 1.65);
-  slab(4.95, 1.9, 0.9, 0.24);
-  slab(4.95, 1.1, 0.26, 1.4);
-  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.34), mat(0xf2c14e));
-  star.position.set(5.2, 2.35, 0.05);
-  g.add(star);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.22, 0.9), mat(0xe6e1d6));
-  base.position.set(2.7, 0.28, 0);
-  g.add(base);
-  g.position.set(x, 0, z);
-  g.rotation.y = Math.PI / 2;
-  group.add(g);
-  solid(x - 0.2, 0, z - 6.2, 0.7, 2.3, 6.3);
 }
 
 /** South face of A1, the garden seen from the gate: curved path, beds, white trunks, a blue sign. */
@@ -743,8 +737,8 @@ function addHall() {
   const bayX0 = -3.2;
   const bayX1 = 14;
   const bayZ0 = HALL_SOUTH - 6.4;
-  // Grey mass matches the A2 podium. The join stays solid. The one-stop office
-  // is a ground-floor kiosk that sticks out toward the court, not this wall.
+  // Grey mass matches the A2 podium. The join stays solid. The protruding
+  // one-stop kiosk in front of this face was removed.
   const wingX1 = 34;
   const joinX = 46;
   const joinZ = 28;
@@ -758,7 +752,6 @@ function addHall() {
     const zSouth = HALL_SOUTH + ((xa - wingX1) / run) * drop;
     wall(xa, 0, bayZ0, run / 6 + 0.08, roofY, Math.max(0.3, zSouth - bayZ0), C.a2Podium);
   }
-  addOfficeKiosk();
   box(x - 0.12, roofY, z - 0.12, w + 0.24, 0.7, d + 0.28, C.hallDark, 0.06);
 
   // Upper lobby floor west of the stair, level with floor 2, open to the bridge.
@@ -813,53 +806,6 @@ function addHall() {
   for (let i = 0; i < 7; i++) box(36.3, 0.38 + i * 0.36, 22.34, 4.4, 0.05, 0.04, 0x141618);
 
   addLabel("Hội trường A2", x + 8, roofY + 2.6, z + d * 0.45, 2.2);
-}
-
-/**
- * One-stop office, from the 2025 plan's public edge only.
- * Looking from the court: a door and one step on the left, a chamfer,
- * a short stair, then the counter front. Interior rooms are not built.
- */
-function addOfficeKiosk() {
-  const h = 3.5;
-  const xL = 37.6;
-  const xChamfer = 41.6;
-  const xStair = 43.8;
-  const xCounter = 46.2;
-  const xR = 48.8;
-  const zBack = 26.2;
-  const zDoor = 30.8;
-  const zFront = 32.8;
-
-  wall(xL, 0, zBack, 0.24, h, zDoor - zBack, C.a2Podium);
-  wall(xL, 0, zBack, xR - xL, h, 0.24, C.a2Podium);
-  wall(xR - 0.24, 0, zBack, 0.24, h, zFront - zBack, C.a2Podium);
-  solid(xL + 0.24, 0, zDoor - 0.2, xChamfer - xL - 0.24, h, 0.2);
-  pane(xL + 0.4, 0.12, zDoor, 1.45, 2.55, 0.06, 0x102e34, 0.9);
-  pane(xL + 2.05, 0.18, zDoor, xChamfer - xL - 2.3, 2.45, 0.05, 0x1a3c40, 0.8);
-  box(xL + 0.35, 0, zDoor + 0.02, 2.5, 0.16, 0.8, 0xd08a78);
-  plate(xL + 0.35, xL + 2.85, zDoor + 0.02, zDoor + 0.82, 0.16);
-
-  const dx = xStair - xChamfer;
-  const dz = zFront - zDoor;
-  const chamfer = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx, dz), h, 0.28), mat(C.a2Podium));
-  chamfer.position.set(xChamfer + dx / 2, h / 2, zDoor + dz / 2);
-  chamfer.rotation.y = -Math.atan2(dz, dx);
-  group.add(chamfer);
-  solid(xChamfer - 0.15, 0, zDoor - 0.15, dx + 0.3, h, dz + 0.3);
-
-  addStair(OFFICE_STAIR, 0xd08a78);
-  plate(xStair, xCounter, zFront - 0.15, OFFICE_STAIR.z1, OFFICE_STAIR.rise);
-
-  solid(xCounter, 0, zFront - 0.16, xR - xCounter - 0.24, h, 0.16);
-  pane(xCounter + 0.1, 0.15, zFront, xR - xCounter - 0.4, 2.5, 0.05, 0x1a3c40, 0.8);
-  box(xCounter + 0.25, 0.95, zFront - 0.55, xR - xCounter - 0.7, 0.08, 0.42, 0xd7c4a2);
-  for (const mx of [xCounter + 0.05, xCounter + 1.2, xR - 0.35]) {
-    box(mx, 0.12, zFront + 0.04, 0.07, 2.6, 0.05, 0xd7dbdf);
-  }
-
-  box(xL - 0.12, h, zBack - 0.1, xR - xL + 0.24, 0.2, zFront - zBack + 0.28, C.a2Podium);
-  addLabel("Văn phòng một cửa", (xL + xR) / 2, h + 1.35, zFront + 1.1, 1.15);
 }
 
 function addBridge() {
@@ -1072,25 +1018,7 @@ function addCourt() {
   lines.forEach((m, i) => mesh.setMatrixAt(i, m));
   group.add(mesh);
 
-  const cars = [
-    { x: 36, z: 42, color: 0x2c2c2c },
-    { x: 44, z: 48, color: 0xd9d5cc },
-    { x: 66, z: 46, color: 0x3e5880 },
-    { x: 58, z: 54, color: 0x1a1a1a },
-    { x: 38, z: 58, color: 0xb5524a },
-    { x: 68, z: 60, color: 0xc8c8c8 },
-  ];
-  for (const car of cars) addCar(car.x, car.z, car.color);
   addLabel("Sân A2", COURT.x + COURT.w / 2, 4.2, COURT.z + 12, 1.8);
-}
-
-function addCar(x: number, z: number, color: number) {
-  const body = new THREE.Mesh(geo(1.85, 1.05, 4.15, 0.12), mat(color));
-  body.position.set(x, 0.72, z);
-  const cabin = new THREE.Mesh(geo(1.6, 0.75, 2.05, 0.1), mat(C.carGlass));
-  cabin.position.set(x, 1.5, z - 0.15);
-  group.add(body, cabin);
-  solid(x - 0.95, 0.2, z - 2.15, 1.9, 1.5, 4.3);
 }
 
 function strip(x: number, y: number, z: number, w: number, h: number, d: number, color: number) {
@@ -1119,8 +1047,6 @@ export function sampleCampus(x: number, z: number, feetY: number): { floor: numb
   consider(stairHeight(PODIUM_STAIR, x, z));
   consider(stairHeight(A1_CORNER_STAIR, x, z));
   consider(stairHeight(A1_EAST_STAIR, x, z));
-  consider(stairHeight(OFFICE_STAIR, x, z));
-
   const body0 = feetY + 0.25;
   const body1 = feetY + 1.55;
   const radius = 0.22;
