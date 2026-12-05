@@ -9,7 +9,7 @@
 | Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đang chờ review) |
 | Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
 | Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến |
-| Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth) | Dự kiến |
+| Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
 | Asset 3D | MagicaVoxel / Blockbench → Blender → glTF (.glb) | Dự kiến |
 | Dữ liệu bản đồ | Footprint OpenStreetMap + ảnh thực tế | Dự kiến |
 | Hosting | Client trên Cloudflare Pages; game server ở Việt Nam hoặc Singapore | Dự kiến, chưa chọn nhà cung cấp |
@@ -18,7 +18,9 @@
 
 - **Three.js:** nhẹ, tải nhanh trên điện thoại, phù hợp nguyên tắc "mở link là chơi". Không dùng Unity/Godot xuất WebGL vì file nặng, khởi động chậm.
 - **Colyseus (dự kiến):** framework theo phòng, có sẵn đồng bộ trạng thái, ghép phòng, tái kết nối, mở rộng nhiều máy qua Redis.
-- **Supabase (dự kiến):** có sẵn đăng nhập ẩn danh (chơi khách), liên kết tài khoản, Postgres.
+- **Supabase (dự kiến):** có sẵn đăng nhập ẩn danh (chơi khách), liên kết tài khoản, Postgres, nhà cung cấp Google và Azure (Microsoft/Outlook).
+  - Lưu ý kỹ thuật: Supabase Auth đăng nhập mật khẩu theo email hoặc số điện thoại, không có sẵn đăng nhập theo **tên đăng nhập**. Cần một cách làm riêng (ví dụ ánh xạ tên đăng nhập sang một email nội bộ, hoặc hàm đăng nhập riêng trên server). Cách làm sẽ được đề xuất để người dùng duyệt khi tới bước này.
+  - Gửi mã xác minh tới email `@stu.ptit.edu.vn` cần một dịch vụ gửi email (chưa chọn).
 
 ## Cấu trúc thư mục
 

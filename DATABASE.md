@@ -9,12 +9,12 @@
   - ngoại hình avatar;
   - thông tin sinh viên: mã sinh viên, khoa, lớp (chỉ với vai trò "sinh viên PTIT", xem dưới).
 - **Tạm thời KHÔNG lưu:** vị trí cuối cùng trong game, điểm minigame, danh sách bạn bè.
-- **Đăng nhập:** Google, và email + mật khẩu.
+- **Đăng nhập** (*mô tả ban đầu, có thể chỉnh sửa*): tên đăng nhập + mật khẩu, Google, Outlook (Microsoft). Thay đổi so với trước: thêm Outlook; "email + mật khẩu" thành "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt). Luồng chi tiết trong `GAME_DESIGN.md`.
 - **Khách:** dữ liệu tạm thời; khi đăng ký tài khoản thì dữ liệu khách được chuyển sang tài khoản.
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (*mô tả ban đầu, có thể chỉnh sửa*; bảng quyền trong `GAME_DESIGN.md`):
   - **Khách:** chưa đăng ký, ít quyền hơn người ngoài; chat có thời gian chờ khoảng 45 giây (cấu hình được).
   - **Người ngoài:** có tài khoản, không có mã SV/khoa/lớp. Không vào được một số khu; chat có thời gian chờ khoảng 30 giây (cấu hình được).
-  - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**, xác minh bằng **mã gửi về hộp thư trường (Outlook)**, sau đó nhập mã SV, khoa, lớp. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
+  - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**. Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn` là sinh viên ngay; cách khác thì xác minh bằng **mã gửi về hộp thư trường**. Sau đó nhập mã SV, khoa, lớp. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
 - **Tên hiển thị:** không cần duy nhất (được trùng tên).
 - **Lịch sử chat:** lưu **1 ngày**. Nếu tải quá nặng có thể giảm xuống **2 giờ**, nên thời gian lưu phải **cấu hình được** (không viết cứng trong code).
 - **Từ cấm:** thay bằng `*`, danh sách cấu hình được.
@@ -22,14 +22,14 @@
 
 ## Công nghệ dự kiến
 
-- **Supabase**: Postgres + Auth (dự kiến, chưa duyệt chính thức). Supabase Auth hỗ trợ sẵn Google, email + mật khẩu và đăng nhập ẩn danh cho khách.
+- **Supabase**: Postgres + Auth (dự kiến, chưa duyệt chính thức), với nhà cung cấp đăng nhập Google và Azure (Microsoft), cùng đăng nhập ẩn danh cho khách. Đăng nhập bằng tên đăng nhập cần cách làm riêng (xem `ARCHITECTURE.md`).
 - Chỉ game server được ghi dữ liệu game (chống gian lận); client không ghi trực tiếp.
 - Game server xác thực JWT khi người chơi vào phòng.
 
 ## Khách và tài khoản
 
-- **Khách** (dự kiến): nhập tên + xác nhận 16+ → nhận phiên ẩn danh tạm thời, lưu trong trình duyệt.
-- **Đăng ký** (đã chốt): liên kết Google hoặc email + mật khẩu vào chính phiên khách đó, nên dữ liệu khách (tên, ngoại hình) chuyển sang tài khoản mà không mất.
+- **Khách:** bấm "Chơi với tư cách khách" → nhận phiên ẩn danh tạm thời, lưu trong trình duyệt. Vị trí bước xác nhận 16+: chưa chốt.
+- **Đăng ký** (đã chốt: dữ liệu khách chuyển sang tài khoản): liên kết tên đăng nhập, Google hoặc Microsoft vào chính phiên khách đó, nên dữ liệu khách (tên, ngoại hình) không mất.
 
 ## Bảng dự kiến (nháp)
 
@@ -38,16 +38,28 @@
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
 | `id` | uuid | Khóa chính, trùng với id của Supabase Auth |
-| `display_name` | text | Tên hiển thị; **không unique**; quy tắc độ dài/ký tự: chưa chốt |
+| `username` | text | Tên đăng nhập; **unique** (nháp); chỉ có khi đăng ký bằng tên đăng nhập + mật khẩu; quy tắc: chưa chốt |
+| `display_name` | text | Tên hiển thị; **không unique**; có tách riêng với `username` không: chưa chốt |
 | `role` | text | `guest` (khách), `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT) |
 | `age_confirmed_16` | boolean | Đã xác nhận đủ 16 tuổi; cách xác nhận: chưa chốt |
-| `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student` |
+| `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student`; có unique (một email chỉ một tài khoản) không: chưa chốt |
 | `school_email_verified_at` | timestamptz | Thời điểm xác minh email trường |
 | `student_id` | text | Mã sinh viên; chỉ có ở `ptit_student` |
 | `faculty` | text | Khoa; chỉ có ở `ptit_student` |
 | `class_name` | text | Lớp; chỉ có ở `ptit_student` |
 | `created_at` | timestamptz | |
 | `last_seen_at` | timestamptz | Dùng để dọn dữ liệu khách hết hạn |
+
+### `auth_identities`: cách đăng nhập của người chơi (nháp)
+
+Một người chơi có thể có nhiều cách đăng nhập. Nếu dùng Supabase Auth thì phần lớn thông tin này do Supabase lưu sẵn.
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `player_id` | uuid | Khóa ngoại → `players.id` |
+| `provider` | text | `username`, `google` hoặc `microsoft` |
+| `provider_email` | text | Email của tài khoản Google/Microsoft (nếu có) |
+| `created_at` | timestamptz | |
 
 ### `player_appearance`: ngoại hình avatar
 
@@ -105,4 +117,11 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 7. **Xác nhận 16+:** chỉ cần tích ô xác nhận, hay phải nhập ngày sinh? Có cần lưu ngày sinh không?
 8. **Lịch sử chat:** lưu bản gốc hay bản đã lọc từ cấm?
 9. **Danh sách từ cấm:** trước khi có vai trò admin, ai sửa và sửa ở đâu (database hay file)? Có cần phân biệt từ cấm hoàn toàn và từ chỉ cảnh báo không?
-10. **Quyền riêng tư:** có cần cho người chơi xóa tài khoản và dữ liệu không? Cần chính sách quyền riêng tư ở mức nào (vì có lưu mã SV, khoa, lớp)?
+10. **Đăng nhập / đăng ký** (danh sách đầy đủ trong `GAME_DESIGN.md`, câu hỏi mở 13):
+    - Người ngoài chỉ có tên đăng nhập có cần email khôi phục cho "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
+    - Google bỏ trống email sinh viên → người ngoài? Outlook không phải `@stu.ptit.edu.vn` → người ngoài?
+    - Quy tắc tên đăng nhập, mật khẩu?
+    - Một email sinh viên chỉ liên kết được một tài khoản?
+    - Mã SV, khoa, lớp nhập lúc nào?
+    - Tên hiển thị có tách riêng với tên đăng nhập không?
+11. **Quyền riêng tư:** có cần cho người chơi xóa tài khoản và dữ liệu không? Cần chính sách quyền riêng tư ở mức nào (vì có lưu mã SV, khoa, lớp)?

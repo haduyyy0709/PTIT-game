@@ -13,10 +13,11 @@
 - **Phong cách:** voxel / low-poly.
 - **Quy mô:** hơn 100 người đồng thời mỗi thế giới.
 - **Tài khoản:** có chơi khách (chỉ nhập tên) và tài khoản tùy chọn để lưu tiến trình.
-  - Đăng nhập bằng Google, hoặc email + mật khẩu.
+  - Đăng nhập bằng tên đăng nhập + mật khẩu, Google, hoặc Outlook (Microsoft). Chi tiết ở mục "Luồng đăng nhập / đăng ký".
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
   - Tên hiển thị không cần duy nhất (được trùng).
+  - *Thay đổi so với trước:* thêm đăng nhập Outlook (Microsoft); "email + mật khẩu" được thay bằng "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt).
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
@@ -27,9 +28,9 @@
 
 | Cấp | Ai | Cách có |
 |---|---|---|
-| **Khách** | Người chơi chưa đăng ký | Nhập tên + xác nhận 16+ (dự kiến); dữ liệu tạm thời |
-| **Người ngoài** | Có tài khoản, không phải sinh viên PTIT | Đăng ký bằng Google hoặc email + mật khẩu |
-| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` | Nhận **mã xác minh** gửi về hộp thư trường (Outlook), nhập mã, sau đó khai mã SV, khoa, lớp |
+| **Khách** | Người chơi chưa đăng ký | Bấm "Chơi với tư cách khách"; dữ liệu tạm thời |
+| **Người ngoài** | Có tài khoản, không phải sinh viên PTIT | Đăng ký mà không xác minh email trường |
+| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` đã xác minh | Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn`, hoặc xác minh email trường bằng mã (xem "Luồng đăng nhập / đăng ký"); sau đó có mã SV, khoa, lớp |
 
 | Quyền | Khách | Người ngoài | Sinh viên PTIT |
 |---|---|---|---|
@@ -48,9 +49,48 @@
 
 Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa chốt** (phụ thuộc bố cục campus).
 
+## Luồng đăng nhập / đăng ký
+
+> **Mô tả ban đầu, có thể chỉnh sửa.**
+
+### Màn hình đầu tiên khi mở trang
+
+Cửa sổ đăng nhập gồm:
+
+- Ô **tên đăng nhập** và ô **mật khẩu**, nút đăng nhập
+- **Đăng nhập bằng Google**
+- **Đăng nhập bằng Outlook (Microsoft)**
+- **Chơi với tư cách khách**
+- **Tạo tài khoản**
+- **Quên mật khẩu**
+
+### Đăng ký bằng Outlook (Microsoft)
+
+1. Người chơi chọn "Đăng nhập bằng Outlook (Microsoft)".
+2. Hệ thống tự gửi email xác minh.
+3. Nếu tài khoản có đuôi `@stu.ptit.edu.vn` → **sinh viên PTIT ngay**, không cần xác minh lần hai.
+4. Tài khoản Microsoft không phải `@stu.ptit.edu.vn` → chưa chốt (xem câu hỏi mở).
+
+### Đăng ký bằng Google
+
+1. Người chơi chọn "Đăng nhập bằng Google".
+2. Hệ thống tự gửi email xác minh.
+3. Hệ thống vẫn hỏi **email sinh viên** (`@stu.ptit.edu.vn`) để xác minh nếu muốn có vai trò sinh viên PTIT; xác minh bằng mã gửi về hộp thư trường.
+4. Bỏ trống email sinh viên → chưa chốt (xem câu hỏi mở).
+
+### Đăng ký bằng tên đăng nhập + mật khẩu
+
+1. Người chơi chọn "Tạo tài khoản", nhập tên đăng nhập và mật khẩu.
+2. Có ô tích **"Tôi là sinh viên PTIT"**.
+   - Tích → hiện ô **email sinh viên** (ô này chỉ hiện khi đã tích). Xác minh bằng **mã** gửi về hộp thư trường → sinh viên PTIT.
+   - Không tích, hoặc bỏ trống → **người ngoài**.
+
+### Chơi với tư cách khách
+
+- Bấm "Chơi với tư cách khách" → vào game với dữ liệu tạm thời; khi đăng ký thì dữ liệu được chuyển sang tài khoản.
+
 ## Đề xuất (chưa duyệt)
 
-- **Vào game:** nhập tên khách + xác nhận đủ 16 tuổi.
 - **Điều khiển:**
   - Máy tính: WASD + chuột.
   - Điện thoại: joystick ảo bên trái, kéo màn hình bên phải để xoay camera.
@@ -97,4 +137,13 @@ Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa ch�
 9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
-12. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?
+12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
+13. **Đăng nhập / đăng ký** (mô tả ban đầu ở mục "Luồng đăng nhập / đăng ký"):
+    - Người ngoài chỉ có tên đăng nhập + mật khẩu có cần email khôi phục để dùng "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
+    - Đăng ký bằng Google mà bỏ trống email sinh viên thì thành người ngoài?
+    - Tài khoản Outlook không phải `@stu.ptit.edu.vn` thì thành người ngoài?
+    - Quy tắc tên đăng nhập và mật khẩu (độ dài, ký tự cho phép…)?
+    - Bước xác nhận 16+ đặt ở đâu (màn hình đăng nhập, khi đăng ký, khi bấm chơi khách)?
+    - Một email sinh viên chỉ được liên kết với một tài khoản?
+    - Mã SV, khoa, lớp được nhập lúc nào (ngay khi đăng ký hay sau khi xác minh, có bắt buộc ngay không)?
+    - Tên hiển thị có tách riêng với tên đăng nhập không?
