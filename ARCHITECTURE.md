@@ -1,0 +1,61 @@
+# Kiến trúc
+
+> Phần nào ghi **"dự kiến"** là kế hoạch, chưa có code và chưa được người dùng duyệt chính thức. Không tự ý đổi công nghệ hay cấu trúc thư mục (xem `AGENTS.md`).
+
+## Công nghệ
+
+| Phần | Công nghệ | Trạng thái |
+|---|---|---|
+| Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đang chờ review) |
+| Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
+| Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến |
+| Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth) | Dự kiến |
+| Asset 3D | MagicaVoxel / Blockbench → Blender → glTF (.glb) | Dự kiến |
+| Dữ liệu bản đồ | Footprint OpenStreetMap + ảnh thực tế | Dự kiến |
+| Hosting | Client trên Cloudflare Pages; game server ở Việt Nam hoặc Singapore | Dự kiến, chưa chọn nhà cung cấp |
+
+### Lý do chọn (tóm tắt từ kế hoạch)
+
+- **Three.js:** nhẹ, tải nhanh trên điện thoại, phù hợp nguyên tắc "mở link là chơi". Không dùng Unity/Godot xuất WebGL vì file nặng, khởi động chậm.
+- **Colyseus (dự kiến):** framework theo phòng, có sẵn đồng bộ trạng thái, ghép phòng, tái kết nối, mở rộng nhiều máy qua Redis.
+- **Supabase (dự kiến):** có sẵn đăng nhập ẩn danh (chơi khách), liên kết tài khoản, Postgres.
+
+## Cấu trúc thư mục
+
+### Hiện tại
+
+Sau khi PR #1 được merge (hiện `main` mới chỉ có `README.md`):
+
+```
+/
+├── package.json        npm workspaces (hiện chỉ có client)
+├── README.md           Hướng dẫn cài đặt, chạy
+└── client/             Game phía trình duyệt
+    ├── index.html
+    ├── vite.config.ts
+    ├── tsconfig.json
+    └── src/
+        ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera
+        └── ground.ts   Mặt đất voxel (InstancedMesh)
+```
+
+### Dự kiến (chưa có, cần duyệt từng phần)
+
+```
+server/   Game server Colyseus (dự kiến)
+shared/   Kiểu dữ liệu, hằng số dùng chung client/server (dự kiến)
+assets/   File nguồn asset voxel, glTF (dự kiến)
+```
+
+## Mạng (dự kiến)
+
+- Server thẩm quyền "nhẹ": client tự di chuyển, server kiểm tra hợp lệ (tốc độ, xuyên tường thô) rồi phát cho người khác. Kết quả minigame do server quyết định.
+- Gửi vị trí khoảng 10–15 lần/giây, client nội suy cho mượt.
+- Lọc theo vùng (AOI): mỗi người chỉ nhận cập nhật của người ở gần.
+- Mỗi phòng khoảng 150 người, đầy thì mở phòng mới.
+
+## Hiệu năng (mục tiêu)
+
+- 30 FPS trên Android tầm trung, 60 FPS trên PC.
+- Lần tải đầu dưới 10 MB.
+- Pixel ratio tối đa 1,5 trên điện thoại; gộp mesh tĩnh, dùng `InstancedMesh` cho vật lặp lại.
