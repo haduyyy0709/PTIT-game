@@ -29,7 +29,8 @@
 - **Cao độ cầu kính:** A2 có tầng trệt và 10 tầng phía trên. A1 bắt đầu từ tầng 1. Cầu đi ngang từ tầng 2 của A2/Hội trường A2 sang tầng 3 của A1. Ở mỗi đầu, mặt cầu cao hơn sàn tòa nhà 0,5 m (hai bậc 0,25 m). Nhịp phía A1 bám Hội trường A2, không bám tháp A2.
 - **Hội trường A2:** 3 tầng kể cả tầng trệt. Tầng trệt là hầm xe. Hai tầng trên có lối nối sang tháp A2; trên khối thô mới là dấu hiệu nhìn thấy, chưa đi được.
 - **Tạm, chưa chốt:** P Coffee là ki-ốt riêng, đang đặt phía tây Hội trường A2. Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu. Cả hai có nhãn "(tạm)".
-- **Cổng chính:** kích thước là **ước lượng** (chưa có số đo). Chưa gắn chữ hay logo PTIT vì quyền sử dụng chưa chốt.
+- **Cổng chính:** hình theo ảnh ngoại thất — biển rộng trên hai trụ màu be, nhà bảo vệ bên trái (nhìn từ đường vào), hàng rào bên phải. Kích thước mét vẫn là **ước lượng** (lỗ rộng 12 m).
+- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám. Lối vào có hai cột tròn, bậc ngoài trời ở giữa, và biển chữ "SAMSUNG LAB" với "FPT Telecom Lab" bên trái cửa. Chữ là dạng khối đơn giản, không chép file logo. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
 
 ## Phong cách hình ảnh
 
@@ -148,17 +149,17 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 > Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
 
-- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao **1,7 m (đã chốt: cùng tỉ lệ người thật cạnh công trình đúng kích thước)**: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn, có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung và người nhún nhẹ khi đi.
+- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao **1,7 m (đã chốt: cùng tỉ lệ người thật cạnh công trình đúng kích thước)**: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn gắn vào thân. Cả người quay mượt theo hướng đang đi, gồm thẳng, ngang và chéo (W+A, W+D, S+A, S+D), rồi bước về hướng đó. Vòng dưới chân nằm trên mặt đất; thân không nhấc lên khỏi vòng khi đi.
 - **Điều khiển:**
   - Máy tính: **WASD** hoặc **phím mũi tên** để đi; giữ **Shift** để chạy; **Space** để nhảy.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
   - Hướng đi tính theo hướng camera ("lên" là đi ra xa camera).
 - **Camera góc thứ ba:** đi theo sau nhân vật.
   - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ (khoảng cách camera khoảng 4–90 m, đủ để nhìn cả khu cổng chính). Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
-  - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
+  - Camera giữ nguyên chỗ người chơi đã đặt. WASD không xoay camera và không kéo camera về sau lưng. Nhân vật vẫn ở trong khung vì camera đi theo vị trí, không đổi góc. Góc chỉ đổi khi người chơi kéo.
 - **Chạy và nhảy** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh và rộng hơn.
-  - Nhảy theo trọng lực đơn giản, cao khoảng 1 m so với mặt sàn ngay dưới chân (sân, bậc hoặc mặt cầu); trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Bóng dưới chân nằm trên mặt sàn đó và nhỏ lại khi nhảy cao.
+  - Nhảy theo trọng lực đơn giản, cao khoảng 1 m so với mặt sàn ngay dưới chân (sân, bậc hoặc mặt cầu); trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Vòng dưới chân ở lại trên mặt sàn, không bay theo người.
   - Camera đi theo độ cao khi nhảy một cách mượt (theo một nửa độ cao).
   - Các tốc độ, độ cao nhảy, trọng lực là hằng số trong `client/src/movement.ts`.
 - **Giới hạn và va chạm:** nhân vật không ra ngoài biên khu cổng chính. Không đi xuyên tường, cột, ô tô hay thân cầu. Bậc cao tối đa 0,3 m thì bước lên (bậc lên cầu cao 0,25 m); chỗ thấp hơn thì rơi. Nếu hướng đi bị chặn, nhân vật trượt dọc theo tường.
@@ -211,4 +212,4 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 10. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
 11. **Phần campus còn lại** (thư viện, căng tin, các tòa khác) dựng theo thứ tự nào? Vào phòng bên trong các tòa có làm không, và tòa nào trước?
 12. **P Coffee và hành lang bắc A1:** đặt phía nào, dài bao nhiêu? (Khối thô đang để P Coffee phía tây hội trường và hành lang khoảng 17 m về phía đông, cả hai đều tạm.)
-13. **Kích thước cổng chính** đo được là bao nhiêu? (Khối thô đang ước lượng lỗ rộng 12 m.)
+13. **Kích thước cổng chính** đo được là bao nhiêu? (Hình đã theo ảnh ngoại thất; lỗ rộng 12 m vẫn là ước lượng.)

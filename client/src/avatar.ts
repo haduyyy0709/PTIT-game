@@ -10,8 +10,8 @@ const PANTS = 0x3c4a64;
 const SHOE = 0x3b2f29;
 const FACE_DARK = 0x2b211c;
 
-const WALK_SWING = 0.6;
-const RUN_SWING = 0.95;
+const WALK_SWING = 0.28;
+const RUN_SWING = 0.42;
 /** Speed (m/s) at or above which the run swing amplitude is used. */
 const RUN_SWING_FROM = 5;
 /** Full limb-swing cycles per metre travelled; short chibi legs step quickly. */
@@ -148,10 +148,16 @@ export function createAvatar(): Avatar {
   const legL = limb(-0.14, 0.4, 0.2, 0.3, 0.22, PANTS, { color: SHOE, h: 0.11, dz: 0.06 });
   const legR = limb(0.14, 0.4, 0.2, 0.3, 0.22, PANTS, { color: SHOE, h: 0.11, dz: 0.06 });
 
-  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false });
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.48, 16), shadowMat);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: 0x1c2416,
+    transparent: true,
+    opacity: 0.45,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const shadow = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.52, 28), shadowMat);
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.02;
+  shadow.position.y = 0.025;
   root.add(shadow);
 
   let phase = 0;
@@ -167,17 +173,15 @@ export function createAvatar(): Avatar {
     animate({ speed, height, airborne }, dt) {
       lift.position.y = height;
 
-      // The shadow stays on the ground and shrinks/fades as the avatar rises.
-      const k = 1 / (1 + height * 0.8);
-      shadow.scale.setScalar(k);
-      shadowMat.opacity = 0.22 * k;
+      // The ring stays on the ground under the feet. The body does not rise with it.
+      shadowMat.opacity = airborne ? Math.max(0.2, 0.45 - height * 0.15) : 0.45;
 
       if (airborne) {
         swing = 0;
-        legL.rotation.x = 0.4;
-        legR.rotation.x = -0.3;
-        armL.rotation.set(-0.5, 0, -0.6);
-        armR.rotation.set(0.4, 0, 0.6);
+        legL.rotation.x = 0.15;
+        legR.rotation.x = -0.1;
+        armL.rotation.set(-0.2, 0, 0);
+        armR.rotation.set(0.15, 0, 0);
       } else {
         const amp = speed < 0.01 ? 0 : speed >= RUN_SWING_FROM ? RUN_SWING : WALK_SWING;
         swing += (amp - swing) * Math.min(1, dt * 10);
@@ -185,12 +189,11 @@ export function createAvatar(): Avatar {
         const s = Math.sin(phase) * swing;
         legL.rotation.x = s;
         legR.rotation.x = -s;
-        armL.rotation.set(-s, 0, 0);
-        armR.rotation.set(s, 0, 0);
+        armL.rotation.set(-s * 0.8, 0, 0);
+        armR.rotation.set(s * 0.8, 0, 0);
       }
 
-      // A small bob while moving keeps the short-legged gait lively.
-      body.position.y = swing > 0.01 && !airborne ? Math.abs(Math.sin(phase)) * 0.03 * (swing / RUN_SWING) : 0;
+      body.position.y = 0;
 
       if (landTimer > 0) {
         landTimer = Math.max(0, landTimer - dt);

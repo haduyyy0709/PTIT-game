@@ -6,10 +6,8 @@ import { createInput } from "./input";
 import { stepMovement, stepVertical, type VerticalState } from "./movement";
 import { PLACEHOLDER_NAME, createNameTag, formatName } from "./nameTag";
 const CAMERA_TARGET_HEIGHT = 1.3;
-/** Seconds after a manual camera drag before the camera swings back behind the avatar. */
-const AUTO_FOLLOW_DELAY = 1.5;
-const AUTO_FOLLOW_RATE = 2.5;
-const TURN_RATE = 12;
+/** How fast the avatar turns toward the movement direction, radians per second. */
+const TURN_RATE = 10;
 const NAME_TAG_HEIGHT = 1.88;
 /** Fraction of the jump height the camera follows, and how fast it catches up (per second). */
 const CAMERA_JUMP_FOLLOW = 0.5;
@@ -70,21 +68,10 @@ renderer.domElement.addEventListener(
   { capture: true },
 );
 
-let dragging = false;
-let sinceDrag = Infinity;
-controls.addEventListener("start", () => (dragging = true));
-controls.addEventListener("end", () => {
-  dragging = false;
-  sinceDrag = 0;
-});
-
 const input = createInput(isTouch);
 
 let vertical: VerticalState = { height: 0, velocity: 0, grounded: true };
 let cameraLift = 0;
-
-const offset = new THREE.Vector3();
-const yAxis = new THREE.Vector3(0, 1, 0);
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -97,7 +84,6 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (dt <= 0) return;
-  sinceDrag += dt;
 
   const move = input.read();
   const pos = avatar.root.position;
@@ -132,6 +118,8 @@ renderer.setAnimationLoop(() => {
   pos.y = probe.floor;
   avatar.animate({ speed: Math.hypot(dx, dz) / dt, height: above, airborne: !vertical.grounded }, dt);
 
+  // Follow the avatar's position. The orbit angle stays put until the player drags;
+  // walking, strafing and diagonals do not rotate the camera.
   const desiredLift = probe.floor + above * (vertical.grounded ? 1 : CAMERA_JUMP_FOLLOW);
   const lift = (desiredLift - cameraLift) * Math.min(1, CAMERA_JUMP_SMOOTHING * dt);
   cameraLift += lift;
@@ -139,14 +127,6 @@ renderer.setAnimationLoop(() => {
   camera.position.y += lift;
   camera.position.z += dz;
   controls.target.set(pos.x, CAMERA_TARGET_HEIGHT + cameraLift, pos.z);
-
-  // Swing the camera behind the avatar while walking forward, unless the player recently dragged it.
-  if (move.y > 0.1 && !dragging && sinceDrag > AUTO_FOLLOW_DELAY) {
-    const behind = avatar.root.rotation.y + Math.PI;
-    const delta = wrapAngle(behind - controls.getAzimuthalAngle()) * Math.min(1, AUTO_FOLLOW_RATE * dt);
-    offset.subVectors(camera.position, controls.target).applyAxisAngle(yAxis, delta);
-    camera.position.copy(controls.target).add(offset);
-  }
 
   controls.update();
   nameTag.update(camera);

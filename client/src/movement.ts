@@ -43,6 +43,8 @@ export function stepMovement(position: Vec2, input: Pick<MoveInput, "x" | "y" | 
 
   const sin = Math.sin(cameraYaw);
   const cos = Math.cos(cameraYaw);
+  // Camera-relative, so W+A, W+D, S+A and S+D are the four diagonals.
+  // Diagonal length is normalized back to 1 so those directions are not faster.
   const dx = ix * cos - iy * sin;
   const dz = -ix * sin - iy * cos;
   const speed = (input.run ? RUN_SPEED : WALK_SPEED) * Math.min(len, 1);

@@ -14,7 +14,10 @@ import { MAX_STEP } from "./movement";
  *
  * P Coffee (west of the hall) and the A1 north gallery (17 m east of the
  * bridge) are labeled placeholders — side and length are not confirmed.
- * The main-gate size is an estimate; the reference has no measurement.
+ * The gate and the A2 exterior follow the outdoor photos: a wide sign on
+ * two beige piers, a guard house and a fence; a beige tower with a green
+ * glass center, a PTIT pediment and a grey columned podium. Metres for the
+ * gate are still an estimate. No interiors.
  */
 
 const G = 4.5;
@@ -59,12 +62,18 @@ const C = {
   a1Louver: 0x5a6168,
   a1Glass: 0x9bb8c6,
   a1Column: 0xddd6c8,
-  a2: 0xecdcb4,
-  a2Fin: 0xc46a70,
-  a2Base: 0x7a3540,
-  a2Roof: 0x9a403c,
-  a2Glass: 0x7f9eae,
-  a2Emblem: 0x6e3038,
+  a2: 0xf3ead8,
+  a2Podium: 0x8e949b,
+  a2Column: 0xd5d8dc,
+  a2Roof: 0xa33d3a,
+  a2Glass: 0x1c8f82,
+  a2Win: 0xa9d4d2,
+  gatePillar: 0xd7c4a2,
+  gateSign: 0x5c6973,
+  gateRed: 0xc4322a,
+  guard: 0xf4f2ec,
+  guardRoof: 0xe3dfd6,
+  fence: 0xb9bec4,
   hall: 0xc4c1ba,
   hallDark: 0x9a9790,
   hallGlass: 0x7f9c88,
@@ -84,8 +93,6 @@ const C = {
   roadLine: 0xd8d2b0,
   coffee: 0x6e4630,
   coffeeGlass: 0x243038,
-  gate: 0xd9d3c6,
-  gateDark: 0x5e5348,
   lobby: 0xc8c2b6,
   carGlass: 0xd5e2e8,
 };
@@ -144,6 +151,16 @@ const RED_STAIR: Stair = {
   z1: HALL_SOUTH,
   steps: 18,
   rise: G,
+  along: "z",
+};
+/** Outdoor steps between the two A2 columns. The door behind them stays solid. */
+const PODIUM_STAIR: Stair = {
+  x0: 51.5,
+  x1: 57.5,
+  z0: 23.4,
+  z1: 19.55,
+  steps: 8,
+  rise: 1.28,
   along: "z",
 };
 
@@ -342,44 +359,127 @@ function addA1() {
   addLabel("A1", x + w / 2, roof + 2.4, z + d / 2, 2.4);
 }
 
+function signBoard(text: string, ink: string, bg: string, w: number, h: number): THREE.Mesh {
+  const canvas = document.createElement("canvas");
+  canvas.width = 768;
+  canvas.height = 180;
+  const ctx = canvas.getContext("2d");
+  const material = new THREE.MeshLambertMaterial();
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+  if (!ctx) return mesh;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = ink;
+  ctx.font = "700 68px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  material.map = texture;
+  return mesh;
+}
+
+function textPlane(text: string, color: string, w: number, h: number): THREE.Mesh {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 160;
+  const ctx = canvas.getContext("2d");
+  const material = new THREE.MeshLambertMaterial({ transparent: true, depthWrite: false });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+  if (!ctx) return mesh;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = color;
+  ctx.font = "700 118px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 4);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  material.map = texture;
+  return mesh;
+}
+
 function addTower() {
   const { x, z, w, d } = TOWER;
   const roofY = G + 10 * TYP;
-  wall(x, 0, z, w, roofY, d, C.a2, 0.2);
-  box(x - 0.16, 0, z - 0.16, w + 0.32, G, d + 0.45, C.a2Base, 0.08);
-  box(x - 0.45, roofY, z - 0.45, w + 0.9, 0.85, d + 0.9, C.a2Roof, 0.08);
+  const podH = 8.1;
+  const podSouth = 5.4;
+  const podEast = 2.4;
+  // Grey podium, wider than the shaft, with the entrance facing Sân A2.
+  wall(x - 0.15, 0, z - 0.15, w + 0.15 + podEast, podH, d + 0.15 + podSouth, C.a2Podium, 0.06);
+  wall(x + 0.4, podH, z + 0.4, w - 0.8, roofY - podH, d - 0.8, C.a2, 0.1);
+  box(x + 1.1, roofY, z + 1.1, w - 2.2, 0.55, d - 3.4, C.a2Roof, 0.05);
 
-  for (let i = 0; i < 10; i++) {
-    const y0 = G + i * TYP;
-    for (const face of [
-      [z + d + 0.2, d],
-      [z - 0.12, 0],
-    ] as const) {
-      strip(x + 0.6, y0 + 0.85, face[0], w - 1.2, 1.45, 0.08, C.a2Glass);
+  const south = z + d - 0.22;
+  const glassW = 7.4;
+  const gx = x + (w - glassW) / 2;
+  box(gx, podH + 0.35, south, glassW, roofY - podH - 1.7, 0.14, C.a2Glass);
+  for (let i = 0; i < 9; i++) {
+    const y0 = podH + 0.15 + i * 3.45;
+    box(gx - 0.08, y0, south + 0.08, glassW + 0.16, 0.1, 0.06, C.a2);
+    box(gx - 0.08, y0 + 1.7, south + 0.08, glassW + 0.16, 0.1, 0.06, C.a2);
+  }
+  for (let i = 1; i < 4; i++) {
+    box(gx + (glassW / 4) * i - 0.04, podH + 0.35, south + 0.08, 0.08, roofY - podH - 1.7, 0.06, C.a2);
+  }
+
+  const wins: THREE.Matrix4[] = [];
+  const dummy = new THREE.Object3D();
+  const punch = (px: number, py: number, pz: number, pw: number, ph: number, pd: number) => {
+    dummy.position.set(px + pw / 2, py + ph / 2, pz + pd / 2);
+    dummy.scale.set(pw, ph, pd);
+    dummy.rotation.set(0, 0, 0);
+    dummy.updateMatrix();
+    wins.push(dummy.matrix.clone());
+  };
+  for (let i = 0; i < 9; i++) {
+    const y0 = podH + 0.7 + i * 3.45;
+    for (let k = 0; k < 3; k++) {
+      punch(x + 1.15 + k * 2.55, y0, south, 1.7, 1.45, 0.1);
+      punch(gx + glassW + 0.7 + k * 2.55, y0, south, 1.7, 1.45, 0.1);
     }
-    strip(x - 0.1, y0 + 0.85, z + 0.6, 0.08, 1.45, d - 1.2, C.a2Glass);
-    strip(x + w + 0.1, y0 + 0.85, z + 0.6, 0.08, 1.45, d - 1.2, C.a2Glass);
+    for (let k = 0; k < 4; k++) {
+      const zz = z + 2.2 + k * 6.2;
+      punch(x + w - 0.36, y0, zz, 0.1, 1.45, 2.4);
+      punch(x + 0.32, y0, zz, 0.1, 1.45, 2.4);
+    }
   }
-  for (let i = 0; i < 5; i++) {
-    const fx = x + 2.2 + i * ((w - 4) / 4);
-    box(fx, G, z + d + 0.12, 0.42, roofY - G - 0.4, 0.38, C.a2Fin);
-  }
-  // Plain disc where a sign would go. No wordmark — usage rights are still open.
-  const emblem = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.12, 16), mat(C.a2Emblem));
-  emblem.rotation.x = Math.PI / 2;
-  emblem.position.set(x + w / 2, roofY - 4.2, z + d + 0.28);
-  group.add(emblem);
+  const glass = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(C.a2Win), wins.length);
+  for (let i = 0; i < wins.length; i++) glass.setMatrixAt(i, wins[i]);
+  group.add(glass);
 
-  // Columned porch on the south face, toward Sân A2.
-  const px = x + 4;
-  const pw = w - 8;
-  box(px, G - 0.35, z + d, pw, 0.35, 3.4, C.a2Base);
-  for (let i = 0; i < 4; i++) {
-    const cx = px + 0.8 + i * ((pw - 1.6) / 3);
-    wall(cx, 0, z + d + 2.5, 0.55, G - 0.35, 0.55, C.a2Base, 0.05);
-  }
+  // Pediment on the south roof, with a plain PTIT mark (not a copied logo file).
+  const pedX = x + w / 2 - 6.5;
+  box(pedX, roofY - 0.05, z + d - 1.35, 13, 2.5, 1.15, C.a2, 0.06);
+  box(pedX + 2.2, roofY + 2.35, z + d - 1.2, 8.6, 1.15, 0.95, C.a2, 0.05);
+  const mark = textPlane("PTIT", "#d3262a", 5.4, 1.35);
+  mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
+  group.add(mark);
 
-  addLabel("A2", x + w / 2, roofY + 2.8, z + d / 2, 2.6);
+  // Two round columns flank the entrance stair. The door behind them stays closed.
+  const faceZ = z + d + podSouth;
+  const colY = 7.55;
+  for (const cx of [50.35, 58.65]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.54, colY, 10), mat(C.a2Column));
+    column.position.set(cx, colY / 2, faceZ + 0.55);
+    group.add(column);
+    solid(cx - 0.54, 0, faceZ + 0.02, 1.08, colY, 1.08);
+  }
+  box(49.5, colY, faceZ + 0.08, 9.9, 0.42, 1.35, C.a2Podium);
+  box(52.3, 1.15, faceZ + 0.04, 4.4, 4.3, 0.08, 0x163c44);
+  const samsung = signBoard("SAMSUNG LAB", "#1d4e89", "#f7f5f0", 6.4, 0.95);
+  samsung.position.set(44.6, 5.15, faceZ + 0.08);
+  group.add(samsung);
+  const fpt = signBoard("FPT Telecom Lab", "#243044", "#f0c84a", 6.4, 0.9);
+  fpt.position.set(44.6, 3.55, faceZ + 0.08);
+  group.add(fpt);
+  for (let i = 0; i < 2; i++) {
+    box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
+  }
+  addStair(PODIUM_STAIR, 0xb5523e);
+
+  addLabel("A2", x + w / 2, roofY + 5.2, z + d / 2, 2.6);
 }
 
 function addHall() {
@@ -504,18 +604,69 @@ function addCoffee() {
   addLabel("P Coffee (tạm)", x + w / 2, h + 1.8, z + d / 2, 1.45, true);
 }
 
+function addFence(x0: number, x1: number, z: number) {
+  const height = 1.9;
+  const run = x1 - x0;
+  if (run < 0.5) return;
+  wall(x0, 0, z, run, height, 0.12, C.fence);
+  const count = Math.max(2, Math.floor(run / 2.3));
+  const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(C.gatePillar), count);
+  const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(C.fence), Math.floor(run / 0.22));
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const px = x0 + (run * i) / (count - 1);
+    dummy.position.set(px, (height + 0.35) / 2, z + 0.06);
+    dummy.scale.set(0.32, height + 0.35, 0.32);
+    dummy.rotation.set(0, 0, 0);
+    dummy.updateMatrix();
+    posts.setMatrixAt(i, dummy.matrix);
+  }
+  const barCount = Math.floor(run / 0.22);
+  for (let i = 0; i < barCount; i++) {
+    dummy.position.set(x0 + 0.12 + i * 0.22, height * 0.48, z + 0.16);
+    dummy.scale.set(0.05, height * 0.82, 0.05);
+    dummy.updateMatrix();
+    bars.setMatrixAt(i, dummy.matrix);
+  }
+  group.add(posts);
+  group.add(bars);
+}
+
 function addGate() {
+  // Wide sign on two beige piers. Looking in from the street (-Z), the guard
+  // house is on the left and the fence runs off to the right. Opening stays
+  // 12 m — the photos have no measurement.
   const cx = SPAWN.x;
   const gz = 85.5;
-  const pierW = 1.7;
+  const pierW = 1.35;
   const open = 12;
   const left = cx - open / 2 - pierW;
-  wall(left, 0, gz - 0.85, pierW, 5.4, 1.7, C.gate, 0.08);
-  wall(cx + open / 2, 0, gz - 0.85, pierW, 5.4, 1.7, C.gate, 0.08);
-  box(left, 4.15, gz - 0.7, open + pierW * 2, 0.95, 1.4, C.gateDark, 0.06);
-  wall(0.5, 0, gz - 0.22, left - 0.5, 2.15, 0.45, C.gate);
-  wall(cx + open / 2 + pierW, 0, gz - 0.22, 16, 2.15, 0.45, C.gate);
-  addLabel("Cổng chính", cx, 7.4, gz - 3, 1.8);
+  const pierH = 4.85;
+  wall(left, 0, gz - 0.7, pierW, pierH, 1.45, C.gatePillar, 0.06);
+  wall(cx + open / 2, 0, gz - 0.7, pierW, pierH, 1.45, C.gatePillar, 0.06);
+
+  const spanX = left - 0.25;
+  const spanW = open + pierW * 2 + 0.5;
+  box(spanX, pierH - 0.15, gz - 0.85, spanW, 2.15, 1.7, C.gateSign, 0.05);
+  box(spanX + 0.35, pierH + 0.15, gz - 0.95, spanW - 0.7, 0.38, 0.12, C.gateRed);
+  box(left + pierW + 0.35, pierH - 0.85, gz - 0.7, open - 0.7, 0.55, 1.35, C.gateRed, 0.04);
+  const word = textPlane("PTIT", "#f4f1ea", 6.2, 1.05);
+  word.position.set(cx, pierH + 0.85, gz + 0.95);
+  group.add(word);
+
+  // Guard house, left of the left pier when facing into the campus.
+  const hx = left - 2.5 - 4.5;
+  const hz = gz - 0.9;
+  wall(hx, 0, hz, 4.5, 2.65, 3.5, C.guard, 0.05);
+  box(hx - 0.05, 1.15, hz + 0.85, 0.08, 0.85, 1.25, C.a2Win);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.85, 1.25, 4), mat(C.guardRoof));
+  roof.rotation.y = Math.PI / 4;
+  roof.position.set(hx + 2.25, 2.65 + 0.6, hz + 1.75);
+  group.add(roof);
+  wall(1.2, 0, gz - 0.05, hx - 1.4, 1.65, 0.28, C.gatePillar);
+
+  addFence(cx + open / 2 + pierW + 0.3, cx + open / 2 + pierW + 18, gz + 0.15);
+  addLabel("Cổng chính", cx, pierH + 3.4, gz - 2.2, 1.8);
 }
 
 function addCourt() {
@@ -586,6 +737,7 @@ export function sampleCampus(x: number, z: number, feetY: number): { floor: numb
   consider(stairHeight(A1_STAIR, x, z));
   consider(stairHeight(HALL_STAIR, x, z));
   consider(stairHeight(RED_STAIR, x, z));
+  consider(stairHeight(PODIUM_STAIR, x, z));
 
   const body0 = feetY + 0.25;
   const body1 = feetY + 1.55;
