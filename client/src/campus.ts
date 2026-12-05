@@ -19,8 +19,10 @@ import { MAX_STEP } from "./movement";
  * flat-roofed bar along the road. Hội trường A2 is attached to the tower's
  * west side, grey walls the same height as the podium, with a low brown
  * hip roof. A3 is the long red-hip block north of the tower. The canteen
- * is the low block northwest, in the trees. Volleyball and basketball stay
- * on the west side. The football pitch, the student garage, KTX B5, and
+ * is the low block northwest, in the trees. The basketball court lies
+ * east-west, south of where KTX B5 would stand. The football pitch lies
+ * north-south, south of that court. Volleyball lies east-west, south of
+ * the canteen and north of A2. KTX B5 itself, the student garage, and
  * blocks B9, B14 and B16 are not in this blockout.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
  * two beige piers, red letters, a blue-green guard roof, a fence on a
@@ -1126,7 +1128,8 @@ export function createCampus(): THREE.Group {
   remember(-10, 30, 38.5, A1_NORTH - 30);
   remember(COURT.x, COURT.z, COURT.w, COURT.d);
   remember(CAMPUS_BOUNDS.minX, 94, CAMPUS_BOUNDS.maxX - CAMPUS_BOUNDS.minX, CAMPUS_BOUNDS.maxZ - 94);
-  flat.push({ minX: -74, maxX: -34, minZ: -22, maxZ: 4 });
+  flat.push({ minX: -86, maxX: -56, minZ: -20, maxZ: 32 });
+  flat.push({ minX: -36, maxX: -10, minZ: -37, maxZ: -20 });
 
   group.add(createGround(CAMPUS_BOUNDS, flat));
   for (const rect of pavements) {
@@ -1165,37 +1168,38 @@ function addHallA1() {
 }
 
 /**
- * Volleyball and basketball west of Hội trường A1.
- * The canteen is the low block northwest of A2, in the trees.
- * Metres are an estimate: neither map has a scale.
+ * Courts from the satellite, metres estimated.
+ * Basketball is east-west, south of the unbuilt KTX B5.
+ * Football is north-south, south of the basketball court and west of A1.
+ * Volleyball is east-west, south of the canteen and north of A2.
  */
 function addWestCourts() {
-  const vx = -46;
-  const vz = -18;
-  const vWid = 9;
+  const vx = -32;
+  const vz = -33;
   const vLen = 18;
-  const rim = 1.35;
-  box(vx - rim, 0.03, vz - rim, vWid + rim * 2, 0.04, vLen + rim * 2, 0x1f6fb8);
-  box(vx, 0.055, vz, vWid, 0.035, vLen, 0x2f9a56);
-  plate(vx - rim, vx + vWid + rim, vz - rim, vz + vLen + rim, 0.09);
+  const vWid = 9;
+  const rim = 1.2;
+  box(vx - rim, 0.03, vz - rim, vLen + rim * 2, 0.04, vWid + rim * 2, 0x1f6fb8);
+  box(vx, 0.055, vz, vLen, 0.035, vWid, 0x2f9a56);
+  plate(vx - rim, vx + vLen + rim, vz - rim, vz + vWid + rim, 0.09);
   const lineY = 0.1;
   const lw = 0.08;
-  box(vx, lineY, vz, lw, 0.015, vLen, C.line);
-  box(vx + vWid - lw, lineY, vz, lw, 0.015, vLen, C.line);
-  box(vx, lineY, vz, vWid, 0.015, lw, C.line);
-  box(vx, lineY, vz + vLen - lw, vWid, 0.015, lw, C.line);
-  box(vx, lineY, vz + vLen / 2 - lw / 2, vWid, 0.015, lw, C.line);
-  box(vx + 0.5, lineY, vz + vLen / 2 - 3, vWid - 1, 0.015, lw, C.line);
-  box(vx + 0.5, lineY, vz + vLen / 2 + 3 - lw, vWid - 1, 0.015, lw, C.line);
+  box(vx, lineY, vz, vLen, 0.015, lw, C.line);
+  box(vx, lineY, vz + vWid - lw, vLen, 0.015, lw, C.line);
+  box(vx, lineY, vz, lw, 0.015, vWid, C.line);
+  box(vx + vLen - lw, lineY, vz, lw, 0.015, vWid, C.line);
+  const netX = vx + vLen / 2;
+  box(netX - lw / 2, lineY, vz, lw, 0.015, vWid, C.line);
+  box(netX - 3, lineY, vz + 0.45, lw, 0.015, vWid - 0.9, C.line);
+  box(netX + 3 - lw, lineY, vz + 0.45, lw, 0.015, vWid - 0.9, C.line);
   const poleH = 2.55;
-  const netZ = vz + vLen / 2;
-  for (const px of [vx - 0.42, vx + vWid + 0.26]) {
-    box(px, 0.08, netZ - 0.07, 0.14, poleH, 0.14, 0x2c3136);
+  for (const pz of [vz - 0.28, vz + vWid + 0.14]) {
+    box(netX - 0.07, 0.08, pz, 0.14, poleH, 0.14, 0x2c3136);
   }
-  pane(vx + 0.05, 1.15, netZ - 0.015, vWid - 0.1, 1.05, 0.03, 0xf7f7f7, 0.42);
-  box(vx - 0.15, 2.12, netZ - 0.05, vWid + 0.3, 0.08, 0.1, 0xf4f1ea);
+  pane(netX - 0.015, 1.15, vz + 0.08, 0.03, 1.05, vWid - 0.16, 0xf7f7f7, 0.42);
+  box(netX - 0.05, 2.12, vz - 0.12, 0.1, 0.08, vWid + 0.24, 0xf4f1ea);
   for (let i = 0; i <= 8; i++) {
-    box(vx + (vWid * i) / 8, 1.15, netZ - 0.02, 0.02, 1.02, 0.02, 0xf7f7f7);
+    box(netX - 0.01, 1.15, vz + (vWid * i) / 8, 0.02, 1.02, 0.02, 0xf7f7f7);
   }
 
   const cx = -34;
@@ -1211,13 +1215,48 @@ function addWestCourts() {
   group.add(canteen);
   addLabel("Nhà ăn", cx + cw / 2, ch + 3.4, cz + cd / 2, 1.2);
 
-  const bx = -68;
+  const bx = -82;
   const bz = -16;
-  box(bx, 0.04, bz, 16, 0.05, 14, 0xc47a3a);
-  plate(bx, bx + 16, bz, bz + 14, 0.1);
-  box(bx + 7.9, 0.1, bz - 0.1, 0.12, 3.2, 0.12, 0x4a4e52);
-  box(bx + 6.6, 3.05, bz - 0.15, 1.5, 0.9, 0.08, C.line);
-  addLabel("Sân bóng rổ", bx + 8, 3.6, bz + 7, 1.3);
+  const bw = 22;
+  const bd = 11;
+  box(bx, 0.04, bz, bw, 0.05, bd, 0xc47a3a);
+  plate(bx, bx + bw, bz, bz + bd, 0.1);
+  box(bx, 0.11, bz, bw, 0.015, 0.08, C.line);
+  box(bx, 0.11, bz + bd - 0.08, bw, 0.015, 0.08, C.line);
+  box(bx, 0.11, bz, 0.08, 0.015, bd, C.line);
+  box(bx + bw - 0.08, 0.11, bz, 0.08, 0.015, bd, C.line);
+  box(bx + bw / 2 - 0.04, 0.11, bz, 0.08, 0.015, bd, C.line);
+  box(bx - 0.02, 0.1, bz + bd / 2 - 0.06, 0.12, 3.2, 0.12, 0x4a4e52);
+  box(bx - 0.08, 3.05, bz + bd / 2 - 0.75, 0.08, 0.9, 1.5, C.line);
+  addLabel("Sân bóng rổ", bx + bw / 2, 3.6, bz + bd / 2, 1.3);
+
+  const fx = -78;
+  const fz = -1;
+  const fw = 16;
+  const fd = 28;
+  box(fx, 0.04, fz, fw, 0.045, fd, 0x2f8a45);
+  plate(fx, fx + fw, fz, fz + fd, 0.09);
+  const fy = 0.1;
+  box(fx, fy, fz, fw, 0.015, 0.08, C.line);
+  box(fx, fy, fz + fd - 0.08, fw, 0.015, 0.08, C.line);
+  box(fx, fy, fz, 0.08, 0.015, fd, C.line);
+  box(fx + fw - 0.08, fy, fz, 0.08, 0.015, fd, C.line);
+  box(fx, fy, fz + fd / 2 - 0.04, fw, 0.015, 0.08, C.line);
+  box(fx + 3, fy, fz + 4.4, fw - 6, 0.015, 0.08, C.line);
+  box(fx + 3, fy, fz, 0.08, 0.015, 4.5, C.line);
+  box(fx + fw - 3.08, fy, fz, 0.08, 0.015, 4.5, C.line);
+  box(fx + 3, fy, fz + fd - 4.5, fw - 6, 0.015, 0.08, C.line);
+  box(fx + 3, fy, fz + fd - 4.5, 0.08, 0.015, 4.5, C.line);
+  box(fx + fw - 3.08, fy, fz + fd - 4.5, 0.08, 0.015, 4.5, C.line);
+  const goal = (z: number) => {
+    const gx = fx + fw / 2;
+    box(gx - 2.15, 0.08, z, 0.1, 2.15, 0.1, 0xf4f1ea);
+    box(gx + 2.05, 0.08, z, 0.1, 2.15, 0.1, 0xf4f1ea);
+    box(gx - 2.15, 2.15, z, 4.3, 0.08, 0.1, 0xf4f1ea);
+  };
+  goal(fz - 0.12);
+  goal(fz + fd - 0.08);
+  addLabel("Sân bóng", fx + fw / 2, 3.4, fz + fd / 2, 1.4);
 }
 
 /**
