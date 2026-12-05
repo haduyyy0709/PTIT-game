@@ -12,16 +12,20 @@ import { MAX_STEP } from "./movement";
  * toward the main gate, +Y is up.
  * Map data: © OpenStreetMap contributors, ODbL 1.0.
  *
- * P Coffee is the ground-floor corner of the hall (west face, south end).
+ * P Coffee is the hall's left ground corner: two faces, corner glass, the
+ * south face toward A1. The one-stop office is a ground-floor kiosk on the
+ * court side of the A2 porch, not a diagonal glass wall.
  * The A1 north gallery (17 m east of the bridge) is still a placeholder.
  * The gate opens onto Sân A2, which sits in front of the A2 tower. A1 is
- * west of the hall; the hall meets the tower. The football field and the
- * student garage are outside this blockout.
+ * west of the hall; the hall meets the tower. A simple grass pitch sits
+ * west of A1 (sightline only, no stands). Volleyball and basketball courts
+ * and a low canteen sit north of A2. The student garage stays out.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
- * two beige piers, a guard house and a fence; a beige tower with a green
- * glass center, a PTIT pediment, and a grey podium with a deep porch,
- * two columns and pink stairs. The hall entrance has split pink stairs
- * and a cyan canopy. The skybridge is an amber arched walkway. Metres for the
+ * two beige piers, red letters, a blue-green guard roof, a fence on a
+ * concrete plinth; a beige tower with a green glass center, a red hip roof,
+ * a PTIT pediment, and a grey podium with a flat porch roof, four columns
+ * and a short pink stair. The hall entrance has split pink stairs and a
+ * cyan canopy. The skybridge is an amber arched walkway. Metres for the
  * gate are still an estimate. No interiors.
  */
 
@@ -53,7 +57,7 @@ const LOBBY_STEPS = 30;
 const LOBBY_RISE = F2;
 const LOBBY_RUN = 9.6;
 
-export const CAMPUS_BOUNDS = { minX: -66, maxX: 96, minZ: -42, maxZ: 116 };
+export const CAMPUS_BOUNDS = { minX: -118, maxX: 96, minZ: -78, maxZ: 116 };
 export const WALK_BOUNDS = {
   minX: CAMPUS_BOUNDS.minX + 0.8,
   maxX: CAMPUS_BOUNDS.maxX - 0.8,
@@ -79,7 +83,7 @@ const C = {
   gateSign: 0x5c6973,
   gateRed: 0xc4322a,
   guard: 0xf4f2ec,
-  guardRoof: 0xe3dfd6,
+  guardRoof: 0x2f7f86,
   fence: 0xb9bec4,
   hall: 0xc4c1ba,
   hallStone: 0xb4b2ab,
@@ -152,36 +156,66 @@ const HALL_STAIR: Stair = {
   rise: LOBBY_RISE,
   along: "x",
 };
-/** Split pink stair up to the hall lobby. Two flights, same rise, gap in the middle. */
+/** Wide split pink stair up to the hall glass. Two flights, gap in the middle. */
 const HALL_ENTRY_L: Stair = {
-  x0: 17.6,
-  x1: 24.4,
-  z0: HALL_SOUTH + 7.6,
-  z1: HALL_SOUTH + 0.45,
-  steps: 16,
-  rise: 3.3,
+  x0: 14.0,
+  x1: 22.8,
+  z0: HALL_SOUTH + 9.2,
+  z1: HALL_SOUTH + 0.4,
+  steps: 20,
+  rise: 3.6,
   along: "z",
 };
 const HALL_ENTRY_R: Stair = {
-  x0: 26.0,
-  x1: 32.8,
-  z0: HALL_SOUTH + 7.6,
-  z1: HALL_SOUTH + 0.45,
-  steps: 16,
-  rise: 3.3,
+  x0: 25.0,
+  x1: 33.8,
+  z0: HALL_SOUTH + 9.2,
+  z1: HALL_SOUTH + 0.4,
+  steps: 20,
+  rise: 3.6,
   along: "z",
 };
 /**
- * Long stair under the A2 overhang, up to the main lobby on floor 1.
- * z0 is the bottom, toward the gate. Each step stays under the 0.3 m climb limit.
+ * Pink stair in front of the grey podium, up to the porch lobby.
+ * z0 is the bottom, toward the court. Each step stays under 0.3 m.
  */
 const PODIUM_STAIR: Stair = {
-  x0: 51.4,
-  x1: 60.6,
-  z0: 44.6,
-  z1: 30.4,
-  steps: 26,
-  rise: G,
+  x0: 52.2,
+  x1: 59.8,
+  z0: 35.4,
+  z1: 30.2,
+  steps: 10,
+  rise: 1.6,
+  along: "z",
+};
+/** Pink stair at the southeast corner of A1, up to the glass. */
+const A1_CORNER_STAIR: Stair = {
+  x0: 12.4,
+  x1: 17.2,
+  z0: 56.6,
+  z1: 52.6,
+  steps: 8,
+  rise: 1.2,
+  along: "z",
+};
+/** Short stair on the east face, from the lot up to the glass door. */
+const A1_EAST_STAIR: Stair = {
+  x0: 22.6,
+  x1: 18.55,
+  z0: 40.4,
+  z1: 43.6,
+  steps: 6,
+  rise: 0.96,
+  along: "x",
+};
+/** Short stair on the one-stop office front, between the chamfer and the counter. */
+const OFFICE_STAIR: Stair = {
+  x0: 43.8,
+  x1: 46.2,
+  z0: 34.4,
+  z1: 32.85,
+  steps: 4,
+  rise: 0.64,
   along: "z",
 };
 
@@ -378,9 +412,202 @@ function addA1() {
   addStair(A1_STAIR, C.lobby);
 
   addLabel("A1", x + w / 2, roof + 2.4, z + d / 2, 2.4);
+  addA1BackGarden();
+  addA1FrontGarden();
+  addA1EastCorner();
 }
 
-function textPlane(text: string, color: string, w: number, h: number): THREE.Mesh {
+/** North side of A1, the back looking outward: glass, a porch roof, lawn, a brick path, benches and trees. */
+function addA1BackGarden() {
+  const zN = A1.z;
+  const canopyY = 3.25;
+  box(-47.4, canopyY, zN - 2.35, 42.6, 0.14, 2.5, 0x4e575e);
+  box(1.5, canopyY, zN - 2.35, 15.8, 0.14, 2.5, 0x4e575e);
+  for (const px of [-42, -30, -18, -8, 4, 10, 15.5]) {
+    box(px, 0, zN - 2.2, 0.16, canopyY, 0.16, 0x6a7278);
+  }
+  strip(-47, 0.35, zN - 0.06, 42, 2.55, 0.08, C.a1Glass);
+  strip(1.8, 0.35, zN - 0.06, 15.2, 2.55, 0.08, C.a1Glass);
+
+  const brick = 0xc4a882;
+  box(-46.2, 0.04, 28.6, 41, 0.05, 2.4, brick);
+  box(2.2, 0.04, 28.6, 14.2, 0.05, 2.4, brick);
+  for (const bx of [-34, -20, 5.5, 11]) {
+    box(bx, 0.42, 27.15, 1.55, 0.08, 0.42, 0x2c3136);
+    box(bx + 0.08, 0.2, 27.28, 0.08, 0.24, 0.08, 0x2c3136);
+    box(bx + 1.38, 0.2, 27.28, 0.08, 0.24, 0.08, 0x2c3136);
+  }
+  for (const [tx, tz] of [
+    [-28, 26.2],
+    [-14, 26.8],
+    [8.5, 26.4],
+  ] as const) {
+    box(tx, 0, tz, 0.4, 3.4, 0.4, 0x6b4a32);
+    solid(tx, 0, tz, 0.4, 2.2, 0.4);
+    box(tx - 1.05, 2.7, tz - 1.05, 2.5, 1.35, 2.5, 0x3d7a45);
+  }
+  addYouthParkSign(-24, 28.4, 31.2);
+  addA1DoorAndSign();
+}
+
+/** Wood board over the brick path. Simple lettering, not a copied logo. */
+function addYouthParkSign(x: number, z0: number, z1: number) {
+  const post = 0x8a6844;
+  const board = 0xd7c4a2;
+  box(x, 0, z0, 0.16, 2.55, 0.16, post);
+  box(x, 0, z1, 0.16, 2.55, 0.16, post);
+  solid(x, 0, z0, 0.16, 2.2, 0.16);
+  solid(x, 0, z1, 0.16, 2.2, 0.16);
+  box(x - 1.85, 2.15, z0 - 0.08, 3.7, 0.85, z1 - z0 + 0.32, board);
+  const midZ = (z0 + z1) / 2;
+  const line1 = textPlane("CÔNG TRÌNH THANH NIÊN", "#3a2a1c", 2.55, 0.32, 52);
+  const line2 = textPlane("Không gian xanh PTIT", "#3a2a1c", 2.45, 0.28, 48);
+  line1.position.set(x - 1.9, 2.52, midZ);
+  line2.position.set(x - 1.9, 2.22, midZ);
+  line1.rotation.y = -Math.PI / 2;
+  line2.rotation.y = -Math.PI / 2;
+  group.add(line1, line2);
+}
+
+/**
+ * East end of A1: the door looks out over a concrete lot.
+ * Red block letters I, a heart, PTIT, and a yellow star stand in front of it.
+ */
+function addA1DoorAndSign() {
+  const faceX = A1.x + A1.w;
+  const doorZ = 40.2;
+  const doorY = A1_EAST_STAIR.rise;
+  pane(faceX + 0.05, doorY, doorZ, 0.06, 2.5, 3.6, 0x9bb8c6, 0.78);
+  plate(faceX + 0.1, A1_EAST_STAIR.x1, doorZ - 0.1, doorZ + 3.7, doorY);
+  addStair(A1_EAST_STAIR, 0xd08a78);
+  for (const cz of [doorZ - 0.15, doorZ + 3.75]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 3.5, 10), mat(C.a1Column));
+    column.position.set(faceX + 1.15, doorY + 1.75, cz);
+    group.add(column);
+    solid(faceX + 0.85, doorY, cz - 0.32, 0.64, 3.5, 0.64);
+  }
+  addLovePtitSign(faceX + 8.4, doorZ + 8.2);
+  box(faceX + 0.3, 0.03, 36.5, 14, 0.05, 16, C.concrete);
+  addCar(faceX + 9, 41, 0xd9d5cc);
+  addCar(faceX + 11, 47.5, 0x3e5880);
+  addCar(faceX + 7.5, 51, 0xb5524a);
+}
+
+function addLovePtitSign(x: number, z: number) {
+  const red = 0xd3262a;
+  const g = new THREE.Group();
+  const slab = (lx: number, ly: number, w: number, h: number) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.32), mat(red));
+    mesh.position.set(lx, ly, 0);
+    g.add(mesh);
+  };
+  slab(0, 1.2, 0.4, 1.65);
+  const heart = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.35, 0.3), heartMaterial());
+  heart.position.set(1.15, 1.25, 0);
+  g.add(heart);
+  slab(2.35, 1.2, 0.28, 1.65);
+  slab(2.62, 1.82, 0.55, 0.26);
+  slab(2.62, 1.2, 0.42, 0.22);
+  slab(2.95, 1.5, 0.2, 0.72);
+  slab(3.45, 1.9, 0.9, 0.24);
+  slab(3.45, 1.1, 0.26, 1.4);
+  slab(4.15, 1.2, 0.3, 1.65);
+  slab(4.95, 1.9, 0.9, 0.24);
+  slab(4.95, 1.1, 0.26, 1.4);
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.34), mat(0xf2c14e));
+  star.position.set(5.2, 2.35, 0.05);
+  g.add(star);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.22, 0.9), mat(0xe6e1d6));
+  base.position.set(2.7, 0.28, 0);
+  g.add(base);
+  g.position.set(x, 0, z);
+  g.rotation.y = Math.PI / 2;
+  group.add(g);
+  solid(x - 0.2, 0, z - 6.2, 0.7, 2.3, 6.3);
+}
+
+/** South face of A1, the garden seen from the gate: curved path, beds, white trunks, a blue sign. */
+function addA1FrontGarden() {
+  const zS = A1_SOUTH;
+  box(-8.2, 5.15, zS + 0.08, 5.4, 0.85, 0.1, 0x1d4e89);
+  const sign = textPlane("A1", "#f4f1ea", 2.6, 0.5);
+  sign.position.set(-5.5, 5.55, zS + 0.22);
+  group.add(sign);
+  pane(12.6, A1_CORNER_STAIR.rise, zS + 0.08, 4.4, 2.6, 0.07, 0x9bb8c6, 0.78);
+  plate(12.2, 17.4, zS + 0.05, A1_CORNER_STAIR.z1, A1_CORNER_STAIR.rise);
+  addStair(A1_CORNER_STAIR, 0xd08a78);
+  box(12.2, A1_CORNER_STAIR.rise + 2.55, zS + 0.2, 5.2, 0.1, 2.4, 0x8fd4ea);
+
+  const path = 0xcfc6b4;
+  const slabs: Array<[number, number, number, number]> = [
+    [6, 74, 4.2, 7],
+    [2, 68, 5, 7],
+    [-3, 62, 5.2, 7],
+    [-8, 57, 5, 6],
+  ];
+  for (const [px, pz, pw, pd] of slabs) box(px, 0.03, pz, pw, 0.04, pd, path);
+  const beds: Array<[number, number, number]> = [
+    [-22, 64, 0xd3262a],
+    [-14, 70, 0xf2c14e],
+    [0, 72, 0xd3262a],
+    [-28, 58, 0xf2c14e],
+  ];
+  for (const [bx, bz, color] of beds) {
+    box(bx, 0.04, bz, 4.2, 0.12, 2.4, 0x2f7a3a);
+    box(bx + 0.6, 0.16, bz + 0.5, 0.7, 0.22, 0.7, color);
+    box(bx + 2.4, 0.16, bz + 1.1, 0.6, 0.2, 0.6, color);
+  }
+  for (const [tx, tz] of [
+    [-32, 66],
+    [-18, 74],
+    [-6, 66],
+    [4, 70],
+  ] as const) {
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 4.4, 8), mat(0xf4f1ea));
+    trunk.position.set(tx, 2.2, tz);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.7, 6, 5), mat(0x2f7a3a));
+    crown.position.set(tx, 5.2, tz);
+    group.add(trunk, crown);
+    solid(tx - 0.28, 0, tz - 0.28, 0.56, 3.4, 0.56);
+  }
+}
+
+/** East end of A1: louvers, red A1 letters, a green strip, a small grey annex. */
+function addA1EastCorner() {
+  const faceX = A1.x + A1.w;
+  for (let i = 0; i < 8; i++) {
+    box(faceX + 0.04, 9.1 + i * 0.42, A1.z + 0.6, 0.1, 0.14, 15.5, 0xd8dce0);
+  }
+  const letters = textPlane("A1", "#d3262a", 3.4, 1.45);
+  letters.rotation.y = Math.PI / 2;
+  letters.position.set(faceX + 0.16, 13.6, A1.z + 7.2);
+  group.add(letters);
+  box(faceX - 0.2, 4.4, A1_SOUTH - 1.35, 0.45, 7.4, 1.2, 0x2e9b4a);
+  wall(faceX + 0.15, 0, 45.8, 6.8, 6.6, 6.4, C.a2Podium);
+  pane(faceX + 0.4, 1.15, 52.25, 4.6, 1.55, 0.08, 0x1c8f82, 0.78);
+}
+
+function heartMaterial(): THREE.Material {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  const material = new THREE.MeshLambertMaterial({ color: 0xd3262a, transparent: true });
+  if (!ctx) return material;
+  ctx.clearRect(0, 0, 256, 256);
+  ctx.fillStyle = "#d3262a";
+  ctx.beginPath();
+  ctx.moveTo(128, 220);
+  ctx.bezierCurveTo(8, 140, 28, 36, 128, 88);
+  ctx.bezierCurveTo(228, 36, 248, 140, 128, 220);
+  ctx.fill();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  material.map = texture;
+  return material;
+}
+
+function textPlane(text: string, color: string, w: number, h: number, fontPx = 118): THREE.Mesh {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 160;
@@ -390,7 +617,7 @@ function textPlane(text: string, color: string, w: number, h: number): THREE.Mes
   if (!ctx) return mesh;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = color;
-  ctx.font = "700 118px system-ui, sans-serif";
+  ctx.font = `700 ${fontPx}px system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 4);
@@ -463,27 +690,32 @@ function addTower() {
   const mark = textPlane("PTIT", "#d3262a", 5.4, 1.35);
   mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
   group.add(mark);
+  const hip = new THREE.Mesh(new THREE.ConeGeometry(15.2, 7.2, 4), mat(C.a2Roof));
+  hip.rotation.y = Math.PI / 4;
+  hip.position.set(x + w / 2, roofY + 3.7, z + d / 2 - 0.4);
+  group.add(hip);
 
-  // Roof over the grand stair. It is the part of the grey mass that reaches
-  // farther toward the gate than the hall. Open underneath.
-  const overhangZ = lobbyZ - 0.3;
-  box(lobbyX, podH, overhangZ, podX + podW - lobbyX, 0.7, 17.2, C.a2Podium);
-  const lobbyY = G;
-  plate(48.2, 63.8, lobbyZ + 0.15, PODIUM_STAIR.z1, lobbyY);
-  box(48.2, lobbyY - 0.22, lobbyZ + 0.15, 15.6, 0.22, PODIUM_STAIR.z1 - lobbyZ - 0.15, C.a2Podium);
-  for (const cx of [49.4, 62.6]) {
-    const colH = podH - lobbyY;
-    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.54, colH, 12), mat(C.a2Column));
-    column.position.set(cx, lobbyY + colH / 2, lobbyZ + 1.7);
+  // Flat grey roof. It covers the porch and the top of the short pink stair.
+  box(lobbyX, podH - 0.48, lobbyZ - 0.15, podX + podW - lobbyX, 0.5, 6.2, C.a2Podium);
+  const lobbyY = PODIUM_STAIR.rise;
+  plate(49.4, 63.0, lobbyZ + 0.12, PODIUM_STAIR.z1, lobbyY);
+  box(49.4, lobbyY - 0.18, lobbyZ + 0.12, 13.6, 0.18, PODIUM_STAIR.z1 - lobbyZ - 0.12, C.a2Podium);
+  const colH = podH - 0.48 - lobbyY;
+  for (const cx of [50.0, 51.6, 60.4, 62.8]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, colH, 12), mat(C.a2Column));
+    column.position.set(cx, lobbyY + colH / 2, lobbyZ + 1.25);
     group.add(column);
-    solid(cx - 0.54, lobbyY, lobbyZ + 1.15, 1.08, colH, 1.08);
+    solid(cx - 0.48, lobbyY, lobbyZ + 0.75, 0.96, colH, 0.96);
   }
-  box(52.1, lobbyY + 0.15, lobbyZ + 0.02, 7.6, 3.4, 0.16, 0x1c3034);
-  pane(52.3, lobbyY + 0.3, lobbyZ + 0.12, 3.4, 3.05, 0.05, 0x2f6f6c, 0.82);
-  pane(55.9, lobbyY + 0.3, lobbyZ + 0.12, 3.4, 3.05, 0.05, 0x2f6f6c, 0.82);
-  for (const mx of [52.2, 55.8, 59.4]) box(mx, lobbyY + 0.25, lobbyZ + 0.16, 0.1, 3.15, 0.06, 0xd7dbdf);
+  box(52.4, lobbyY + 0.12, lobbyZ + 0.02, 7.2, 2.7, 0.14, 0x1c3034);
+  pane(52.6, lobbyY + 0.22, lobbyZ + 0.1, 3.2, 2.45, 0.05, 0x2f6f6c, 0.82);
+  pane(56.0, lobbyY + 0.22, lobbyZ + 0.1, 3.2, 2.45, 0.05, 0x2f6f6c, 0.82);
+  for (const mx of [52.5, 55.9, 59.3]) box(mx, lobbyY + 0.18, lobbyZ + 0.14, 0.08, 2.55, 0.05, 0xd7dbdf);
+  pane(65.2, 0.3, lobbyZ + 0.06, 4.2, 2.45, 0.06, 0x1c8f82, 0.78);
+  box(65.1, 0.22, lobbyZ + 0.1, 0.08, 2.6, 0.05, 0xd7dbdf);
+  box(69.3, 0.22, lobbyZ + 0.1, 0.08, 2.6, 0.05, 0xd7dbdf);
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
-  a2mark.position.set(47.2, lobbyY + 2.4, lobbyZ + 0.2);
+  a2mark.position.set(47.6, 7.1, lobbyZ + 0.22);
   group.add(a2mark);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
@@ -499,8 +731,8 @@ function addHall() {
   const bayX0 = -3.2;
   const bayX1 = 14;
   const bayZ0 = HALL_SOUTH - 6.4;
-  // Grey mass matches the A2 podium. The diagonal between this front and the
-  // podium's lobby wall is the one-stop office. The hall stays north of that wall.
+  // Grey mass matches the A2 podium. The join stays solid. The one-stop office
+  // is a ground-floor kiosk that sticks out toward the court, not this wall.
   const wingX1 = 34;
   const joinX = 46;
   const joinZ = 28;
@@ -514,7 +746,7 @@ function addHall() {
     const zSouth = HALL_SOUTH + ((xa - wingX1) / run) * drop;
     wall(xa, 0, bayZ0, run / 6 + 0.08, roofY, Math.max(0.3, zSouth - bayZ0), C.a2Podium);
   }
-  addOfficeChamfer(wingX1, HALL_SOUTH, joinX, joinZ, roofY);
+  addOfficeKiosk();
   box(x - 0.12, roofY, z - 0.12, w + 0.24, 0.7, d + 0.28, C.hallDark, 0.06);
 
   // Upper lobby floor west of the stair, level with floor 2, open to the bridge.
@@ -536,67 +768,86 @@ function addHall() {
   // Garage door on the north face, toward the canteen.
   box(x + w * 0.35, 0.12, z - 0.12, 9, 3.3, 0.14, C.garage);
 
-  // Grey stone around the lobby, then the split pink stair, glass doors and cyan canopy.
-  box(16.8, 0, HALL_SOUTH - 0.08, 16.8, 8.6, 0.22, C.hallStone);
+  // Grey stone around the lobby, then the wide split pink stair, glass and cyan truss.
+  box(13.6, 0, HALL_SOUTH - 0.08, 20.6, 8.6, 0.22, C.hallStone);
   addStair(HALL_ENTRY_L, C.hallPink);
   addStair(HALL_ENTRY_R, C.hallPink);
   const entryZ0 = Math.min(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
   const entryZ1 = Math.max(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
-  wall(HALL_ENTRY_L.x0 - 0.28, 0, entryZ0, 0.28, 4.15, entryZ1 - entryZ0, C.hallPink);
-  wall(HALL_ENTRY_R.x1, 0, entryZ0, 0.28, 4.15, entryZ1 - entryZ0, C.hallPink);
+  wall(HALL_ENTRY_L.x0 - 0.28, 0, entryZ0, 0.28, 4.5, entryZ1 - entryZ0, C.hallPink);
+  wall(HALL_ENTRY_R.x1, 0, entryZ0, 0.28, 4.5, entryZ1 - entryZ0, C.hallPink);
   const sill = HALL_ENTRY_L.rise;
-  const doorX = 18.4;
-  const doorW = 13.6;
-  pane(doorX, sill, HALL_SOUTH + 0.12, doorW, 2.55, 0.07, 0x9ed4d8, 0.78);
-  for (let i = 0; i <= 4; i++) {
-    box(doorX + (doorW / 4) * i - 0.04, sill, HALL_SOUTH + 0.16, 0.08, 2.55, 0.05, 0xd5d8dc);
+  const doorX = 14.2;
+  const doorW = 19.2;
+  const glassH = 3.7;
+  pane(doorX, sill, HALL_SOUTH + 0.12, doorW, glassH, 0.07, 0x9ed4d8, 0.78);
+  for (let i = 0; i <= 6; i++) {
+    box(doorX + (doorW / 6) * i - 0.04, sill, HALL_SOUTH + 0.16, 0.08, glassH, 0.05, 0xd5d8dc);
   }
-  box(doorX, sill + 1.22, HALL_SOUTH + 0.16, doorW, 0.07, 0.05, 0xd5d8dc);
-  box(doorX - 0.35, sill + 2.5, HALL_SOUTH + 0.1, doorW + 0.7, 0.14, 4.4, C.canopy);
-  box(doorX - 0.35, sill + 2.15, HALL_SOUTH + 0.1, 0.1, 0.48, 4.4, 0x1f7c8e);
-  box(doorX + doorW + 0.25, sill + 2.15, HALL_SOUTH + 0.1, 0.1, 0.48, 4.4, 0x1f7c8e);
-  pane(doorX, sill + 2.28, HALL_SOUTH + 0.28, doorW, 0.05, 4.0, 0x8fd8e6, 0.5);
+  box(doorX, sill + glassH * 0.45, HALL_SOUTH + 0.16, doorW, 0.07, 0.05, 0xd5d8dc);
+  const canopyY = sill + glassH - 0.15;
+  const canopyD = 6.4;
+  box(doorX - 0.45, canopyY, HALL_SOUTH + 0.15, doorW + 0.9, 0.1, canopyD, C.canopy);
+  for (let i = 0; i <= 5; i++) {
+    box(doorX - 0.45, canopyY - 0.28, HALL_SOUTH + 0.2 + (canopyD * i) / 5, doorW + 0.9, 0.07, 0.07, 0x1c7f90);
+  }
+  for (let i = 0; i <= 6; i++) {
+    box(doorX + (doorW * i) / 6, canopyY - 0.28, HALL_SOUTH + 0.15, 0.07, 0.07, canopyD, 0x1c7f90);
+  }
+  pane(doorX, canopyY - 0.02, HALL_SOUTH + 0.35, doorW, 0.04, canopyD - 0.5, 0x8fd8e6, 0.45);
+
+  // Dark roller shutter on the grey mass to the right of the hall stairs.
+  box(36.2, 0.2, 22.2, 4.6, 2.8, 0.12, 0x2a2e32);
+  for (let i = 0; i < 7; i++) box(36.3, 0.38 + i * 0.36, 22.34, 4.4, 0.05, 0.04, 0x141618);
 
   addLabel("Hội trường A2", x + 8, roofY + 2.6, z + d * 0.45, 2.2);
 }
 
-/** Diagonal face where the hall meets the A2 base. That face is the one-stop office. */
-function addOfficeChamfer(x0: number, z0: number, x1: number, z1: number, height: number) {
-  const dx = x1 - x0;
-  const dz = z1 - z0;
-  const len = Math.hypot(dx, dz);
-  const theta = Math.atan2(-dz, dx);
-  const thick = 0.42;
-  const cx = (x0 + x1) / 2;
-  const cz = (z0 + z1) / 2;
-  const shell = new THREE.Mesh(new THREE.BoxGeometry(len, height, thick), mat(C.a2Podium));
-  shell.position.set(cx, height / 2, cz);
-  shell.rotation.y = theta;
-  group.add(shell);
-  const outward = thick / 2 + 0.04;
-  const ox = Math.sin(theta) * outward;
-  const oz = Math.cos(theta) * outward;
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(len - 0.5, 3.7, 0.06), mat(0x102e34, 0.82));
-  glass.position.set(cx + ox, 2.05, cz + oz);
-  glass.rotation.y = theta;
-  group.add(glass);
-  for (let i = 0; i <= 4; i++) {
-    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.7, 0.05), mat(0xd5d8dc));
-    const along = -len / 2 + 0.3 + ((len - 0.6) * i) / 4;
-    mullion.position.set(cx + ox + Math.cos(theta) * along, 2.05, cz + oz - Math.sin(theta) * along);
-    mullion.rotation.y = theta;
-    group.add(mullion);
+/**
+ * One-stop office, from the 2025 plan's public edge only.
+ * Looking from the court: a door and one step on the left, a chamfer,
+ * a short stair, then the counter front. Interior rooms are not built.
+ */
+function addOfficeKiosk() {
+  const h = 3.5;
+  const xL = 37.6;
+  const xChamfer = 41.6;
+  const xStair = 43.8;
+  const xCounter = 46.2;
+  const xR = 48.8;
+  const zBack = 26.2;
+  const zDoor = 30.8;
+  const zFront = 32.8;
+
+  wall(xL, 0, zBack, 0.24, h, zDoor - zBack, C.a2Podium);
+  wall(xL, 0, zBack, xR - xL, h, 0.24, C.a2Podium);
+  wall(xR - 0.24, 0, zBack, 0.24, h, zFront - zBack, C.a2Podium);
+  solid(xL + 0.24, 0, zDoor - 0.2, xChamfer - xL - 0.24, h, 0.2);
+  pane(xL + 0.4, 0.12, zDoor, 1.45, 2.55, 0.06, 0x102e34, 0.9);
+  pane(xL + 2.05, 0.18, zDoor, xChamfer - xL - 2.3, 2.45, 0.05, 0x1a3c40, 0.8);
+  box(xL + 0.35, 0, zDoor + 0.02, 2.5, 0.16, 0.8, 0xd08a78);
+  plate(xL + 0.35, xL + 2.85, zDoor + 0.02, zDoor + 0.82, 0.16);
+
+  const dx = xStair - xChamfer;
+  const dz = zFront - zDoor;
+  const chamfer = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx, dz), h, 0.28), mat(C.a2Podium));
+  chamfer.position.set(xChamfer + dx / 2, h / 2, zDoor + dz / 2);
+  chamfer.rotation.y = -Math.atan2(dz, dx);
+  group.add(chamfer);
+  solid(xChamfer - 0.15, 0, zDoor - 0.15, dx + 0.3, h, dz + 0.3);
+
+  addStair(OFFICE_STAIR, 0xd08a78);
+  plate(xStair, xCounter, zFront - 0.15, OFFICE_STAIR.z1, OFFICE_STAIR.rise);
+
+  solid(xCounter, 0, zFront - 0.16, xR - xCounter - 0.24, h, 0.16);
+  pane(xCounter + 0.1, 0.15, zFront, xR - xCounter - 0.4, 2.5, 0.05, 0x1a3c40, 0.8);
+  box(xCounter + 0.25, 0.95, zFront - 0.55, xR - xCounter - 0.7, 0.08, 0.42, 0xd7c4a2);
+  for (const mx of [xCounter + 0.05, xCounter + 1.2, xR - 0.35]) {
+    box(mx, 0.12, zFront + 0.04, 0.07, 2.6, 0.05, 0xd7dbdf);
   }
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(len - 0.5, 0.07, 0.05), mat(0xd5d8dc));
-  rail.position.set(cx + ox, 2.05, cz + oz);
-  rail.rotation.y = theta;
-  group.add(rail);
-  addLabel("Văn phòng một cửa", cx + Math.sin(theta) * 1.4, 5.4, cz + Math.cos(theta) * 1.4, 1.2);
-  const steps = 7;
-  for (let i = 0; i < steps; i++) {
-    const t = (i + 0.5) / steps;
-    solid(x0 + dx * t - 0.65, 0, z0 + dz * t - 0.65, 1.3, height, 1.3);
-  }
+
+  box(xL - 0.12, h, zBack - 0.1, xR - xL + 0.24, 0.2, zFront - zBack + 0.28, C.a2Podium);
+  addLabel("Văn phòng một cửa", (xL + xR) / 2, h + 1.35, zFront + 1.1, 1.15);
 }
 
 function addBridge() {
@@ -674,39 +925,41 @@ function addBridge() {
 }
 
 function addCoffee() {
-  // Ground floor of the hall's left corner (west face, south end), under the
-  // floors above. Not a separate building.
-  const faceX = HALL.x;
-  const z0 = 12.2;
-  const depth = HALL_SOUTH - 0.2 - z0;
+  // Left foot of the hall, still part of the building. Two faces and corner
+  // glass. The south face looks toward A1. No copied emblem, no interior.
+  const x0 = 4.4;
+  const z0 = HALL_SOUTH;
+  const w = 8.2;
+  const d = 3.4;
+  const h = 3.7;
   const wood = 0x3d2c22;
   const slat = 0x2a2018;
-  box(faceX - 0.2, 0, z0, 0.2, 3.55, depth, wood);
-  for (let z = z0 + 0.12; z < z0 + depth - 0.15; z += 0.36) {
-    box(faceX - 0.28, 0.12, z, 0.08, 3.2, 0.07, slat);
+  wall(x0, 0, z0, 0.22, h, d, wood);
+  wall(x0, 0, z0 + d - 0.22, w, h, 0.22, wood);
+  for (let x = x0 + 0.35; x < x0 + w - 0.4; x += 0.32) {
+    box(x, 0.2, z0 + d, 0.06, h - 0.55, 0.08, slat);
   }
-  box(faceX, 0, HALL_SOUTH, 1.65, 3.55, 0.18, wood);
-  const doorZ = z0 + depth * 0.38;
-  pane(faceX - 0.32, 0.1, doorZ, 0.05, 2.4, 1.65, 0x163238, 0.82);
-  box(faceX - 0.36, 0.08, doorZ, 0.05, 2.45, 0.07, 0xd7dbdf);
-  box(faceX - 0.36, 0.08, doorZ + 1.58, 0.05, 2.45, 0.07, 0xd7dbdf);
-  box(faceX - 0.36, 1.25, doorZ, 0.05, 0.07, 1.65, 0xd7dbdf);
-  const sign = textPlane("P.COFFEE", "#f4f1ea", 3.3, 0.62);
-  sign.position.set(faceX - 0.42, 3.05, z0 + depth * 0.62);
-  sign.rotation.y = -Math.PI / 2;
+  for (let z = z0 + 0.3; z < z0 + d - 0.4; z += 0.32) {
+    box(x0 - 0.08, 0.2, z, 0.08, h - 0.55, 0.06, slat);
+  }
+  pane(x0 + 0.45, 0.15, z0 + d + 0.06, 3.4, 2.55, 0.05, 0x163238, 0.82);
+  pane(x0 - 0.06, 0.15, z0 + 0.35, 0.05, 2.55, 2.2, 0x163238, 0.82);
+  box(x0 + 0.4, 0.12, z0 + d + 0.1, 0.07, 2.6, 0.05, 0xd7dbdf);
+  box(x0 + 3.8, 0.12, z0 + d + 0.1, 0.07, 2.6, 0.05, 0xd7dbdf);
+  const sign = textPlane("P.COFFEE", "#f4f1ea", 3.2, 0.55);
+  sign.position.set(x0 + 5.4, 3.15, z0 + d + 0.16);
   group.add(sign);
-  for (const pz of [z0 + 0.7, z0 + 2.3, doorZ + 2.15, z0 + depth - 0.7]) {
-    box(faceX - 1.7, 0, pz, 0.85, 0.28, 0.7, 0x8d7350);
-    box(faceX - 1.5, 0.22, pz + 0.1, 0.5, 0.65, 0.45, 0x2c6b3c);
-  }
-  addLabel("P Coffee", faceX - 1.1, 5.1, z0 + depth * 0.5, 1.3);
+  box(x0 + 1.1, 0, z0 + d + 0.7, 0.7, 0.55, 0.55, 0x2c6b3c);
+  box(x0 - 1.1, 0, z0 + 1.2, 0.55, 0.6, 0.55, 0x2c6b3c);
+  addLabel("P Coffee", x0 + w / 2, 5.1, z0 + d + 0.8, 1.15);
 }
 
 function addFence(x0: number, x1: number, z: number) {
   const height = 1.9;
   const run = x1 - x0;
   if (run < 0.5) return;
-  wall(x0, 0, z, run, height, 0.12, C.fence);
+  box(x0, 0, z - 0.2, run, 0.42, 0.55, C.concrete);
+  wall(x0, 0.42, z, run, height - 0.42, 0.12, C.fence);
   const count = Math.max(2, Math.floor(run / 2.3));
   const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(C.gatePillar), count);
   const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(C.fence), Math.floor(run / 0.22));
@@ -748,9 +1001,22 @@ function addGate() {
   box(spanX, pierH - 0.15, gz - 0.85, spanW, 2.15, 1.7, C.gateSign, 0.05);
   box(spanX + 0.35, pierH + 0.15, gz - 0.95, spanW - 0.7, 0.38, 0.12, C.gateRed);
   box(left + pierW + 0.35, pierH - 0.85, gz - 0.7, open - 0.7, 0.55, 1.35, C.gateRed, 0.04);
-  const word = textPlane("PTIT", "#f4f1ea", 6.2, 1.05);
+  const word = textPlane("PTIT", "#c4322a", 6.2, 1.05);
   word.position.set(cx, pierH + 0.85, gz + 0.95);
   group.add(word);
+  const flags = [0xf2c14e, 0xd3262a, 0x2a6fdb, 0x2e9b4a, 0xf4f1ea];
+  for (let i = 0; i < flags.length; i++) {
+    const fx = spanX + 1.1 + i * 2.2;
+    box(fx, pierH + 2.05, gz - 0.15, 0.06, 1.15, 0.06, 0x6a6e72);
+    box(fx + 0.06, pierH + 2.45, gz - 0.12, 0.85, 0.48, 0.04, flags[i]);
+  }
+  for (const [lx, lz] of [
+    [left - 1.2, gz + 2.4],
+    [cx + open / 2 + 4.2, gz + 2.6],
+  ] as const) {
+    box(lx, 0, lz, 0.12, 4.4, 0.12, 0x3a3e42);
+    box(lx - 0.4, 4.25, lz - 0.2, 0.95, 0.14, 0.5, 0x2a2c2e);
+  }
 
   // Guard house, left of the left pier when facing into the campus.
   const hx = left - 2.5 - 4.5;
@@ -795,10 +1061,12 @@ function addCourt() {
   group.add(mesh);
 
   const cars = [
-    { x: 34, z: 33.2, color: 0xb5524a },
-    { x: 42, z: 33.2, color: 0xd9d5cc },
-    { x: 70, z: 40, color: 0x3e5880 },
-    { x: 37, z: 64.6, color: 0x3f6a4a },
+    { x: 36, z: 42, color: 0x2c2c2c },
+    { x: 44, z: 48, color: 0xd9d5cc },
+    { x: 66, z: 46, color: 0x3e5880 },
+    { x: 58, z: 54, color: 0x1a1a1a },
+    { x: 38, z: 58, color: 0xb5524a },
+    { x: 68, z: 60, color: 0xc8c8c8 },
   ];
   for (const car of cars) addCar(car.x, car.z, car.color);
   addLabel("Sân A2", COURT.x + COURT.w / 2, 4.2, COURT.z + 12, 1.8);
@@ -837,6 +1105,9 @@ export function sampleCampus(x: number, z: number, feetY: number): { floor: numb
   consider(stairHeight(HALL_ENTRY_L, x, z));
   consider(stairHeight(HALL_ENTRY_R, x, z));
   consider(stairHeight(PODIUM_STAIR, x, z));
+  consider(stairHeight(A1_CORNER_STAIR, x, z));
+  consider(stairHeight(A1_EAST_STAIR, x, z));
+  consider(stairHeight(OFFICE_STAIR, x, z));
 
   const body0 = feetY + 0.25;
   const body1 = feetY + 1.55;
@@ -873,6 +1144,8 @@ export function createCampus(): THREE.Group {
   remember(-10, 30, 38.5, A1_NORTH - 30);
   remember(COURT.x, COURT.z, COURT.w, COURT.d);
   remember(CAMPUS_BOUNDS.minX, 94, CAMPUS_BOUNDS.maxX - CAMPUS_BOUNDS.minX, CAMPUS_BOUNDS.maxZ - 94);
+  flat.push({ minX: -114, maxX: -56, minZ: 38, maxZ: 76 });
+  flat.push({ minX: 40, maxX: 90, minZ: -74, maxZ: -16 });
 
   group.add(createGround(CAMPUS_BOUNDS, flat));
   for (const rect of pavements) {
@@ -889,5 +1162,59 @@ export function createCampus(): THREE.Group {
   addBridge();
   addCoffee();
   addGate();
+  addPitch();
+  addNorthCourts();
   return group;
+}
+
+/** Grass pitch west of A1, for the sightline only. No stands. */
+function addPitch() {
+  const x = -114;
+  const z = 38;
+  const w = 58;
+  const d = 38;
+  box(x, 0.04, z, w, 0.06, d, 0x3c8f46);
+  plate(x, x + w, z, z + d, 0.1);
+  box(x + 0.5, 0.12, z + 0.4, w - 1, 0.02, 0.1, C.line);
+  box(x + 0.5, 0.12, z + d - 0.5, w - 1, 0.02, 0.1, C.line);
+  box(x + 0.4, 0.12, z + 0.4, 0.1, 0.02, d - 0.8, C.line);
+  box(x + w - 0.5, 0.12, z + 0.4, 0.1, 0.02, d - 0.8, C.line);
+  box(x + 0.4, 0.12, z + d / 2, w - 0.8, 0.02, 0.1, C.line);
+  const mid = x + w / 2;
+  for (const gz of [z + 0.7, z + d - 0.9]) {
+    box(mid - 3.4, 0.1, gz, 0.12, 2.2, 0.12, C.line);
+    box(mid + 3.2, 0.1, gz, 0.12, 2.2, 0.12, C.line);
+    box(mid - 3.4, 2.2, gz, 6.7, 0.1, 0.1, C.line);
+  }
+  addLabel("Sân bóng", mid, 3.4, z + d / 2, 1.6);
+}
+
+/** Volleyball just north of A2, a canteen door beside it, basketball further north. */
+function addNorthCourts() {
+  const vx = 44;
+  const vz = -38;
+  box(vx, 0.04, vz, 18, 0.05, 9, 0x2a6fbf);
+  plate(vx, vx + 18, vz, vz + 9, 0.1);
+  box(vx + 0.3, 0.1, vz + 4.35, 0.12, 2.3, 0.12, C.line);
+  box(vx + 17.5, 0.1, vz + 4.35, 0.12, 2.3, 0.12, C.line);
+  pane(vx + 0.4, 1.05, vz + 4.4, 17.2, 1.05, 0.04, 0xf4f1ea, 0.85);
+
+  const cx = 68.5;
+  const cz = -44;
+  wall(cx, 0, cz, 16, 4.2, 12, 0xe4e0d6);
+  box(cx - 0.2, 4.15, cz - 0.15, 16.4, 0.18, 12.3, 0xcfcabf);
+  pane(cx - 0.02, 0.15, vz + 2.2, 0.06, 2.4, 1.7, 0x163238, 0.86);
+  const canteen = textPlane("NHÀ ĂN", "#d3262a", 3.4, 0.55, 64);
+  canteen.rotation.y = -Math.PI / 2;
+  canteen.position.set(cx - 0.08, 3.35, vz + 4.5);
+  group.add(canteen);
+  addLabel("Nhà ăn", cx + 8, 5.6, cz + 6, 1.2);
+
+  const bx = 44;
+  const bz = -64;
+  box(bx, 0.04, bz, 16, 0.05, 14, 0xc47a3a);
+  plate(bx, bx + 16, bz, bz + 14, 0.1);
+  box(bx + 7.9, 0.1, bz - 0.1, 0.12, 3.2, 0.12, 0x4a4e52);
+  box(bx + 6.6, 3.05, bz - 0.15, 1.5, 0.9, 0.08, C.line);
+  addLabel("Sân bóng rổ", bx + 8, 3.6, bz + 7, 1.3);
 }
