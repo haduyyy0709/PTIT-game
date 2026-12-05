@@ -31,6 +31,8 @@ const TYP = 3.6;
 const F2 = G + TYP;
 /** Bridge deck is 0.5 m above that floor (two 0.25 m steps at each end). */
 const DECK = F2 + 0.5;
+/** Grey hall mass and grey A2 podium share this height. */
+const GREY = F2 + TYP;
 
 const A1 = { x: -48, z: 34, w: 66, d: 18 };
 const TOWER = { x: 40.5, z: -17.5, w: 28, d: 30 };
@@ -169,14 +171,17 @@ const HALL_ENTRY_R: Stair = {
   rise: 3.3,
   along: "z",
 };
-/** Wide pink steps up to the A2 porch. The door behind the columns stays solid. */
+/**
+ * Long stair under the A2 overhang, up to the main lobby on floor 1.
+ * z0 is the bottom, toward the gate. Each step stays under the 0.3 m climb limit.
+ */
 const PODIUM_STAIR: Stair = {
-  x0: 50.3,
-  x1: 59.1,
-  z0: 25.6,
-  z1: 21.2,
-  steps: 12,
-  rise: 1.55,
+  x0: 51.4,
+  x1: 60.6,
+  z0: 44.6,
+  z1: 30.4,
+  steps: 26,
+  rise: G,
   along: "z",
 };
 
@@ -398,18 +403,17 @@ function textPlane(text: string, color: string, w: number, h: number): THREE.Mes
 function addTower() {
   const { x, z, w, d } = TOWER;
   const roofY = G + 10 * TYP;
-  const podH = 8.1;
-  const podSouth = 5.4;
+  const podH = GREY;
   const podEast = 2.4;
-  // Grey base under the tower. The southwest corner is cut back so the hall
-  // and this base share one diagonal face (the one-stop office).
+  // Grey base, same height as the hall. South of the hall the mass continues
+  // as the lobby wall; the roof overhang past that wall covers the grand stair.
   const podX = x - 0.15;
   const podZ = z - 0.15;
   const podW = w + 0.15 + podEast;
-  const frontX = 42.2;
-  const cutZ = 13.2;
-  wall(podX, 0, podZ, podW, podH, cutZ - podZ, C.a2Podium, 0.06);
-  wall(frontX, 0, cutZ, podX + podW - frontX, podH, z + d + podSouth - cutZ, C.a2Podium, 0.06);
+  const lobbyZ = 28;
+  const lobbyX = 46;
+  wall(podX, 0, podZ, podW, podH, HALL_SOUTH - podZ, C.a2Podium, 0.06);
+  wall(lobbyX, 0, HALL_SOUTH, podX + podW - lobbyX, podH, lobbyZ - HALL_SOUTH, C.a2Podium, 0.06);
   wall(x + 0.4, podH, z + 0.4, w - 0.8, roofY - podH, d - 0.8, C.a2, 0.1);
   box(x + 1.1, roofY, z + 1.1, w - 2.2, 0.55, d - 3.4, C.a2Roof, 0.05);
 
@@ -417,7 +421,8 @@ function addTower() {
   const glassW = 7.4;
   const gx = x + (w - glassW) / 2;
   box(gx, podH + 0.35, south, glassW, roofY - podH - 1.7, 0.14, C.a2Glass);
-  for (let i = 0; i < 9; i++) {
+  const bands = Math.max(1, Math.floor((roofY - podH - 2.2) / 3.45));
+  for (let i = 0; i < bands; i++) {
     const y0 = podH + 0.15 + i * 3.45;
     box(gx - 0.08, y0, south + 0.08, glassW + 0.16, 0.1, 0.06, C.a2);
     box(gx - 0.08, y0 + 1.7, south + 0.08, glassW + 0.16, 0.1, 0.06, C.a2);
@@ -435,7 +440,7 @@ function addTower() {
     dummy.updateMatrix();
     wins.push(dummy.matrix.clone());
   };
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < bands; i++) {
     const y0 = podH + 0.7 + i * 3.45;
     for (let k = 0; k < 3; k++) {
       punch(x + 1.15 + k * 2.55, y0, south, 1.7, 1.45, 0.1);
@@ -459,23 +464,26 @@ function addTower() {
   mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
   group.add(mark);
 
-  // Deep porch: two tall columns under the podium overhang, glass doors in the recess.
-  const faceZ = z + d + podSouth;
-  const porchY = 7.15;
-  box(49.4, porchY, faceZ - 0.08, 10.6, 0.42, 3.55, C.a2Podium);
-  for (const cx of [51.15, 58.25]) {
-    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.56, porchY, 12), mat(C.a2Column));
-    column.position.set(cx, porchY / 2, faceZ + 2.35);
+  // Roof over the grand stair. It is the part of the grey mass that reaches
+  // farther toward the gate than the hall. Open underneath.
+  const overhangZ = lobbyZ - 0.3;
+  box(lobbyX, podH, overhangZ, podX + podW - lobbyX, 0.7, 17.2, C.a2Podium);
+  const lobbyY = G;
+  plate(48.2, 63.8, lobbyZ + 0.15, PODIUM_STAIR.z1, lobbyY);
+  box(48.2, lobbyY - 0.22, lobbyZ + 0.15, 15.6, 0.22, PODIUM_STAIR.z1 - lobbyZ - 0.15, C.a2Podium);
+  for (const cx of [49.4, 62.6]) {
+    const colH = podH - lobbyY;
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.54, colH, 12), mat(C.a2Column));
+    column.position.set(cx, lobbyY + colH / 2, lobbyZ + 1.7);
     group.add(column);
-    solid(cx - 0.56, 0, faceZ + 1.79, 1.12, porchY, 1.12);
+    solid(cx - 0.54, lobbyY, lobbyZ + 1.15, 1.08, colH, 1.08);
   }
-  box(52.15, 1.2, faceZ - 0.04, 5.1, 4.85, 0.16, 0x1c3034);
-  pane(52.4, 1.4, faceZ + 0.1, 2.05, 4.35, 0.05, 0x2f6f6c, 0.82);
-  pane(54.7, 1.4, faceZ + 0.1, 2.05, 4.35, 0.05, 0x2f6f6c, 0.82);
-  for (const mx of [52.3, 54.5, 56.8]) box(mx, 1.3, faceZ + 0.14, 0.1, 4.55, 0.07, 0xd7dbdf);
-  box(52.3, 3.45, faceZ + 0.14, 4.6, 0.08, 0.07, 0xd7dbdf);
+  box(52.1, lobbyY + 0.15, lobbyZ + 0.02, 7.6, 3.4, 0.16, 0x1c3034);
+  pane(52.3, lobbyY + 0.3, lobbyZ + 0.12, 3.4, 3.05, 0.05, 0x2f6f6c, 0.82);
+  pane(55.9, lobbyY + 0.3, lobbyZ + 0.12, 3.4, 3.05, 0.05, 0x2f6f6c, 0.82);
+  for (const mx of [52.2, 55.8, 59.4]) box(mx, lobbyY + 0.25, lobbyZ + 0.16, 0.1, 3.15, 0.06, 0xd7dbdf);
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
-  a2mark.position.set(45.6, 4.15, faceZ + 0.16);
+  a2mark.position.set(47.2, lobbyY + 2.4, lobbyZ + 0.2);
   group.add(a2mark);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
@@ -487,29 +495,26 @@ function addTower() {
 
 function addHall() {
   const { x, z, w, d } = HALL;
-  const roofY = F2 + TYP;
+  const roofY = GREY;
   const bayX0 = -3.2;
   const bayX1 = 14;
   const bayZ0 = HALL_SOUTH - 6.4;
-  // Same grey as the A2 podium: the hall and the tower base are one mass.
-  // Above the base the hall keeps its rectangle. The base turns on a diagonal
-  // between the hall front and the podium front; that face is the one-stop office.
+  // Grey mass matches the A2 podium. The diagonal between this front and the
+  // podium's lobby wall is the one-stop office. The hall stays north of that wall.
   const wingX1 = 34;
-  const joinX = 42.2;
-  const joinZ = 17.9;
-  const noseZ = 24;
+  const joinX = 46;
+  const joinZ = 28;
   wall(x, 0, z, w, roofY, bayZ0 - z, C.a2Podium);
   wall(x, 0, bayZ0, bayX0 - x, roofY, HALL_SOUTH - bayZ0, C.a2Podium);
-  wall(bayX1, 0, bayZ0, wingX1 - bayX1, F2, HALL_SOUTH - bayZ0, C.a2Podium);
-  wall(bayX1, F2, bayZ0, x + w - bayX1, roofY - F2, HALL_SOUTH - bayZ0, C.a2Podium);
+  wall(bayX1, 0, bayZ0, wingX1 - bayX1, roofY, HALL_SOUTH - bayZ0, C.a2Podium);
   const run = joinX - wingX1;
-  const drop = noseZ - joinZ;
+  const drop = joinZ - HALL_SOUTH;
   for (let i = 0; i < 6; i++) {
-    const xb = wingX1 + (run * (i + 1)) / 6;
-    const zSouth = noseZ - ((xb - wingX1) / run) * drop;
-    wall(wingX1 + (run * i) / 6, 0, bayZ0, run / 6 + 0.08, F2, zSouth - bayZ0, C.a2Podium);
+    const xa = wingX1 + (run * i) / 6;
+    const zSouth = HALL_SOUTH + ((xa - wingX1) / run) * drop;
+    wall(xa, 0, bayZ0, run / 6 + 0.08, roofY, Math.max(0.3, zSouth - bayZ0), C.a2Podium);
   }
-  addOfficeChamfer(wingX1, noseZ, joinX, joinZ, F2);
+  addOfficeChamfer(wingX1, HALL_SOUTH, joinX, joinZ, roofY);
   box(x - 0.12, roofY, z - 0.12, w + 0.24, 0.7, d + 0.28, C.hallDark, 0.06);
 
   // Upper lobby floor west of the stair, level with floor 2, open to the bridge.
@@ -792,7 +797,7 @@ function addCourt() {
   const cars = [
     { x: 34, z: 33.2, color: 0xb5524a },
     { x: 42, z: 33.2, color: 0xd9d5cc },
-    { x: 56, z: 33.2, color: 0x3e5880 },
+    { x: 70, z: 40, color: 0x3e5880 },
     { x: 37, z: 64.6, color: 0x3f6a4a },
   ];
   for (const car of cars) addCar(car.x, car.z, car.color);

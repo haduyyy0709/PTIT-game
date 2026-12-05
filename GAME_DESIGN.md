@@ -31,7 +31,7 @@
 - **Tạm, chưa chốt:** Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu và ghi nhãn "(tạm)". Chiều dài có thể đổi.
 - **Cổng chính:** hình theo ảnh ngoại thất — biển rộng trên hai trụ màu be, nhà bảo vệ bên trái (nhìn từ đường vào), hàng rào bên phải. Cổng mở vào Sân A2. Kích thước mét vẫn là **ước lượng** (lỗ rộng 12 m).
 - **Bố cục khu cổng (đã đối chiếu sơ đồ lễ tốt nghiệp 2026):** cổng ở phía nam, Sân A2 nằm trước tháp A2, A1 ở phía tây Hội trường A2, hội trường dính tháp A2. Sân bóng và nhà xe sinh viên nằm xa hơn, không thuộc khối thô này.
-- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám, biển chữ "A2" trên cánh trái. Hiên lối vào (ảnh riêng, khác hội trường) là mái đua sâu, hai cột tròn cao, cửa kính trong hõm, bậc hồng rộng. Hội trường và đế A2 là một khối xám. Phần tường chéo chỗ hai khối gặp nhau là văn phòng một cửa (kính tối). Chữ là khối đơn giản, không chép logo. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
+- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám, biển chữ "A2" trên cánh trái. Khối xám của đế A2 và khối xám Hội trường A2 cùng một cao độ. Đế nhô về phía cổng xa hơn hội trường; phần nhô là mái che bậc lên sảnh tầng 1. Bậc đó rất cao và dài, nằm dưới mái, lên sàn tầng 1 của sảnh chính. Hai cột tròn đứng trên chiếu nghỉ, cửa kính trong hõm. Phần tường chéo chỗ hai khối xám gặp nhau là văn phòng một cửa (kính tối). Chữ là khối đơn giản, không chép logo. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
 
 ## Phong cách hình ảnh
 
