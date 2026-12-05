@@ -34,7 +34,7 @@ Game thiên về giải trí; yêu cầu đồ họa và hệ thống ở mức 
 ## Quy mô và tài khoản
 
 - Hơn 100 người chơi đồng thời trong mỗi thế giới.
-- Có cả chơi khách (chỉ nhập tên) và tài khoản đăng ký tùy chọn để lưu tiến trình. Hình thức đăng nhập **chưa chốt**.
+- Có cả chơi khách (chỉ nhập tên) và tài khoản đăng ký tùy chọn để lưu tiến trình. Đăng nhập bằng Google hoặc email + mật khẩu; dữ liệu khách được chuyển sang tài khoản khi đăng ký.
 
 ## Tài liệu liên quan
 

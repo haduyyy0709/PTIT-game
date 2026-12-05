@@ -13,6 +13,11 @@
 - **Phong cách:** voxel / low-poly.
 - **Quy mô:** hơn 100 người đồng thời mỗi thế giới.
 - **Tài khoản:** có chơi khách (chỉ nhập tên) và tài khoản tùy chọn để lưu tiến trình.
+  - Đăng nhập bằng Google, hoặc email + mật khẩu.
+  - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
+  - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
+- **Lịch sử chat:** chỉ lưu ngắn hạn (số ngày chưa chốt).
+- **Vai trò admin/mod:** làm sau.
 
 ## Đề xuất (chưa duyệt)
 
@@ -31,12 +36,12 @@
 ## Câu hỏi mở
 
 1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
-2. **Minigame:** những trò nào, đặt ở khu nào (ví dụ đua chạy quanh sân, ném bóng rổ, đố vui, trốn tìm)? Có tính điểm/bảng xếp hạng không?
+2. **Minigame:** những trò nào, đặt ở khu nào (ví dụ đua chạy quanh sân, ném bóng rổ, đố vui, trốn tìm)? Có tính điểm trong phiên chơi không? (Điểm tạm thời không lưu vào tài khoản.)
 3. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
 4. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu voxel?
 5. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
 6. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
-7. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, kết bạn, lập nhóm, voice chat?
+7. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
 8. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
 9. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
 10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT?
