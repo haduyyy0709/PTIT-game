@@ -141,7 +141,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 > Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
 
-- **Nhân vật:** một avatar khối hộp cao khoảng 1,7 m (đầu, tóc, thân, tay, chân, giày), có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung khi đi.
+- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao khoảng 1,7 m: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn, có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung và người nhún nhẹ khi đi.
 - **Điều khiển:**
   - Máy tính: **WASD** hoặc **phím mũi tên** để đi; giữ **Shift** để chạy; **Space** để nhảy.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.

@@ -59,7 +59,11 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- **Đổi phong cách hình ảnh** (PR #7, **đang chờ review, chưa merge**): Stylized 3D Low-poly + Cartoon / Chibi thay cho Voxel. Ghi vào `PROJECT_OVERVIEW.md`, `GAME_DESIGN.md` (mục "Phong cách hình ảnh"), `ARCHITECTURE.md` (Blender → glTF, bỏ MagicaVoxel và quy tắc 0,25 m). Code hiện tại vẫn là nhân vật khối hộp và mặt đất voxel; sẽ đổi ở PR sau.
+- **Đổi phong cách hình ảnh** (PR #7, **đang chờ review, chưa merge**): Stylized 3D Low-poly + Cartoon / Chibi thay cho Voxel. Ghi vào `PROJECT_OVERVIEW.md`, `GAME_DESIGN.md` (mục "Phong cách hình ảnh"), `ARCHITECTURE.md` (Blender → glTF, bỏ MagicaVoxel và quy tắc 0,25 m). Code đổi theo phong cách mới ở PR #8.
+- **Nhân vật chibi và mặt đất low-poly** (PR #8, **đang chờ review, chưa merge; làm tiếp trên PR #7 nên cần merge PR #7 trước**):
+  - Thay nhân vật khối hộp bằng nhân vật chibi low-poly theo ảnh tham khảo (khối vát cạnh, đổ bóng phẳng, không viền), tạo bằng code Three.js (`RoundedBoxGeometry` có sẵn trong Three.js, không thêm thư viện).
+  - Thay mặt đất voxel bằng mặt đất low-poly màu tự nhiên (một mesh, các mặt tam giác hơi gồ ghề).
+  - Đi, chạy, nhảy, bảng tên vẫn hoạt động.
 - Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
