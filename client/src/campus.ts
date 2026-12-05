@@ -38,6 +38,11 @@ const F2 = G + TYP;
 const DECK = F2 + 0.5;
 /** Grey hall mass and grey A2 podium share this height. */
 const GREY = F2 + TYP;
+/**
+ * Floor 1 of the hall and of the A2 lobby. One storey below floor 2.
+ * Both entrance stairs land here.
+ */
+const FLOOR1 = G;
 
 const A1 = { x: -48, z: 34, w: 66, d: 18 };
 const TOWER = { x: 40.5, z: -17.5, w: 28, d: 30 };
@@ -157,36 +162,37 @@ const HALL_STAIR: Stair = {
   rise: LOBBY_RISE,
   along: "x",
 };
-/** Wide split pink stair up to the hall glass. Two flights, gap in the middle. */
+/** Wide split pink stair up to the hall's floor 1. Same landing height as the A2 lobby. */
 const HALL_ENTRY_L: Stair = {
   x0: 14.0,
   x1: 22.8,
-  z0: HALL_SOUTH + 9.2,
+  z0: HALL_SOUTH + 11.2,
   z1: HALL_SOUTH + 0.4,
-  steps: 20,
-  rise: 3.6,
+  steps: 18,
+  rise: FLOOR1,
   along: "z",
 };
 const HALL_ENTRY_R: Stair = {
   x0: 25.0,
   x1: 33.8,
-  z0: HALL_SOUTH + 9.2,
+  z0: HALL_SOUTH + 11.2,
   z1: HALL_SOUTH + 0.4,
-  steps: 20,
-  rise: 3.6,
+  steps: 18,
+  rise: FLOOR1,
   along: "z",
 };
 /**
- * Pink stair in front of the grey podium, up to the porch lobby.
+ * Long stair from Sân A2 up to the A2 lobby. Lands on floor 1, the same
+ * height as the hall entrance. The grey roof covers the whole flight.
  * z0 is the bottom, toward the court. Each step stays under 0.3 m.
  */
 const PODIUM_STAIR: Stair = {
   x0: 52.2,
   x1: 59.8,
-  z0: 35.4,
+  z0: 44.2,
   z1: 30.2,
-  steps: 10,
-  rise: 1.6,
+  steps: 18,
+  rise: FLOOR1,
   along: "z",
 };
 /** Pink stair at the southeast corner of A1, up to the glass. */
@@ -702,8 +708,10 @@ function addTower() {
     }
   }
 
-  // Flat grey roof. It covers the porch and the top of the short pink stair.
-  box(lobbyX, podH - 0.48, lobbyZ - 0.15, podX + podW - lobbyX, 0.5, 6.2, C.a2Podium);
+  // Flat grey roof. It covers the porch and the long stair up to floor 1.
+  const roofZ = lobbyZ - 0.15;
+  const roofD = PODIUM_STAIR.z0 + 0.3 - roofZ;
+  box(lobbyX, podH - 0.48, roofZ, podX + podW - lobbyX, 0.5, roofD, C.a2Podium);
   const lobbyY = PODIUM_STAIR.rise;
   plate(49.4, 63.0, lobbyZ + 0.12, PODIUM_STAIR.z1, lobbyY);
   box(49.4, lobbyY - 0.18, lobbyZ + 0.12, 13.6, 0.18, PODIUM_STAIR.z1 - lobbyZ - 0.12, C.a2Podium);
@@ -718,15 +726,14 @@ function addTower() {
   pane(52.9, lobbyY + 0.22, lobbyZ + 0.1, 2.9, 2.45, 0.05, 0x2f6f6c, 0.82);
   pane(56.1, lobbyY + 0.22, lobbyZ + 0.1, 2.9, 2.45, 0.05, 0x2f6f6c, 0.82);
   box(55.85, lobbyY + 0.18, lobbyZ + 0.14, 0.08, 2.55, 0.05, 0xd7dbdf);
-  for (let row = 0; row < 2; row++) {
-    const y = 0.85 + row * 2.55;
+  for (const y of [1.05, 6.15]) {
     for (let col = 0; col < 3; col++) {
       box(46.4 + col * 1.7, y, lobbyZ + 0.08, 1.15, 1.35, 0.08, C.a2Win);
       box(64.6 + col * 1.7, y, lobbyZ + 0.08, 1.15, 1.35, 0.08, C.a2Win);
     }
   }
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
-  a2mark.position.set(47.6, 7.1, lobbyZ + 0.22);
+  a2mark.position.set(47.6, 8.3, lobbyZ + 0.22);
   group.add(a2mark);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
@@ -784,8 +791,8 @@ function addHall() {
   addStair(HALL_ENTRY_R, C.hallPink);
   const entryZ0 = Math.min(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
   const entryZ1 = Math.max(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
-  wall(HALL_ENTRY_L.x0 - 0.28, 0, entryZ0, 0.28, 4.5, entryZ1 - entryZ0, C.hallPink);
-  wall(HALL_ENTRY_R.x1, 0, entryZ0, 0.28, 4.5, entryZ1 - entryZ0, C.hallPink);
+  wall(HALL_ENTRY_L.x0 - 0.28, 0, entryZ0, 0.28, FLOOR1 + 0.7, entryZ1 - entryZ0, C.hallPink);
+  wall(HALL_ENTRY_R.x1, 0, entryZ0, 0.28, FLOOR1 + 0.7, entryZ1 - entryZ0, C.hallPink);
   const sill = HALL_ENTRY_L.rise;
   const doorX = 14.2;
   const doorW = 19.2;

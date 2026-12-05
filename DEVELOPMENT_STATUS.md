@@ -82,7 +82,8 @@ Cập nhật lần cuối: 2026-12-05
   - **Mặt sau A1 (2026-12-06):** mặt bắc có kính dài và mái hiên. Công viên phía sau, theo Street View vườn Thượng Uyển: lối gạch, cỏ, chậu gỗ, cây tán rộng. Trên cỏ là chữ đỏ I, trái tim, PTIT và sao vàng, chữ đơn giản, không chép logo. Biển gỗ "CÔNG TRÌNH THANH NIÊN / Không gian xanh PTIT" vẫn ở lối gạch. Không đổi cầu kính.
   - **Cửa đông A1 (2026-12-06):** nhìn ra bãi bê tông, có bậc ngắn. Chữ I / trái tim / PTIT ở sân trước đã gỡ.
   - **Sảnh tầng 1 A2 (chưa dựng):** ảnh để dành khi thiết kế bên trong. Đàn ở bên trái cửa chính vào. Không dựng nội thất trong PR này.
-  - **Đế xám A2 (2026-12-06):** mái phẳng, chỉ phủ hiên và đầu bậc hồng. Bậc hồng ngắn, rộng, từ sân lên sảnh. Hai cột tròn trên chiếu nghỉ. Cửa kính tầng trệt hai bên hiên. Tháp be, dải kính xanh, mái đỏ. Biển "A2" cánh trái. Ki-ốt trước mặt đã gỡ. Không đổi cách đi hay camera.
+  - **Đế xám A2 (2026-12-06):** mái phẳng phủ cả cầu thang dài lên tầng 1. Hai cột tròn trên chiếu nghỉ. Cửa kính hai bên hiên. Tháp be, dải kính xanh, mái đỏ. Biển "A2" cánh trái. Ki-ốt trước mặt đã gỡ. Không đổi cách đi hay camera.
+  - **Sàn tầng 1 (đã chốt, 2026-12-06):** sàn tầng 1 của Hội trường A2 và sàn sảnh A2 cùng cao 4,5 m, một tầng dưới sàn tầng 2 (8,1 m). Hai khối xám vẫn cùng cao. Cầu thang A2 dài, từ Sân A2 lên đúng cao độ đó, mái đế xám phủ hết bậc. Cầu thang hồng tách đôi của hội trường cũng lên đúng 4,5 m, không cao hơn sảnh A2. Không đổi cách đi hay camera.
   - **P Coffee (đã chốt vị trí, 2026-12-05; mặt, 2026-12-06):** không còn là ki-ốt riêng phía tây. Nằm trong góc trái chân Hội trường A2. Hai mặt và kính góc; mặt nam hướng về A1.
   - **Sơ đồ lễ tốt nghiệp 2026:** dùng để đối chiếu vị trí. Cổng mở vào Sân A2. Sân nằm trước tháp A2. A1 ở phía tây hội trường. Hội trường dính tháp. Nhà xe sinh viên vẫn chưa dựng.
   - **Ảnh ngoại thất còn lại (2026-12-06), cùng PR, số đo là ước lượng:**
@@ -97,9 +98,9 @@ Cập nhật lần cuối: 2026-12-05
   - **Nhịp bước (2026-12-05):** tay và chân đối nhau, vung vừa đủ thấy khi đi, chạy và nhảy, vào nhịp mượt, không vung hết vòng. Chân trụ chạm đất khi đi. Thân vẫn một khối. Không đổi camera hay quy tắc hướng WASD.
   - **Đối chiếu từng mặt (2026-12-06):** ảnh mới hơn thắng ảnh cũ trên cùng một mặt. Sơ đồ Open Day 2026 và biển campus quyết định vị trí. Không thêm khối không có trong ảnh.
     - Cổng, ảnh 2026: chữ đỏ, cờ, hai trụ be, mái nhà bảo vệ xanh, hàng rào trên bệ bê tông. Không chép logo.
-    - Mặt nam A2, ảnh mới nhất: tháp be, kính xanh giữa, chữ PTIT, mái đỏ, đế xám phẳng, hai cột, bậc hồng ngắn, cửa kính hai cánh, biển "A2" cánh trái. Không có ki-ốt lồi, không có ô tô hộp.
+    - Mặt nam A2: tháp be, kính xanh giữa, chữ PTIT, mái đỏ, đế xám phẳng, hai cột, cửa kính hai cánh, biển "A2" cánh trái. Cầu thang lên sảnh dài và nằm dưới mái đế. Không có ki-ốt lồi, không có ô tô hộp.
     - Mặt bắc tháp, ảnh sân bóng chuyền: chữ PTIT trên đế xám và lưới cửa. A3 vẫn sát phía bắc theo sơ đồ, nên mặt này bị khối A3 che.
-    - Cửa Hội trường A2: bậc hồng tách đôi, cửa kính, mái dàn xanh lơ. Cửa cuốn tối nằm bên trái bậc.
+    - Cửa Hội trường A2: bậc hồng tách đôi lên đúng sàn tầng 1 (4,5 m, cùng sảnh A2), cửa kính, mái dàn xanh lơ. Cửa cuốn tối nằm bên trái bậc.
     - P Coffee: hai mặt nan gỗ, kính góc, chữ "P.COFFEE". Không chép logo tròn. Không dựng bên trong.
     - Mặt nam A1: vườn, lối đi, cây thân trắng, biển xanh. Không có ô tô.
     - Góc đông A1: lam, chữ "A1" đỏ, dải xanh, bậc ngắn, bãi bê tông.
