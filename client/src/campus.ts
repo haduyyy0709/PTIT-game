@@ -15,7 +15,6 @@ import { MAX_STEP } from "./movement";
  * P Coffee is the hall's left ground corner: two faces, corner glass, the
  * south face toward A1. The one-stop office rooms are not built, and the
  * grey kiosk that stood in front of A2 has been removed.
- * The A1 north gallery (17 m east of the bridge) is still a placeholder.
  * The gate is south. Sân A2 sits in front of the A2 tower. A1 is southwest.
  * Hội trường A2 is attached to the tower's west side. Hội trường A1 is the
  * west block, north of A1. The canteen is north of A1 and west of A3.
@@ -434,9 +433,9 @@ function addA1BackGarden() {
     box(px, 0.12, 26.15, 1.35, 0.42, 1.15, 0xc4a882);
     box(px + 0.28, 0.5, 26.4, 0.78, 0.38, 0.65, 0x2f7a3a);
   }
-  addGardenTree(-9.5, 21.2, 5.2);
-  addGardenTree(8.2, 20.4, 4.2);
-  addGardenTree(-30, 22.6, 3.8);
+  addGardenTree(-9.5, 26.4, 2.6);
+  addGardenTree(8.2, 26.8, 2.2);
+  addGardenTree(-30, 26.2, 2.4);
   addLovePtitSign(-18.5, 23.6);
   addLabel("Thượng Uyển", -16, 4.2, 21.5, 1.3);
   addYouthParkSign(-24, 28.4, 31.2);
@@ -709,19 +708,23 @@ function addTower() {
   plate(49.4, 63.0, lobbyZ + 0.12, PODIUM_STAIR.z1, lobbyY);
   box(49.4, lobbyY - 0.18, lobbyZ + 0.12, 13.6, 0.18, PODIUM_STAIR.z1 - lobbyZ - 0.12, C.a2Podium);
   const colH = podH - 0.48 - lobbyY;
-  for (const cx of [50.0, 51.6, 60.4, 62.8]) {
-    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, colH, 12), mat(C.a2Column));
-    column.position.set(cx, lobbyY + colH / 2, lobbyZ + 1.25);
+  for (const cx of [53.2, 58.8]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, colH, 14), mat(C.a2Column));
+    column.position.set(cx, lobbyY + colH / 2, lobbyZ + 1.35);
     group.add(column);
-    solid(cx - 0.48, lobbyY, lobbyZ + 0.75, 0.96, colH, 0.96);
+    solid(cx - 0.7, lobbyY, lobbyZ + 0.7, 1.4, colH, 1.3);
   }
-  box(52.4, lobbyY + 0.12, lobbyZ + 0.02, 7.2, 2.7, 0.14, 0x1c3034);
-  pane(52.6, lobbyY + 0.22, lobbyZ + 0.1, 3.2, 2.45, 0.05, 0x2f6f6c, 0.82);
-  pane(56.0, lobbyY + 0.22, lobbyZ + 0.1, 3.2, 2.45, 0.05, 0x2f6f6c, 0.82);
-  for (const mx of [52.5, 55.9, 59.3]) box(mx, lobbyY + 0.18, lobbyZ + 0.14, 0.08, 2.55, 0.05, 0xd7dbdf);
-  pane(65.2, 0.3, lobbyZ + 0.06, 4.2, 2.45, 0.06, 0x1c8f82, 0.78);
-  box(65.1, 0.22, lobbyZ + 0.1, 0.08, 2.6, 0.05, 0xd7dbdf);
-  box(69.3, 0.22, lobbyZ + 0.1, 0.08, 2.6, 0.05, 0xd7dbdf);
+  box(52.6, lobbyY + 0.12, lobbyZ + 0.02, 6.8, 2.7, 0.14, 0x1c3034);
+  pane(52.9, lobbyY + 0.22, lobbyZ + 0.1, 2.9, 2.45, 0.05, 0x2f6f6c, 0.82);
+  pane(56.1, lobbyY + 0.22, lobbyZ + 0.1, 2.9, 2.45, 0.05, 0x2f6f6c, 0.82);
+  box(55.85, lobbyY + 0.18, lobbyZ + 0.14, 0.08, 2.55, 0.05, 0xd7dbdf);
+  for (let row = 0; row < 2; row++) {
+    const y = 0.85 + row * 2.55;
+    for (let col = 0; col < 3; col++) {
+      box(46.4 + col * 1.7, y, lobbyZ + 0.08, 1.15, 1.35, 0.08, C.a2Win);
+      box(64.6 + col * 1.7, y, lobbyZ + 0.08, 1.15, 1.35, 0.08, C.a2Win);
+    }
+  }
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
   a2mark.position.set(47.6, 7.1, lobbyZ + 0.22);
   group.add(a2mark);
@@ -803,9 +806,9 @@ function addHall() {
   }
   pane(doorX, canopyY - 0.02, HALL_SOUTH + 0.35, doorW, 0.04, canopyD - 0.5, 0x8fd8e6, 0.45);
 
-  // Dark roller shutter on the grey mass to the right of the hall stairs.
-  box(36.2, 0.2, 22.2, 4.6, 2.8, 0.12, 0x2a2e32);
-  for (let i = 0; i < 7; i++) box(36.3, 0.38 + i * 0.36, 22.34, 4.4, 0.05, 0.04, 0x141618);
+  // Dark roller shutter on the left of the split stair, clear of P Coffee.
+  box(10.6, 0.15, HALL_SOUTH + 5.2, 2.8, 2.5, 0.12, 0x2a2e32);
+  for (let i = 0; i < 6; i++) box(10.7, 0.32 + i * 0.36, HALL_SOUTH + 5.28, 2.6, 0.05, 0.04, 0x141618);
 
   addLabel("Hội trường A2", x + 8, roofY + 2.6, z + d * 0.45, 2.2);
 }
@@ -823,15 +826,14 @@ function addBridge() {
   box(xBeam0, DECK - 0.95, BR.z0, 0.42, 0.95, BR.z1 - BR.z0, C.beam);
   box(BR.x1 + 0.03, DECK - 0.95, BR.z0, 0.42, 0.95, BR.z1 - BR.z0, C.beam);
   // Glass rails. A low curb stays solid so the walk does not leave the deck.
-  // The east rail stops where the temporary gallery continues.
-  const galleryZ = 30.9;
   const railTop = 1.15;
-  wall(xBeam0, DECK, BR.z0, 0.16, 0.42, BR.z1 - BR.z0, C.rail);
-  wall(BR.x1 + 0.16, DECK, BR.z0, 0.16, 0.42, galleryZ - BR.z0, C.rail);
-  pane(xBeam0 + 0.16, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, BR.z1 - BR.z0, 0xd7f0ec, 0.32);
-  pane(BR.x1 + 0.08, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, galleryZ - BR.z0, 0xd7f0ec, 0.32);
-  box(xBeam0 + 0.1, DECK + railTop, BR.z0, 0.07, 0.07, BR.z1 - BR.z0, 0x9aa0a4);
-  box(BR.x1 + 0.12, DECK + railTop, BR.z0, 0.07, 0.07, galleryZ - BR.z0, 0x9aa0a4);
+  const spanZ = BR.z1 - BR.z0;
+  wall(xBeam0, DECK, BR.z0, 0.16, 0.42, spanZ, C.rail);
+  wall(BR.x1 + 0.16, DECK, BR.z0, 0.16, 0.42, spanZ, C.rail);
+  pane(xBeam0 + 0.16, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, spanZ, 0xd7f0ec, 0.32);
+  pane(BR.x1 + 0.08, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, spanZ, 0xd7f0ec, 0.32);
+  box(xBeam0 + 0.1, DECK + railTop, BR.z0, 0.07, 0.07, spanZ, 0x9aa0a4);
+  box(BR.x1 + 0.12, DECK + railTop, BR.z0, 0.07, 0.07, spanZ, 0x9aa0a4);
 
   // Amber barrel. Crown is about 3.4 m above the deck, clear of a 1.7 m head.
   const amber = mat(0xe09740, 0.55);
@@ -867,21 +869,6 @@ function addBridge() {
     group.add(rib);
   }
 
-  // Temporary covered gallery along A1's north face, running east about 17 m.
-  const gX0 = BR.x1;
-  const gX1 = gX0 + 17;
-  const gZ0 = 30.85;
-  const gZ1 = A1_NORTH - 0.45;
-  box(gX0, DECK - 0.22, gZ0, gX1 - gX0, 0.22, gZ1 - gZ0, C.deck);
-  plate(gX0, gX1, gZ0, gZ1, DECK);
-  wall(gX0, DECK, gZ0 - 0.2, gX1 - gX0, 1.1, 0.22, C.rail);
-  wall(gX0 + 0.5, DECK, gZ1, gX1 - gX0 - 0.5, 1.1, 0.22, C.rail);
-  wall(gX1, DECK, gZ0, 0.22, 1.1, gZ1 - gZ0, C.rail);
-  box(gX0, DECK + 3.35, gZ0 - 0.15, gX1 - gX0 + 0.2, 0.16, gZ1 - gZ0 + 0.4, C.arch);
-  for (let x = gX0 + 0.4; x < gX1; x += 4) {
-    box(x, DECK, gZ0 - 0.05, 0.16, 3.35, 0.16, C.arch);
-  }
-  addLabel("Hành lang bắc A1 (tạm)", (gX0 + gX1) / 2, DECK + 4.4, (gZ0 + gZ1) / 2, 1.35, true);
 }
 
 function addCoffee() {
@@ -1119,11 +1106,6 @@ function addHallA1() {
   const h = 8.4;
   wall(x, 0, z, w, h, d, 0xd5d0c6, 0.08);
   box(x - 0.1, h, z - 0.1, w + 0.2, 0.28, d + 0.2, 0xc8c2b6);
-  const south = z + d;
-  pane(x + 14, 0.2, south - 0.04, 3.2, 2.8, 0.08, 0x9bb8c6, 0.78);
-  for (let col = 0; col < 5; col++) {
-    box(x + 2.2 + col * 6.4, 4.6, south - 0.06, 2.4, 1.3, 0.08, C.a2Win);
-  }
   addLabel("HT A1", x + w / 2, h + 2.2, z + d / 2, 1.6);
 }
 
@@ -1193,16 +1175,8 @@ function addA3() {
   const a3h = 16.2;
   const a3x = TOWER.x;
   const a3z = TOWER.z - gap - a3d;
-  const south = a3z + a3d;
 
   wall(a3x, 0, a3z, a3w, a3h, a3d, 0xe7e2d6, 0.08);
   box(a3x - 0.08, a3h, a3z - 0.1, a3w + 0.16, 0.35, a3d + 0.2, 0xd5d0c4);
-  for (let row = 0; row < 3; row++) {
-    const y0 = 4.4 + row * 3.4;
-    for (let col = 0; col < 4; col++) {
-      box(a3x + 2.4 + col * 6.2, y0, south - 0.08, 2.6, 1.5, 0.1, C.a2Win);
-    }
-  }
-  pane(a3x + 11.2, 0.2, south - 0.04, 2.6, 2.6, 0.08, 0x9bb8c6, 0.78);
   addLabel("A3", a3x + a3w / 2, a3h + 2.2, a3z + a3d / 2, 1.8);
 }
