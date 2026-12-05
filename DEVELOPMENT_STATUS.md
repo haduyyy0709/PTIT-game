@@ -38,18 +38,21 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- Chưa có. Đang chờ người dùng duyệt bước tiếp theo.
+- **Nhân vật đi lại** (PR #3, **đang chờ review, chưa merge**):
+  - Một avatar khối hộp trên mặt đất; quay mặt theo hướng đi, vung tay chân khi đi.
+  - Máy tính: WASD hoặc phím mũi tên. Thiết bị cảm ứng: joystick ảo góc dưới bên trái.
+  - Camera góc thứ ba đi theo sau, vẫn kéo để xoay và lăn/chụm để phóng to; tự xoay về sau lưng khi đi tới.
+  - Không đi ra ngoài mép mặt đất.
+  - Không thêm thư viện mới.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
 Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
 
-1. Một avatar khối hộp đứng trên mặt đất.
-2. Điều khiển avatar: WASD trên máy tính, joystick ảo trên điện thoại; camera góc thứ ba.
-3. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
-4. Màn hình vào game: nhập tên khách + xác nhận 16+; bảng tên trên đầu.
-5. Chat công khai + lọc từ cấm thay bằng `*` trên server.
-6. Lint, test và CI cơ bản.
+1. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
+2. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên trên đầu.
+3. Chat công khai + lọc từ cấm thay bằng `*` trên server.
+4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
 
 ## Câu hỏi mở
 
