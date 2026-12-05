@@ -33,7 +33,8 @@
 
 | Quyền | Khách | Người ngoài | Sinh viên PTIT |
 |---|---|---|---|
-| Đi dạo khu vực công cộng, chat công khai | Có | Có | Có |
+| Đi dạo khu vực công cộng | Có | Có | Có |
+| Chat công khai | Chưa chốt | Có (có thời gian chờ) | Có |
 | Lưu dữ liệu lâu dài | Không (tạm thời, chuyển sang tài khoản khi đăng ký) | Có | Có |
 | Vào một số khu bị hạn chế | Không¹ | **Không** | Có |
 | Vào khu riêng dành cho sinh viên | Không¹ | Không | **Có** |
