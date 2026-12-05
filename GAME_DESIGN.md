@@ -23,6 +23,7 @@
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
 - **Thứ tự phát triển:** làm tư liệu và sơ đồ campus PTIT trước; **nhiều người chơi và chat để gần cuối giai đoạn phát triển, làm cùng nhau**. Trong lúc đó game chạy một người chơi.
+- **Chiều cao nhân vật:** **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Tỷ lệ chibi (đầu to, tay chân ngắn) chỉ là hình dáng, không thu nhỏ cả người.
 
 ## Phong cách hình ảnh
 
@@ -39,7 +40,7 @@
 - **Màu sắc:** tự nhiên, gần thực tế; **không** neon, **không** pastel. Bảng màu trong game được chỉnh **sáng và đậm hơn** so với bản đầu (cỏ, lối đi, đất, da, áo, tóc), kèm trời sáng hơn, đèn trời mạnh hơn, nắng hơi ấm và sương mờ bắt đầu xa hơn để cảnh không bị tối.
 - **Ánh sáng và đường viền:** như ảnh: ánh sáng mềm, khối low-poly vát cạnh, **không** viền đen đậm.
 - **Công trình, cảnh vật:** cùng phong cách low-poly (khối đơn giản, vát cạnh, màu tự nhiên). Quy tắc "1 khối voxel = 0,25 m" trước đây **không còn dùng**.
-- Chưa chốt: chiều cao nhân vật so với công trình (tỷ lệ chibi trong campus đúng kích thước thật); hiện trong game tạm giữ nhân vật cao khoảng 1,7 m.
+- **Chiều cao so với công trình (đã chốt 2026-12-05):** nhân vật cao **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình campus đúng kích thước thật.
 
 ## Cấp quyền người chơi
 
@@ -141,7 +142,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 > Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
 
-- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao khoảng 1,7 m: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn, có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung và người nhún nhẹ khi đi.
+- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao **1,7 m (đã chốt: cùng tỉ lệ người thật cạnh công trình đúng kích thước)**: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn, có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung và người nhún nhẹ khi đi.
 - **Điều khiển:**
   - Máy tính: **WASD** hoặc **phím mũi tên** để đi; giữ **Shift** để chạy; **Space** để nhảy.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
@@ -206,4 +207,3 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 12. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
-13. **Tỷ lệ nhân vật chibi so với công trình:** nhân vật cao bao nhiêu so với cửa, tầng nhà trong campus đúng kích thước thật? (Hiện tạm 1,7 m.)

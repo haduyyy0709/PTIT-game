@@ -65,6 +65,7 @@ Cập nhật lần cuối: 2026-12-05
   - Thay mặt đất voxel bằng mặt đất low-poly màu tự nhiên (một mesh, các mặt tam giác hơi gồ ghề).
   - Đi, chạy, nhảy, bảng tên vẫn hoạt động.
   - Theo phản hồi của người dùng: tăng độ sáng và độ đậm của bảng màu nhân vật và mặt đất, tăng đèn trời, nắng hơi ấm hơn, sương mờ ít làm tối cảnh hơn; vẫn giữ màu tự nhiên (không neon, không pastel).
+  - Người dùng đã chốt (2026-12-05): chiều cao nhân vật giữ **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Đã ghi vào `GAME_DESIGN.md` (mục Đã chốt và Phong cách hình ảnh) và gỡ câu hỏi mở về tỷ lệ nhân vật.
 - Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
