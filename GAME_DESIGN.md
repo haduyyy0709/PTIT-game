@@ -41,7 +41,7 @@
 | Trang phục đặc biệt | Không¹ | Không | **Có** |
 | Thời gian chờ giữa hai tin chat | **Khoảng 45 giây** (cấu hình được) | **Khoảng 30 giây** (cấu hình được) | Chưa chốt |
 | Hạn chế riêng của khách (ngoài các mục trên) | Chưa chốt | — | — |
-| Minigame | Chưa chốt | Chưa chốt | Chưa chốt |
+| Minigame | Mô tả sau, khi làm minigame | Mô tả sau | Mô tả sau |
 | Quyền thêm khác của sinh viên | — | — | Sẽ bổ sung sau |
 
 ¹ Suy ra từ thứ tự "khách < người ngoài": khách không có quyền nào mà người ngoài không có. Danh sách hạn chế riêng của khách vẫn chưa chốt.
@@ -68,25 +68,33 @@ Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa ch�
 
 ### Ví (wallet)
 
-- Khi đăng nhập, **người ngoài nhận 10k**, **sinh viên PTIT nhận 20k** để dùng cho các dịch vụ trong game.
-- Câu hỏi mở:
-  1. Đây là tiền thật (VND) hay tiền ảo trong game?
-  2. Nhận một lần khi đăng ký, hay nhận định kỳ (mỗi ngày/tuần/tháng…)?
-  3. Dùng để mua những dịch vụ gì?
-  4. Khách có được nhận gì không?
+- **Tiền ảo** trong game.
+  - Nạp được bằng tiền thật.
+  - **Không bao giờ rút ra** thành tiền thật.
+- Nhận **một lần khi đăng ký**: **người ngoài 10k**, **sinh viên PTIT 20k**.
+- Sau này có thể thêm **thưởng đăng nhập hằng ngày**.
+- Dùng để mua đồng phục, trang phục, đồ ăn… trong game.
+- Câu hỏi mở (trả lời sau, khi làm tính năng này):
+  1. Nạp tiền bằng phương thức thanh toán nào?
+  2. Tỷ giá quy đổi tiền thật sang tiền ảo là bao nhiêu?
+  3. Khách có được nhận gì không?
+  4. Thưởng đăng nhập hằng ngày: có làm không, thưởng bao nhiêu?
+
+### Minigame
+
+- Người dùng sẽ mô tả chi tiết (trò nào, ở khu nào, luật chơi, điểm, quyền theo cấp) **khi bắt đầu phát triển tính năng minigame**. Hiện chưa cần trả lời.
 
 ## Câu hỏi mở
 
 1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
-2. **Minigame:** những trò nào, đặt ở khu nào (ví dụ đua chạy quanh sân, ném bóng rổ, đố vui, trốn tìm)? Có tính điểm trong phiên chơi không? (Điểm tạm thời không lưu vào tài khoản.)
-3. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
-4. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu voxel?
-5. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
-6. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
-7. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
-8. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
-9. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
-10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT? (Liên quan tới ví trong mục "Dự định tương lai".)
-11. **Thiết bị yếu nhất** cần hỗ trợ là gì?
-12. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)? Quyền với minigame theo từng cấp?
-13. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?
+2. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
+3. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu voxel?
+4. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
+5. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
+6. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
+7. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
+8. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
+9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
+10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
+11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
+12. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?

@@ -25,7 +25,9 @@ Cập nhật lần cuối: 2026-12-05
       - Sinh viên xác minh email `@stu.ptit.edu.vn` bằng mã gửi về hộp thư trường.
       - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
       - Khách có thời gian chờ chat khoảng 45 giây.
-    - Ghi chú "Dự định tương lai": ví (người ngoài nhận 10k, sinh viên nhận 20k), ngoài phạm vi hiện tại.
+    - Ghi chú "Dự định tương lai" (ngoài phạm vi hiện tại):
+      - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k).
+      - Minigame: người dùng sẽ mô tả khi bắt đầu làm.
       - Sinh viên có khu riêng và trang phục đặc biệt.
     - Tên hiển thị được trùng.
 

@@ -28,7 +28,7 @@ Game thiên về giải trí; yêu cầu đồ họa và hệ thống ở mức 
 ## Lối chơi
 
 - Đi dạo và giao lưu với người chơi khác.
-- Một số khu vực có **minigame** đơn giản. Loại minigame cụ thể **chưa chốt**.
+- Một số khu vực có **minigame** đơn giản. Chi tiết minigame sẽ được mô tả khi bắt đầu phát triển tính năng này.
 - **Không** xây/phá khối, **không** trang trí phòng.
 
 ## Quy mô và tài khoản

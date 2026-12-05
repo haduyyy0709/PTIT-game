@@ -92,7 +92,7 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 - Báo cáo/chặn người chơi (đề xuất trong kế hoạch, chưa duyệt).
 - Vị trí cuối, điểm minigame, bạn bè: người dùng đã chốt là **tạm thời không lưu**.
 - Vật phẩm, thành tựu: chưa bàn.
-- **Ví (dự định tương lai, chỉ là ghi chú nháp):** người ngoài nhận 10k, sinh viên PTIT nhận 20k khi đăng nhập để dùng dịch vụ trong game (xem `GAME_DESIGN.md`, mục "Dự định tương lai"). Chưa thiết kế bảng. Nếu làm, có thể cần số dư theo người chơi và lịch sử giao dịch; cách thiết kế phụ thuộc vào câu trả lời: tiền thật (VND) hay tiền ảo, nhận một lần hay định kỳ, mua được gì, khách có được nhận không.
+- **Ví (dự định tương lai, chỉ là ghi chú nháp):** tiền ảo, nạp được bằng tiền thật nhưng không rút ra được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên PTIT 20k); sau này có thể có thưởng đăng nhập hằng ngày; dùng mua đồng phục, trang phục, đồ ăn… (xem `GAME_DESIGN.md`, mục "Dự định tương lai"). **Chưa thiết kế bảng.** Khi làm, có thể cần số dư theo người chơi, lịch sử giao dịch (cộng/trừ, lý do), lịch sử nạp tiền và vật phẩm đã mua; phụ thuộc phương thức thanh toán và tỷ giá (chưa chốt).
 
 ## Câu hỏi mở về dữ liệu
 
