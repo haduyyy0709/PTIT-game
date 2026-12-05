@@ -29,8 +29,8 @@
 | Cấp | Ai | Cách có |
 |---|---|---|
 | **Khách** | Người chơi chưa đăng ký | Bấm "Chơi với tư cách khách"; dữ liệu tạm thời |
-| **Người ngoài** | Có tài khoản, không phải sinh viên PTIT | Đăng ký mà không xác minh email trường |
-| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` đã xác minh | Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn`, hoặc xác minh email trường bằng mã (xem "Luồng đăng nhập / đăng ký"); sau đó có mã SV, khoa, lớp |
+| **Người ngoài** | Có tài khoản, chưa xác minh sinh viên | Mọi tài khoản mới đăng ký (trừ Outlook `@stu.ptit.edu.vn`) |
+| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` đã xác minh | Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn`, hoặc bấm "Xác minh sinh viên" trong hồ sơ và xác minh email trường bằng mã; sau đó nhập mã SV, khoa, lớp |
 
 | Quyền | Khách | Người ngoài | Sinh viên PTIT |
 |---|---|---|---|
@@ -64,26 +64,25 @@ Cửa sổ đăng nhập gồm:
 - **Tạo tài khoản**
 - **Quên mật khẩu**
 
-### Đăng ký bằng Outlook (Microsoft)
+### Đăng ký
 
-1. Người chơi chọn "Đăng nhập bằng Outlook (Microsoft)".
-2. Hệ thống tự gửi email xác minh.
-3. Nếu tài khoản có đuôi `@stu.ptit.edu.vn` → **sinh viên PTIT ngay**, không cần xác minh lần hai.
-4. Tài khoản Microsoft không phải `@stu.ptit.edu.vn` → chưa chốt (xem câu hỏi mở).
+- Đăng ký **không hỏi** người chơi có phải sinh viên hay không. Chỉ cần một trong các cách:
+  - **Tạo tài khoản** bằng tên đăng nhập + mật khẩu;
+  - **Đăng nhập bằng Google**;
+  - **Đăng nhập bằng Outlook (Microsoft)**.
+- Khi đăng ký bằng Google hoặc Outlook, hệ thống tự gửi email xác minh.
+- Sau khi đăng ký, mọi người đều bắt đầu là **người ngoài**.
+- **Ngoại lệ:** tài khoản Outlook có đuôi `@stu.ptit.edu.vn` là **sinh viên PTIT ngay**, không cần xác minh thêm.
 
-### Đăng ký bằng Google
+### Xác minh sinh viên (trong game)
 
-1. Người chơi chọn "Đăng nhập bằng Google".
-2. Hệ thống tự gửi email xác minh.
-3. Hệ thống vẫn hỏi **email sinh viên** (`@stu.ptit.edu.vn`) để xác minh nếu muốn có vai trò sinh viên PTIT; xác minh bằng mã gửi về hộp thư trường.
-4. Bỏ trống email sinh viên → chưa chốt (xem câu hỏi mở).
+Trong hồ sơ người chơi có nút **"Xác minh sinh viên"**, dùng được **bất cứ lúc nào** sau khi đăng ký. Tài khoản tên đăng nhập và tài khoản Google dùng **chung một luồng**:
 
-### Đăng ký bằng tên đăng nhập + mật khẩu
-
-1. Người chơi chọn "Tạo tài khoản", nhập tên đăng nhập và mật khẩu.
-2. Có ô tích **"Tôi là sinh viên PTIT"**.
-   - Tích → hiện ô **email sinh viên** (ô này chỉ hiện khi đã tích). Xác minh bằng **mã** gửi về hộp thư trường → sinh viên PTIT.
-   - Không tích, hoặc bỏ trống → **người ngoài**.
+1. Bấm "Xác minh sinh viên".
+2. Nhập email `@stu.ptit.edu.vn`.
+3. Nhận **mã xác minh** gửi về hộp thư trường.
+4. Nhập mã để xác nhận → vai trò thành **sinh viên PTIT**.
+5. Nhập **mã SV, khoa, lớp**.
 
 ### Chơi với tư cách khách
 
@@ -119,6 +118,7 @@ Cửa sổ đăng nhập gồm:
   2. Tỷ giá quy đổi tiền thật sang tiền ảo là bao nhiêu?
   3. Khách có được nhận gì không?
   4. Thưởng đăng nhập hằng ngày: có làm không, thưởng bao nhiêu?
+  5. Vì ai cũng bắt đầu là người ngoài: người xác minh sinh viên sau khi đăng ký có được nhận thêm 10k (cho đủ 20k) không?
 
 ### Minigame
 
@@ -140,10 +140,8 @@ Cửa sổ đăng nhập gồm:
 12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
 13. **Đăng nhập / đăng ký** (mô tả ban đầu ở mục "Luồng đăng nhập / đăng ký"):
     - Người ngoài chỉ có tên đăng nhập + mật khẩu có cần email khôi phục để dùng "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
-    - Đăng ký bằng Google mà bỏ trống email sinh viên thì thành người ngoài?
-    - Tài khoản Outlook không phải `@stu.ptit.edu.vn` thì thành người ngoài?
     - Quy tắc tên đăng nhập và mật khẩu (độ dài, ký tự cho phép…)?
     - Bước xác nhận 16+ đặt ở đâu (màn hình đăng nhập, khi đăng ký, khi bấm chơi khách)?
     - Một email sinh viên chỉ được liên kết với một tài khoản?
-    - Mã SV, khoa, lớp được nhập lúc nào (ngay khi đăng ký hay sau khi xác minh, có bắt buộc ngay không)?
+    - Sinh viên đăng nhập bằng Outlook `@stu.ptit.edu.vn` nhập mã SV, khoa, lớp ở đâu (ngay sau lần đăng nhập đầu hay trong hồ sơ)?
     - Tên hiển thị có tách riêng với tên đăng nhập không?

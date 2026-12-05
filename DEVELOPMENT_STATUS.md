@@ -20,6 +20,7 @@ Cập nhật lần cuối: 2026-12-05
     - Tài khoản lưu tên, ngoại hình, mã SV/khoa/lớp.
     - Đăng nhập: tên đăng nhập + mật khẩu, Google, Outlook (Microsoft) (mô tả ban đầu; thay cho "email + mật khẩu" trước đây).
     - Luồng đăng nhập / đăng ký và màn hình đăng nhập đầu tiên (mô tả ban đầu, trong `GAME_DESIGN.md`).
+    - Đăng ký không hỏi tư cách sinh viên; ai cũng bắt đầu là người ngoài. Xác minh sinh viên bằng nút "Xác minh sinh viên" trong hồ sơ (dùng bất cứ lúc nào). Ngoại lệ: Outlook `@stu.ptit.edu.vn` là sinh viên ngay.
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
     - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.

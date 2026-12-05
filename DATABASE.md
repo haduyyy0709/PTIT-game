@@ -14,7 +14,7 @@
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (*mô tả ban đầu, có thể chỉnh sửa*; bảng quyền trong `GAME_DESIGN.md`):
   - **Khách:** chưa đăng ký, ít quyền hơn người ngoài; chat có thời gian chờ khoảng 45 giây (cấu hình được).
   - **Người ngoài:** có tài khoản, không có mã SV/khoa/lớp. Không vào được một số khu; chat có thời gian chờ khoảng 30 giây (cấu hình được).
-  - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**. Đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn` là sinh viên ngay; cách khác thì xác minh bằng **mã gửi về hộp thư trường**. Sau đó nhập mã SV, khoa, lớp. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
+  - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**. Đăng ký không hỏi tư cách sinh viên; mọi tài khoản mới là người ngoài. Sau đó bấm **"Xác minh sinh viên"** trong hồ sơ (bất cứ lúc nào), xác minh email trường bằng **mã gửi về hộp thư**, rồi nhập mã SV, khoa, lớp. Ngoại lệ: đăng nhập Outlook bằng tài khoản `@stu.ptit.edu.vn` là sinh viên ngay. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
 - **Tên hiển thị:** không cần duy nhất (được trùng tên).
 - **Lịch sử chat:** lưu **1 ngày**. Nếu tải quá nặng có thể giảm xuống **2 giờ**, nên thời gian lưu phải **cấu hình được** (không viết cứng trong code).
 - **Từ cấm:** thay bằng `*`, danh sách cấu hình được.
@@ -40,7 +40,7 @@
 | `id` | uuid | Khóa chính, trùng với id của Supabase Auth |
 | `username` | text | Tên đăng nhập; **unique** (nháp); chỉ có khi đăng ký bằng tên đăng nhập + mật khẩu; quy tắc: chưa chốt |
 | `display_name` | text | Tên hiển thị; **không unique**; có tách riêng với `username` không: chưa chốt |
-| `role` | text | `guest` (khách), `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT) |
+| `role` | text | `guest` (khách), `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT); tài khoản mới là `outsider` (trừ Outlook `@stu.ptit.edu.vn`) |
 | `age_confirmed_16` | boolean | Đã xác nhận đủ 16 tuổi; cách xác nhận: chưa chốt |
 | `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student`; có unique (một email chỉ một tài khoản) không: chưa chốt |
 | `school_email_verified_at` | timestamptz | Thời điểm xác minh email trường |
@@ -119,9 +119,8 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 9. **Danh sách từ cấm:** trước khi có vai trò admin, ai sửa và sửa ở đâu (database hay file)? Có cần phân biệt từ cấm hoàn toàn và từ chỉ cảnh báo không?
 10. **Đăng nhập / đăng ký** (danh sách đầy đủ trong `GAME_DESIGN.md`, câu hỏi mở 13):
     - Người ngoài chỉ có tên đăng nhập có cần email khôi phục cho "Quên mật khẩu" không? Có còn bắt buộc email cá nhân không?
-    - Google bỏ trống email sinh viên → người ngoài? Outlook không phải `@stu.ptit.edu.vn` → người ngoài?
     - Quy tắc tên đăng nhập, mật khẩu?
     - Một email sinh viên chỉ liên kết được một tài khoản?
-    - Mã SV, khoa, lớp nhập lúc nào?
+    - Sinh viên Outlook `@stu.ptit.edu.vn` nhập mã SV, khoa, lớp ở đâu?
     - Tên hiển thị có tách riêng với tên đăng nhập không?
 11. **Quyền riêng tư:** có cần cho người chơi xóa tài khoản và dữ liệu không? Cần chính sách quyền riêng tư ở mức nào (vì có lưu mã SV, khoa, lớp)?
