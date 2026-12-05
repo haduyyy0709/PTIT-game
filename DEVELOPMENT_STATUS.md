@@ -21,7 +21,10 @@ Cập nhật lần cuối: 2026-12-05
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
     - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.
-    - Hai vai trò "người ngoài" và "sinh viên PTIT" (xác minh email trường).
+    - Ba cấp quyền: khách < người ngoài < sinh viên PTIT (mô tả ban đầu, có thể chỉnh sửa).
+      - Sinh viên xác minh email `@stu.ptit.edu.vn` bằng mã gửi về hộp thư trường.
+      - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
+      - Sinh viên có khu riêng và trang phục đặc biệt.
     - Tên hiển thị được trùng.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
@@ -38,7 +41,7 @@ Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ v�
 ## Câu hỏi mở
 
 - Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
-- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: khác biệt quyền giữa hai vai trò, tên miền email trường, khách có tính là người ngoài không, cách xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
 - Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).

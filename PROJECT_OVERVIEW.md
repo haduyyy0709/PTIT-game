@@ -35,7 +35,7 @@ Game thiên về giải trí; yêu cầu đồ họa và hệ thống ở mức 
 
 - Hơn 100 người chơi đồng thời trong mỗi thế giới.
 - Có cả chơi khách (chỉ nhập tên) và tài khoản đăng ký tùy chọn để lưu tiến trình. Đăng nhập bằng Google hoặc email + mật khẩu; dữ liệu khách được chuyển sang tài khoản khi đăng ký.
-- Hai vai trò: "người ngoài" (quyền hạn chế) và "sinh viên PTIT" (xác minh email trường, nhiều quyền hơn). Khác biệt quyền cụ thể **chưa chốt**.
+- Ba cấp quyền: **khách < người ngoài < sinh viên PTIT** (sinh viên xác minh email `@stu.ptit.edu.vn`). Đây là mô tả ban đầu, có thể chỉnh sửa; bảng quyền chi tiết trong `GAME_DESIGN.md`.
 
 ## Tài liệu liên quan
 

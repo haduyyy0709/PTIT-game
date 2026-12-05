@@ -11,10 +11,10 @@
 - **Tạm thời KHÔNG lưu:** vị trí cuối cùng trong game, điểm minigame, danh sách bạn bè.
 - **Đăng nhập:** Google, và email + mật khẩu.
 - **Khách:** dữ liệu tạm thời; khi đăng ký tài khoản thì dữ liệu khách được chuyển sang tài khoản.
-- **Hai vai trò người chơi:**
-  - **Người ngoài:** không có mã SV/khoa/lớp, quyền hạn bị giới hạn.
-  - **Sinh viên PTIT:** phải xác minh email trường, sau đó nhập mã SV, khoa, lớp; có nhiều quyền hơn.
-  - Khác biệt quyền cụ thể và tên miền email trường: **chưa chốt**.
+- **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (*mô tả ban đầu, có thể chỉnh sửa*; bảng quyền trong `GAME_DESIGN.md`):
+  - **Khách:** chưa đăng ký, ít quyền hơn người ngoài.
+  - **Người ngoài:** có tài khoản, không có mã SV/khoa/lớp. Không vào được một số khu; chat có thời gian chờ khoảng 30 giây (cấu hình được).
+  - **Sinh viên PTIT:** email trường **`@stu.ptit.edu.vn`**, xác minh bằng **mã gửi về hộp thư trường (Outlook)**, sau đó nhập mã SV, khoa, lớp. Được vào khu riêng, có trang phục đặc biệt; quyền khác bổ sung sau.
 - **Tên hiển thị:** không cần duy nhất (được trùng tên).
 - **Lịch sử chat:** lưu **1 ngày**. Nếu tải quá nặng có thể giảm xuống **2 giờ**, nên thời gian lưu phải **cấu hình được** (không viết cứng trong code).
 - **Từ cấm:** thay bằng `*`, danh sách cấu hình được.
@@ -39,10 +39,9 @@
 |---|---|---|
 | `id` | uuid | Khóa chính, trùng với id của Supabase Auth |
 | `display_name` | text | Tên hiển thị; **không unique**; quy tắc độ dài/ký tự: chưa chốt |
-| `is_guest` | boolean | `true` khi chưa đăng ký |
-| `role` | text | `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT) |
+| `role` | text | `guest` (khách), `outsider` (người ngoài) hoặc `ptit_student` (sinh viên PTIT) |
 | `age_confirmed_16` | boolean | Đã xác nhận đủ 16 tuổi; cách xác nhận: chưa chốt |
-| `school_email` | text | Email trường đã xác minh; chỉ có ở `ptit_student` |
+| `school_email` | text | Email `@stu.ptit.edu.vn` đã xác minh; chỉ có ở `ptit_student` |
 | `school_email_verified_at` | timestamptz | Thời điểm xác minh email trường |
 | `student_id` | text | Mã sinh viên; chỉ có ở `ptit_student` |
 | `faculty` | text | Khoa; chỉ có ở `ptit_student` |
@@ -77,6 +76,16 @@
 
 Cách lưu (bảng trong database như trên, hay file cấu hình) còn là dự kiến.
 
+### `school_email_verifications`: mã xác minh email trường
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `player_id` | uuid | Người đang xác minh |
+| `email` | text | Phải kết thúc bằng `@stu.ptit.edu.vn` |
+| `code_hash` | text | Lưu bản băm của mã, không lưu mã gốc |
+| `expires_at` | timestamptz | Thời hạn mã: chưa chốt |
+| `attempts` | integer | Giới hạn số lần nhập sai: chưa chốt |
+
 ### Để sau (chưa đưa vào schema)
 
 - Vai trò admin/mod và quyền sửa danh sách từ cấm (đã chốt: làm sau).
@@ -86,10 +95,10 @@ Cách lưu (bảng trong database như trên, hay file cấu hình) còn là d�
 
 ## Câu hỏi mở về dữ liệu
 
-1. **Quyền theo vai trò:** "người ngoài" bị giới hạn những gì, "sinh viên PTIT" được thêm những gì (ví dụ chat, minigame, khu vực, tùy biến avatar)?
-2. **Email trường:** tên miền email nào được chấp nhận để xác minh sinh viên PTIT? Có nhiều tên miền (sinh viên, giảng viên) không?
-3. **Khách và vai trò:** khách chưa đăng ký có được tính là "người ngoài" không, hay bị giới hạn nhiều hơn nữa?
-4. **Xác minh email trường:** gửi mã/đường link xác minh tới email trường, hay đăng nhập Google bằng chính tài khoản email trường là đủ? Mã SV/khoa/lớp có được kiểm tra không, hay người chơi tự khai?
+1. **Mã SV, khoa, lớp:** người chơi tự khai, hay có kiểm tra (ví dụ đối chiếu với danh sách của trường)?
+2. **Hạn chế của khách:** ngoài những gì người ngoài không làm được, khách còn bị hạn chế thêm gì? (Bảng quyền trong `GAME_DESIGN.md`.)
+3. **Khu bị hạn chế:** khu nào người ngoài không vào được, khu nào là khu riêng của sinh viên?
+4. **Mã xác minh email:** mã có hiệu lực bao lâu, được nhập sai mấy lần?
 5. **Dữ liệu khách:** giữ bao lâu thì xóa nếu khách không đăng ký?
 6. **Tên hiển thị:** độ dài tối đa? Có lọc từ cấm trong tên không?
 7. **Xác nhận 16+:** chỉ cần tích ô xác nhận, hay phải nhập ngày sinh? Có cần lưu ngày sinh không?

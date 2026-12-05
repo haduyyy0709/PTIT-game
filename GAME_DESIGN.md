@@ -17,12 +17,35 @@
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
   - Tên hiển thị không cần duy nhất (được trùng).
-- **Hai vai trò người chơi:**
-  - **Người ngoài:** không có mã SV/khoa/lớp, quyền hạn bị giới hạn.
-  - **Sinh viên PTIT:** xác minh email trường rồi nhập mã SV, khoa, lớp; có nhiều quyền hơn.
-  - Khác biệt quyền cụ thể và tên miền email trường: chưa chốt (xem câu hỏi mở).
+- **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
+
+## Cấp quyền người chơi
+
+> **Mô tả ban đầu, có thể chỉnh sửa.** Người dùng đã chốt hướng đi; chi tiết sẽ còn điều chỉnh. Ô ghi **"chưa chốt"** là chưa có quyết định.
+
+| Cấp | Ai | Cách có |
+|---|---|---|
+| **Khách** | Người chơi chưa đăng ký | Nhập tên + xác nhận 16+ (dự kiến); dữ liệu tạm thời |
+| **Người ngoài** | Có tài khoản, không phải sinh viên PTIT | Đăng ký bằng Google hoặc email + mật khẩu |
+| **Sinh viên PTIT** | Có email `@stu.ptit.edu.vn` | Nhận **mã xác minh** gửi về hộp thư trường (Outlook), nhập mã, sau đó khai mã SV, khoa, lớp |
+
+| Quyền | Khách | Người ngoài | Sinh viên PTIT |
+|---|---|---|---|
+| Đi dạo khu vực công cộng, chat công khai | Có | Có | Có |
+| Lưu dữ liệu lâu dài | Không (tạm thời, chuyển sang tài khoản khi đăng ký) | Có | Có |
+| Vào một số khu bị hạn chế | Không¹ | **Không** | Có |
+| Vào khu riêng dành cho sinh viên | Không¹ | Không | **Có** |
+| Trang phục đặc biệt | Không¹ | Không | **Có** |
+| Thời gian chờ giữa hai tin chat | Chưa chốt (ít nhất bằng người ngoài¹) | **Khoảng 30 giây** (cấu hình được) | Chưa chốt |
+| Hạn chế riêng của khách (ngoài các mục trên) | Chưa chốt | — | — |
+| Minigame | Chưa chốt | Chưa chốt | Chưa chốt |
+| Quyền thêm khác của sinh viên | — | — | Sẽ bổ sung sau |
+
+¹ Suy ra từ thứ tự "khách < người ngoài": khách không có quyền nào mà người ngoài không có. Danh sách hạn chế riêng của khách vẫn chưa chốt.
+
+Khu nào bị hạn chế, khu nào là khu riêng của sinh viên: **chưa chốt** (phụ thuộc bố cục campus).
 
 ## Đề xuất (chưa duyệt)
 
@@ -51,5 +74,5 @@
 9. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
 10. **Kiếm tiền:** có không, hay phi thương mại/cho cộng đồng PTIT?
 11. **Thiết bị yếu nhất** cần hỗ trợ là gì?
-12. **Quyền theo vai trò:** "người ngoài" bị giới hạn gì và "sinh viên PTIT" được thêm gì trong gameplay (chat, minigame, khu vực, tùy biến…)? Tên miền email trường là gì? (Chi tiết trong `DATABASE.md`.)
+12. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của khách và sinh viên là bao nhiêu? Quyền với minigame theo từng cấp?
 13. Các mục trong phần **Đề xuất** ở trên (cách vào game, điều khiển, camera, chat, emote) có được duyệt không?
