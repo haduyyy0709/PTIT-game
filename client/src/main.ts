@@ -4,6 +4,7 @@ import { createAvatar } from "./avatar";
 import { createGround } from "./ground";
 import { createInput } from "./input";
 import { stepMovement } from "./movement";
+import { PLACEHOLDER_NAME, createNameTag, formatName } from "./nameTag";
 
 const GROUND_SIZE = 48;
 /** Keeps the avatar's body fully on the ground blocks. */
@@ -13,6 +14,7 @@ const CAMERA_TARGET_HEIGHT = 1.3;
 const AUTO_FOLLOW_DELAY = 1.5;
 const AUTO_FOLLOW_RATE = 2.5;
 const TURN_RATE = 12;
+const NAME_TAG_HEIGHT = 2.05;
 const SKY = 0x9fd3f0;
 const isTouch = matchMedia("(pointer: coarse)").matches;
 
@@ -35,6 +37,10 @@ scene.add(createGround(GROUND_SIZE));
 const avatar = createAvatar();
 avatar.root.rotation.y = Math.PI;
 scene.add(avatar.root);
+
+const nameTag = createNameTag(formatName({ displayName: PLACEHOLDER_NAME }, false));
+nameTag.sprite.position.y = NAME_TAG_HEIGHT;
+avatar.root.add(nameTag.sprite);
 
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
 camera.position.set(0, CAMERA_TARGET_HEIGHT + 3.2, 7);
@@ -101,6 +107,7 @@ renderer.setAnimationLoop(() => {
   }
 
   controls.update();
+  nameTag.update(camera);
   renderer.render(scene, camera);
 });
 

@@ -45,14 +45,18 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- Chưa có. Đang chờ người dùng chọn bước tiếp theo.
+- **Bảng tên trên đầu nhân vật** (PR #4, **đang chờ review, chưa merge**):
+  - Nhãn tên luôn quay về phía camera, to dần khi camera ở xa để vẫn đọc được; vẽ bằng một sprite và một texture nhỏ nên nhẹ trên điện thoại.
+  - Tạm hiện "Người chơi" vì chưa có đăng nhập.
+  - Đã chuẩn bị định dạng "Tên - MSV" (mã SV chỉ sinh viên khác thấy) để dùng khi có đăng nhập.
+  - Không thêm thư viện mới.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
 Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
 
 1. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
-2. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên trên đầu.
+2. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
 3. Chat công khai + lọc từ cấm thay bằng `*` trên server.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
 

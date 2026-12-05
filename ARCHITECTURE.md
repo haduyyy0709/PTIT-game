@@ -43,7 +43,8 @@
         ├── ground.ts   Mặt đất voxel (InstancedMesh)
         ├── avatar.ts   Nhân vật khối hộp, hoạt ảnh vung tay chân
         ├── input.ts    Bàn phím (WASD/mũi tên) + joystick ảo cho cảm ứng
-        └── movement.ts Di chuyển theo hướng camera, giới hạn trong mặt đất
+        ├── movement.ts Di chuyển theo hướng camera, giới hạn trong mặt đất
+        └── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)
 ```
 
 ### Dự kiến (chưa có, cần duyệt từng phần)

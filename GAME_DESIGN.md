@@ -132,11 +132,16 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ.
   - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
 - **Giới hạn:** nhân vật không đi ra ngoài mép mặt đất.
-- Chưa có: chạy, nhảy, bảng tên trên đầu, va chạm với vật thể (chưa có vật thể).
+- **Bảng tên trên đầu** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
+  - Nhãn chữ trắng trên nền tối bo tròn, lơ lửng trên đầu nhân vật, luôn quay về phía camera.
+  - Ở gần giữ kích thước cố định theo thế giới; khi camera ở xa thì nhãn to dần (tối đa khoảng 2,2 lần) để vẫn đọc được.
+  - Chưa có đăng nhập nên tạm hiện tên **"Người chơi"** (một hằng số trong code).
+  - Định dạng sau này: **"Tên - MSV"** (ví dụ "Hà Duy - B21DCCN123"); mã SV chỉ hiện khi người xem cũng là sinh viên, người khác chỉ thấy tên. Hàm định dạng đã sẵn sàng nhưng chưa dùng vai trò vì chưa có đăng nhập.
+- Chưa có: chạy, nhảy, va chạm với vật thể (chưa có vật thể).
 
 ## Đề xuất (chưa duyệt)
 
-- **Nhân vật:** bảng tên trên đầu; động tác chạy/nhảy.
+- **Nhân vật:** động tác chạy/nhảy.
 - **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.
 - **Lọc từ cấm:** xử lý trên server; chuẩn hóa trước khi so khớp (hoa/thường, có/không dấu, ký tự thay thế như `0`→`o`, khoảng trắng chen giữa).
 - **Emote** (vẫy tay, ngồi…).
@@ -179,4 +184,4 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
-12. Các mục trong phần **Đề xuất** ở trên (bảng tên, chạy/nhảy, chat, emote…) có được duyệt không?
+12. Các mục trong phần **Đề xuất** ở trên (chạy/nhảy, chat, emote…) có được duyệt không?
