@@ -36,7 +36,7 @@
   - thân hình hộp chắc, áo màu xám xanh, có chi tiết áo khoác/viền màu vàng ô liu;
   - tay chân ngắn, bàn tay màu da.
 - **Tỷ lệ:** như ảnh: đầu khoảng một nửa tổng chiều cao, thân khối chắc, tay chân ngắn, mặt to và đơn giản.
-- **Màu sắc:** tự nhiên, gần thực tế; **không** neon, **không** pastel.
+- **Màu sắc:** tự nhiên, gần thực tế; **không** neon, **không** pastel. Bảng màu trong game được chỉnh **sáng và đậm hơn** so với bản đầu (cỏ, lối đi, đất, da, áo, tóc), kèm trời sáng hơn, đèn trời mạnh hơn, nắng hơi ấm và sương mờ bắt đầu xa hơn để cảnh không bị tối.
 - **Ánh sáng và đường viền:** như ảnh: ánh sáng mềm, khối low-poly vát cạnh, **không** viền đen đậm.
 - **Công trình, cảnh vật:** cùng phong cách low-poly (khối đơn giản, vát cạnh, màu tự nhiên). Quy tắc "1 khối voxel = 0,25 m" trước đây **không còn dùng**.
 - Chưa chốt: chiều cao nhân vật so với công trình (tỷ lệ chibi trong campus đúng kích thước thật); hiện trong game tạm giữ nhân vật cao khoảng 1,7 m.

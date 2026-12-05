@@ -1,9 +1,9 @@
 import * as THREE from "three";
 
-// Natural grass, path and soil colours (not neon, not pastel).
-const GRASS = [0x6e8c4a, 0x76944f, 0x678544, 0x7d9a56].map((c) => new THREE.Color(c));
-const PATH = [0xb3a283, 0xab9a7b, 0xbaa98a].map((c) => new THREE.Color(c));
-const SOIL = 0x6a5038;
+// Natural grass, path and soil colours, kept brighter than the first pass (not neon, not pastel).
+const GRASS = [0x7fb34f, 0x89bd57, 0x76a948, 0x93c460].map((c) => new THREE.Color(c));
+const PATH = [0xd6c39b, 0xcdb990, 0xdccaa4].map((c) => new THREE.Color(c));
+const SOIL = 0x8a6544;
 /** Ground cells per metre side; 1 m facets read as low-poly from the follow camera. */
 const CELL = 1;
 /** Max random height of grass vertices, small enough that feet still look planted at y = 0. */

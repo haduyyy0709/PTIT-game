@@ -64,6 +64,7 @@ Cập nhật lần cuối: 2026-12-05
   - Thay nhân vật khối hộp bằng nhân vật chibi low-poly theo ảnh tham khảo (khối vát cạnh, đổ bóng phẳng, không viền), tạo bằng code Three.js (`RoundedBoxGeometry` có sẵn trong Three.js, không thêm thư viện).
   - Thay mặt đất voxel bằng mặt đất low-poly màu tự nhiên (một mesh, các mặt tam giác hơi gồ ghề).
   - Đi, chạy, nhảy, bảng tên vẫn hoạt động.
+  - Theo phản hồi của người dùng: tăng độ sáng và độ đậm của bảng màu nhân vật và mặt đất, tăng đèn trời, nắng hơi ấm hơn, sương mờ ít làm tối cảnh hơn; vẫn giữ màu tự nhiên (không neon, không pastel).
 - Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)

@@ -1,13 +1,13 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-// Natural (not neon, not pastel) palette, following the chibi reference.
-const SKIN = 0xe0ac7e;
-const HAIR = 0x3b2a20;
-const SHIRT = 0x4b5a6b;
-const JACKET = 0xa8924f;
-const PANTS = 0x34383f;
-const SHOE = 0x2a2522;
+// Natural palette (not neon, not pastel), brighter and more saturated than the first pass.
+const SKIN = 0xf2bf8f;
+const HAIR = 0x553724;
+const SHIRT = 0x4f74a6;
+const JACKET = 0xcfad4f;
+const PANTS = 0x3c4a64;
+const SHOE = 0x3b2f29;
 const FACE_DARK = 0x2b211c;
 
 const WALK_SWING = 0.6;
@@ -111,7 +111,7 @@ export function createAvatar(): Avatar {
     brow.rotation.z = side * -0.12;
     body.add(brow);
   }
-  const mouth = flat(0.11, 0.03, 0.02, 0x7a3e33);
+  const mouth = flat(0.11, 0.03, 0.02, 0x9c4a3a);
   mouth.position.set(0, headY - 0.17, faceZ);
   body.add(mouth);
   for (const side of [-1, 1]) {
