@@ -22,6 +22,7 @@
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
+- **Thứ tự phát triển:** làm tư liệu và sơ đồ campus PTIT trước; **nhiều người chơi và chat để gần cuối giai đoạn phát triển, làm cùng nhau**. Trong lúc đó game chạy một người chơi.
 
 ## Cấp quyền người chơi
 

@@ -55,18 +55,25 @@ Cập nhật lần cuối: 2026-12-05
   - Sửa lỗi người dùng báo: giữ Shift (chạy) thì kéo chuột không xoay được camera (OrbitControls coi Shift + kéo là "pan", mà pan đang tắt). Giờ vừa chạy vừa xoay camera được.
   - Chưa có va chạm (chưa có vật thể). Không thêm thư viện mới.
 
+- **Cập nhật lộ trình** ([PR #6](https://github.com/haduyyy0709/PTIT-game/pull/6), **đã merge**): tư liệu campus là bước tiếp theo; multiplayer và chat để gần cuối.
+
 ## Đang làm
 
-- Chưa có. Đang chờ người dùng chọn bước tiếp theo.
+- Trong repo: chưa có. Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
-Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+Người dùng đã chốt (2026-12-05):
+- **Bước tiếp theo:** tư liệu campus PTIT Hà Đông và sơ đồ mặt bằng. Phần nghiên cứu tạm làm **ngoài repo**; khi có kết quả được duyệt mới đưa vào repo.
+- **Nhiều người chơi (multiplayer) và chat để gần cuối giai đoạn phát triển**, làm cùng nhau (chat cần server).
 
-1. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
-2. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
-3. Chat công khai + lọc từ cấm thay bằng `*` trên server.
+Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2–4 và thứ tự giữa chúng chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+
+1. **Tư liệu campus PTIT và sơ đồ mặt bằng** (đã chọn là bước tiếp theo; nghiên cứu ngoài repo).
+2. Dựng khối thô (blockout) campus trong game theo sơ đồ đã duyệt.
+3. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
+5. **Gần cuối (đã chốt):** server Colyseus + nhiều người chơi thấy nhau di chuyển; chat công khai + lọc từ cấm thay bằng `*` trên server.
 
 ## Câu hỏi mở
 

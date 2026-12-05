@@ -8,7 +8,7 @@
 |---|---|---|
 | Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đã merge) |
 | Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
-| Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến |
+| Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến; người dùng chốt làm **gần cuối giai đoạn phát triển** |
 | Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
 | Asset 3D | MagicaVoxel / Blockbench → Blender → glTF (.glb) | Dự kiến |
 | Dữ liệu bản đồ | Footprint OpenStreetMap + ảnh thực tế | Dự kiến |
@@ -50,12 +50,14 @@
 ### Dự kiến (chưa có, cần duyệt từng phần)
 
 ```
-server/   Game server Colyseus (dự kiến)
+server/   Game server Colyseus (dự kiến, làm gần cuối)
 shared/   Kiểu dữ liệu, hằng số dùng chung client/server (dự kiến)
 assets/   File nguồn asset voxel, glTF (dự kiến)
 ```
 
 ## Mạng (dự kiến)
+
+> Làm gần cuối giai đoạn phát triển (người dùng đã chốt). Đến lúc đó game chạy một người chơi.
 
 - Server thẩm quyền "nhẹ": client tự di chuyển, server kiểm tra hợp lệ (tốc độ, xuyên tường thô) rồi phát cho người khác. Kết quả minigame do server quyết định.
 - Gửi vị trí khoảng 10–15 lần/giây, client nội suy cho mượt.
