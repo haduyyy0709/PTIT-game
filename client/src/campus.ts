@@ -695,6 +695,18 @@ function addTower() {
   hip.position.set(x + w / 2, roofY + 3.7, z + d / 2 - 0.4);
   group.add(hip);
 
+  // North face, seen from the volleyball court. Plain letters, not a logo file.
+  const northMark = textPlane("PTIT", "#d3262a", 4.4, 1.05);
+  northMark.rotation.y = Math.PI;
+  northMark.position.set(x + w / 2, podH + 2.6, z + 0.18);
+  group.add(northMark);
+  for (let row = 0; row < 4; row++) {
+    const y0 = podH + 1.4 + row * 3.5;
+    for (let col = 0; col < 4; col++) {
+      box(x + 3.2 + col * 5.4, y0, z + 0.2, 2.4, 1.45, 0.1, C.a2Win);
+    }
+  }
+
   // Flat grey roof. It covers the porch and the top of the short pink stair.
   box(lobbyX, podH - 0.48, lobbyZ - 0.15, podX + podW - lobbyX, 0.5, 6.2, C.a2Podium);
   const lobbyY = PODIUM_STAIR.rise;
@@ -1145,7 +1157,7 @@ export function createCampus(): THREE.Group {
   remember(COURT.x, COURT.z, COURT.w, COURT.d);
   remember(CAMPUS_BOUNDS.minX, 94, CAMPUS_BOUNDS.maxX - CAMPUS_BOUNDS.minX, CAMPUS_BOUNDS.maxZ - 94);
   flat.push({ minX: -114, maxX: -56, minZ: 38, maxZ: 76 });
-  flat.push({ minX: 40, maxX: 90, minZ: -74, maxZ: -16 });
+  flat.push({ minX: 40, maxX: 94, minZ: -74, maxZ: 8 });
 
   group.add(createGround(CAMPUS_BOUNDS, flat));
   for (const rect of pavements) {
@@ -1191,22 +1203,43 @@ function addPitch() {
 
 /** Volleyball just north of A2, a canteen door beside it, basketball further north. */
 function addNorthCourts() {
-  const vx = 44;
-  const vz = -38;
-  box(vx, 0.04, vz, 18, 0.05, 9, 0x2a6fbf);
-  plate(vx, vx + 18, vz, vz + 9, 0.1);
-  box(vx + 0.3, 0.1, vz + 4.35, 0.12, 2.3, 0.12, C.line);
-  box(vx + 17.5, 0.1, vz + 4.35, 0.12, 2.3, 0.12, C.line);
-  pane(vx + 0.4, 1.05, vz + 4.4, 17.2, 1.05, 0.04, 0xf4f1ea, 0.85);
+  // Long axis runs south, toward the A2 tower. The net crosses that axis.
+  const vx = 48.2;
+  const vz = -40.2;
+  const vWid = 9;
+  const vLen = 18;
+  const rim = 1.35;
+  box(vx - rim, 0.03, vz - rim, vWid + rim * 2, 0.04, vLen + rim * 2, 0x1f6fb8);
+  box(vx, 0.055, vz, vWid, 0.035, vLen, 0x2f9a56);
+  plate(vx - rim, vx + vWid + rim, vz - rim, vz + vLen + rim, 0.09);
+  const lineY = 0.1;
+  const lw = 0.08;
+  box(vx, lineY, vz, lw, 0.015, vLen, C.line);
+  box(vx + vWid - lw, lineY, vz, lw, 0.015, vLen, C.line);
+  box(vx, lineY, vz, vWid, 0.015, lw, C.line);
+  box(vx, lineY, vz + vLen - lw, vWid, 0.015, lw, C.line);
+  box(vx, lineY, vz + vLen / 2 - lw / 2, vWid, 0.015, lw, C.line);
+  box(vx + 0.5, lineY, vz + vLen / 2 - 3, vWid - 1, 0.015, lw, C.line);
+  box(vx + 0.5, lineY, vz + vLen / 2 + 3 - lw, vWid - 1, 0.015, lw, C.line);
+  const poleH = 2.55;
+  const netZ = vz + vLen / 2;
+  for (const px of [vx - 0.42, vx + vWid + 0.26]) {
+    box(px, 0.08, netZ - 0.07, 0.14, poleH, 0.14, 0x2c3136);
+  }
+  pane(vx + 0.05, 1.15, netZ - 0.015, vWid - 0.1, 1.05, 0.03, 0xf7f7f7, 0.42);
+  box(vx - 0.15, 2.12, netZ - 0.05, vWid + 0.3, 0.08, 0.1, 0xf4f1ea);
+  for (let i = 0; i <= 8; i++) {
+    box(vx + (vWid * i) / 8, 1.15, netZ - 0.02, 0.02, 1.02, 0.02, 0xf7f7f7);
+  }
 
   const cx = 68.5;
   const cz = -44;
   wall(cx, 0, cz, 16, 4.2, 12, 0xe4e0d6);
   box(cx - 0.2, 4.15, cz - 0.15, 16.4, 0.18, 12.3, 0xcfcabf);
-  pane(cx - 0.02, 0.15, vz + 2.2, 0.06, 2.4, 1.7, 0x163238, 0.86);
+  pane(cx - 0.02, 0.15, -37.2, 0.06, 2.4, 1.7, 0x163238, 0.86);
   const canteen = textPlane("NHÀ ĂN", "#d3262a", 3.4, 0.55, 64);
   canteen.rotation.y = -Math.PI / 2;
-  canteen.position.set(cx - 0.08, 3.35, vz + 4.5);
+  canteen.position.set(cx - 0.08, 3.35, -34.8);
   group.add(canteen);
   addLabel("Nhà ăn", cx + 8, 5.6, cz + 6, 1.2);
 
@@ -1217,4 +1250,48 @@ function addNorthCourts() {
   box(bx + 7.9, 0.1, bz - 0.1, 0.12, 3.2, 0.12, 0x4a4e52);
   box(bx + 6.6, 3.05, bz - 0.15, 1.5, 0.9, 0.08, C.line);
   addLabel("Sân bóng rổ", bx + 8, 3.6, bz + 7, 1.3);
+  addA3Passage();
+}
+
+/**
+ * From the volleyball court, a narrow concrete passage between the grey A2
+ * mass and a plain A3 block. The shutter closes the end of the passage.
+ * A3 is only enough to read the gap. No interior.
+ */
+function addA3Passage() {
+  const greyEast = 70.9;
+  const gap = 4.2;
+  const a3x = greyEast + gap;
+  const a3z = -16.8;
+  const a3w = 16;
+  const a3d = 20;
+  const a3h = 16.2;
+
+  box(62.5, 0.03, -28.4, a3x + 2 - 62.5, 0.05, 10.8, C.concrete);
+  plate(62.5, a3x + 2, -28.4, -17.6, 0.08);
+  plate(greyEast + 0.15, a3x - 0.1, -17.6, 4, 0.08);
+
+  box(a3x, 0.2, -16.2, 0.1, 2.7, 3.6, 0x2a2e32);
+  for (let i = 0; i < 7; i++) box(a3x + 0.08, 0.35 + i * 0.36, -16.1, 0.04, 0.05, 3.4, 0x141618);
+
+  wall(a3x, 0, a3z, a3w, a3h, a3d, 0xe7e2d6, 0.08);
+  box(a3x - 0.08, a3h, a3z - 0.1, a3w + 0.2, 0.35, a3d + 0.2, 0xd5d0c4);
+  for (let row = 0; row < 3; row++) {
+    const y0 = 4.4 + row * 3.4;
+    for (let col = 0; col < 3; col++) {
+      box(a3x - 0.06, y0, a3z + 2.2 + col * 4.6, 0.08, 1.5, 2.2, C.a2Win);
+    }
+  }
+  pane(a3x - 0.04, 0.15, a3z + 1.2, 0.06, 2.6, 2.4, 0x9bb8c6, 0.78);
+  addLabel("A3", a3x + a3w / 2, a3h + 2.2, a3z + a3d / 2, 1.8);
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 4.8, 7), mat(0x6b4a32));
+  trunk.position.set(54.6, 2.4, -20.4);
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(2.1, 6, 5), mat(0x2f7a3a));
+  crown.position.set(54.6, 5.4, -20.4);
+  group.add(trunk, crown);
+  solid(54.3, 0, -20.7, 0.6, 3.2, 0.6);
+  box(64.2, 0.42, -24.2, 1.7, 0.08, 0.42, 0xd7c4a2);
+  box(64.35, 0.2, -24.1, 0.08, 0.24, 0.08, 0x8a6844);
+  box(65.7, 0.2, -24.1, 0.08, 0.24, 0.08, 0x8a6844);
 }

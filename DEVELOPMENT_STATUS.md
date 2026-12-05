@@ -89,7 +89,7 @@ Cập nhật lần cuối: 2026-12-05
     - Cổng, phía phải: chữ đỏ trên dầm, mái nhà bảo vệ xanh, hàng rào trên bệ bê tông, cột đèn, cờ đơn giản. Không chép logo.
     - Mặt trước A1 khi đứng ở cổng: vườn, lối đi cong, cây thân trắng, biển xanh. Góc phải A1: lam ngang, chữ "A1" đỏ, dải xanh, bậc hồng, khối xám phụ. Cửa đông nhìn ra bãi đỗ, bậc ngắn, chữ I / trái tim / PTIT / sao vàng.
     - Sân bóng là mặt cỏ phía tây A1, chỉ để nhìn, không khán đài.
-    - Phía bắc A2: sân bóng chuyền, cửa nhà ăn thấp, biển đỏ "NHÀ ĂN", sân bóng rổ xa hơn. Không dựng nội thất. Không thêm nhà mái đỏ ngoài ảnh.
+    - Phía bắc A2: sân bóng chuyền nền xanh, viền xanh dương, vạch trắng, lưới và hai cột. Trục dài của sân hướng về tháp A2. Cửa nhà ăn thấp, biển đỏ "NHÀ ĂN". Sân bóng rổ xa hơn. Từ sân nhìn thấy lối hẹp giữa khối xám A2 và khối A3: sân bê tông, cửa cuốn ở cuối lối. A3 chỉ là khối đơn giản để thấy lối, chưa phải mặt đứng chi tiết. Không dựng nội thất. Không thêm nhà mái đỏ ngoài ảnh.
     - Cửa hội trường, P Coffee hai mặt, ki-ốt văn phòng một cửa, công viên sau A1, cầu thang và mái phẳng phần xám A2: xem các mục cùng ngày ở trên.
     - Sảnh tầng 1 A2 chỉ ghi chú, không dựng.
   - **Ước lượng:** ảnh không có số đo. Lỗ cổng vẫn rộng 12 m, trụ cao khoảng 4,9 m. Chữ "PTIT" trên biển và đầu hồi là chữ khối đơn giản, không chép file logo. Quyền dùng tên và logo vẫn chưa chốt.
