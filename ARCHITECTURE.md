@@ -30,6 +30,10 @@ Sau khi PR #1 được merge (hiện `main` mới chỉ có `README.md`):
 /
 ├── package.json        npm workspaces (hiện chỉ có client)
 ├── README.md           Hướng dẫn cài đặt, chạy
+├── AGENTS.md, PROJECT_OVERVIEW.md, ARCHITECTURE.md,
+│   GAME_DESIGN.md, DATABASE.md, DEVELOPMENT_STATUS.md   Tài liệu dự án (PR #2)
+├── .github/
+│   └── pull_request_template.md   Checklist cho mỗi PR (PR #2)
 └── client/             Game phía trình duyệt
     ├── index.html
     ├── vite.config.ts

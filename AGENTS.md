@@ -2,6 +2,8 @@
 
 Mọi AI agent (dù dùng model nào) làm việc trong repo này **bắt buộc** tuân theo các quy tắc dưới đây.
 
+> **QUY TẮC QUAN TRỌNG NHẤT: luôn cập nhật tài liệu.** Sáu tài liệu (`PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`, `AGENTS.md`) phải được cập nhật **liên tục trong lúc làm việc**. PR nào thiếu phần cập nhật tài liệu cần thiết thì **chưa hoàn thành**. Chi tiết ở mục 6.
+
 ## 1. Đọc tài liệu trước khi đụng vào code
 
 Trước khi sửa bất cứ thứ gì, đọc hết:
@@ -43,10 +45,17 @@ Không tự suy diễn rằng người dùng đã đồng ý.
 - Gặp dữ liệu hoặc yêu cầu chưa rõ (bố cục campus, quy tắc minigame, dữ liệu cần lưu…) thì đặt câu hỏi chi tiết cho người dùng, **không tự giả định**.
 - Không trình bày một điều chưa chốt như thể đã chốt. Trong tài liệu, ghi rõ "dự kiến", "nháp" hoặc "chưa chốt".
 
-## 6. Cập nhật tài liệu cùng PR
+## 6. Luôn cập nhật tài liệu (bắt buộc)
 
-- Mỗi thay đổi phải cập nhật `DEVELOPMENT_STATUS.md` **trong cùng PR**.
-- Nếu thay đổi ảnh hưởng tới tài liệu khác (`ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `README.md`…) thì cập nhật luôn trong PR đó.
+- **Mọi PR** thay đổi code, quyết định, dữ liệu hoặc phạm vi phải cập nhật các tài liệu bị ảnh hưởng **trong cùng PR đó**; tối thiểu là `DEVELOPMENT_STATUS.md`.
+  - Đổi công nghệ, thư mục, cách chạy → `ARCHITECTURE.md`, `README.md`.
+  - Đổi gameplay, quyền, tính năng → `GAME_DESIGN.md` (và `PROJECT_OVERVIEW.md` nếu đổi mục tiêu/phạm vi).
+  - Đổi dữ liệu cần lưu, bảng, trường → `DATABASE.md`.
+  - Đổi quy tắc làm việc → `AGENTS.md`.
+- **Mỗi quyết định hoặc câu trả lời mới của người dùng** phải được ghi vào tài liệu **ngay**, không để dồn lại. Câu hỏi đã được trả lời thì chuyển khỏi danh sách "Câu hỏi mở".
+- Ghi đúng mức độ chắc chắn: "đã chốt", "mô tả ban đầu, có thể chỉnh sửa", "dự kiến", "nháp" hoặc "chưa chốt".
+- **PR thiếu phần cập nhật tài liệu cần thiết thì chưa hoàn thành**, không được báo là xong.
+- Dùng checklist trong `.github/pull_request_template.md` cho mỗi PR.
 
 ## 7. Ngôn ngữ
 

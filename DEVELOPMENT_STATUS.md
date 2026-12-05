@@ -1,6 +1,6 @@
 # Tình trạng phát triển
 
-> Cập nhật file này trong **cùng PR** với mỗi thay đổi (xem `AGENTS.md`).
+> **Tài liệu phải được cập nhật liên tục.** Mọi PR thay đổi code, quyết định, dữ liệu hoặc phạm vi phải cập nhật file này (và các tài liệu bị ảnh hưởng) **trong cùng PR**. Quyết định mới của người dùng được ghi lại ngay. PR thiếu cập nhật tài liệu là **chưa hoàn thành** (xem `AGENTS.md`, mục 6).
 
 Cập nhật lần cuối: 2026-12-05
 
@@ -14,7 +14,8 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- Bộ tài liệu dự án: `AGENTS.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md` (PR này).
+- Bộ tài liệu dự án: `AGENTS.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md` và mẫu PR `.github/pull_request_template.md` có checklist "Đã cập nhật tài liệu" (PR này).
+  - Quy tắc bắt buộc: tài liệu được cập nhật liên tục; PR thiếu cập nhật tài liệu là chưa hoàn thành.
   - Đã ghi các quyết định về dữ liệu (2026-12-05):
     - Tài khoản lưu tên, ngoại hình, mã SV/khoa/lớp.
     - Đăng nhập Google hoặc email + mật khẩu.
