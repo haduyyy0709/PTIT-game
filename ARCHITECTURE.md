@@ -10,7 +10,7 @@
 | Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
 | Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến; người dùng chốt làm **gần cuối giai đoạn phát triển** |
 | Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
-| Asset 3D | MagicaVoxel / Blockbench → Blender → glTF (.glb) | Dự kiến |
+| Asset 3D | **Blender** (mô hình low-poly, nhân vật chibi) → glTF (.glb) | Dự kiến; thay cho MagicaVoxel / Blockbench (phong cách mới) |
 | Dữ liệu bản đồ | Footprint OpenStreetMap + ảnh thực tế | Dự kiến |
 | Hosting | Client trên Cloudflare Pages; game server ở Việt Nam hoặc Singapore | Dự kiến, chưa chọn nhà cung cấp |
 
@@ -52,7 +52,7 @@
 ```
 server/   Game server Colyseus (dự kiến, làm gần cuối)
 shared/   Kiểu dữ liệu, hằng số dùng chung client/server (dự kiến)
-assets/   File nguồn asset voxel, glTF (dự kiến)
+assets/   File nguồn Blender (.blend) và glTF (.glb) low-poly (dự kiến)
 ```
 
 ## Mạng (dự kiến)
