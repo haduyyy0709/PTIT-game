@@ -57,10 +57,18 @@ Cập nhật lần cuối: 2026-12-05
 
 - **Cập nhật lộ trình** ([PR #6](https://github.com/haduyyy0709/PTIT-game/pull/6), **đã merge**): tư liệu campus là bước tiếp theo; multiplayer và chat để gần cuối.
 
+- **Đổi phong cách hình ảnh** ([PR #7](https://github.com/haduyyy0709/PTIT-game/pull/7), **đã merge**): Stylized 3D Low-poly + Cartoon / Chibi thay cho Voxel. Ghi vào `PROJECT_OVERVIEW.md`, `GAME_DESIGN.md` (mục "Phong cách hình ảnh"), `ARCHITECTURE.md` (Blender → glTF, bỏ MagicaVoxel và quy tắc 0,25 m). Code đổi theo phong cách mới ở PR #8.
+
+- **Nhân vật chibi và mặt đất low-poly** ([PR #8](https://github.com/haduyyy0709/PTIT-game/pull/8), **đã merge**):
+  - Thay nhân vật khối hộp bằng nhân vật chibi low-poly theo ảnh tham khảo (khối vát cạnh, đổ bóng phẳng, không viền), tạo bằng code Three.js (`RoundedBoxGeometry` có sẵn trong Three.js, không thêm thư viện).
+  - Thay mặt đất voxel bằng mặt đất low-poly màu tự nhiên (một mesh, các mặt tam giác hơi gồ ghề).
+  - Đi, chạy, nhảy, bảng tên vẫn hoạt động.
+  - Người dùng đã duyệt màu sáng hơn: tăng độ sáng và độ đậm của bảng màu nhân vật và mặt đất, tăng đèn trời, nắng hơi ấm hơn, sương mờ ít làm tối cảnh hơn; vẫn giữ màu tự nhiên (không neon, không pastel).
+  - Người dùng đã chốt và đã duyệt (2026-12-05): chiều cao nhân vật giữ **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Đã ghi vào `GAME_DESIGN.md` (mục Đã chốt và Phong cách hình ảnh) và gỡ câu hỏi mở về tỷ lệ nhân vật.
+
 ## Đang làm
 
-- **Đổi phong cách hình ảnh** (PR #7, **đang chờ review, chưa merge**): Stylized 3D Low-poly + Cartoon / Chibi thay cho Voxel. Ghi vào `PROJECT_OVERVIEW.md`, `GAME_DESIGN.md` (mục "Phong cách hình ảnh"), `ARCHITECTURE.md` (Blender → glTF, bỏ MagicaVoxel và quy tắc 0,25 m). Code hiện tại vẫn là nhân vật khối hộp và mặt đất voxel; sẽ đổi ở PR sau.
-- Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
+- Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo. Chưa dựng khối thô (blockout) trong game.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 

@@ -40,8 +40,8 @@
     ├── tsconfig.json
     └── src/
         ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera, vòng lặp game
-        ├── ground.ts   Mặt đất voxel (InstancedMesh)
-        ├── avatar.ts   Nhân vật khối hộp, hoạt ảnh vung tay chân
+        ├── ground.ts   Mặt đất low-poly (một mesh, flat shading, màu theo đỉnh)
+        ├── avatar.ts   Nhân vật chibi low-poly (RoundedBoxGeometry), hoạt ảnh đi/chạy/nhảy
         ├── input.ts    Bàn phím (WASD/mũi tên, Shift, Space) + joystick và nút nhảy cho cảm ứng
         ├── movement.ts Đi/chạy theo hướng camera, nhảy theo trọng lực, giới hạn trong mặt đất
         └── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)

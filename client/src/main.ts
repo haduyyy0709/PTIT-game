@@ -14,11 +14,11 @@ const CAMERA_TARGET_HEIGHT = 1.3;
 const AUTO_FOLLOW_DELAY = 1.5;
 const AUTO_FOLLOW_RATE = 2.5;
 const TURN_RATE = 12;
-const NAME_TAG_HEIGHT = 2.05;
+const NAME_TAG_HEIGHT = 1.88;
 /** Fraction of the jump height the camera follows, and how fast it catches up (per second). */
 const CAMERA_JUMP_FOLLOW = 0.5;
 const CAMERA_JUMP_SMOOTHING = 6;
-const SKY = 0x9fd3f0;
+const SKY = 0x9ed4f5;
 const isTouch = matchMedia("(pointer: coarse)").matches;
 
 const renderer = new THREE.WebGLRenderer({ antialias: !isTouch, powerPreference: "high-performance" });
@@ -28,10 +28,10 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
-scene.fog = new THREE.Fog(SKY, 40, 90);
+scene.fog = new THREE.Fog(SKY, 60, 140);
 
-scene.add(new THREE.HemisphereLight(0xdff2ff, 0x5a7a3a, 1.6));
-const sun = new THREE.DirectionalLight(0xfff3dd, 1.8);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a5a, 2.2));
+const sun = new THREE.DirectionalLight(0xffe8c4, 1.9);
 sun.position.set(20, 30, 12);
 scene.add(sun);
 
