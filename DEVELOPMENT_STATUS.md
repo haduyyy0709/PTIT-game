@@ -57,16 +57,21 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- Chưa có. Đang chờ người dùng chọn bước tiếp theo.
+- Trong repo: chưa có. Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
-Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+Người dùng đã chốt (2026-12-05):
+- **Bước tiếp theo:** tư liệu campus PTIT Hà Đông và sơ đồ mặt bằng. Phần nghiên cứu tạm làm **ngoài repo**; khi có kết quả được duyệt mới đưa vào repo.
+- **Nhiều người chơi (multiplayer) để gần cuối giai đoạn phát triển.**
 
-1. Server Colyseus tối thiểu + nhiều người chơi thấy nhau di chuyển.
-2. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
-3. Chat công khai + lọc từ cấm thay bằng `*` trên server.
+Các bước sau đó chỉ là gợi ý; mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+
+1. **Tư liệu campus PTIT và sơ đồ mặt bằng** (đã chọn là bước tiếp theo; nghiên cứu ngoài repo).
+2. Dựng khối thô (blockout) campus trong game theo sơ đồ đã duyệt.
+3. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
+5. **Gần cuối:** server Colyseus + nhiều người chơi thấy nhau di chuyển; chat công khai + lọc từ cấm thay bằng `*` trên server (chat cần server nên đi cùng multiplayer).
 
 ## Câu hỏi mở
 
