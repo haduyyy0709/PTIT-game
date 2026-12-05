@@ -125,23 +125,27 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 - **Nhân vật:** một avatar khối hộp cao khoảng 1,7 m (đầu, tóc, thân, tay, chân, giày), có bóng tròn dưới chân. Quay mặt theo hướng đi; tay chân vung khi đi.
 - **Điều khiển:**
-  - Máy tính: **WASD** hoặc **phím mũi tên**.
-  - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái (chỉ hiện trên thiết bị cảm ứng).
+  - Máy tính: **WASD** hoặc **phím mũi tên** để đi; giữ **Shift** để chạy; **Space** để nhảy.
+  - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
   - Hướng đi tính theo hướng camera ("lên" là đi ra xa camera).
 - **Camera góc thứ ba:** đi theo sau nhân vật.
-  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ.
+  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ. Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
   - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
+- **Chạy và nhảy** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
+  - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh và rộng hơn.
+  - Nhảy theo trọng lực đơn giản trên mặt đất phẳng, cao khoảng 1 m; trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Bóng dưới chân nằm yên trên mặt đất và nhỏ lại khi nhảy cao.
+  - Camera đi theo độ cao khi nhảy một cách mượt (theo một nửa độ cao).
+  - Các tốc độ, độ cao nhảy, trọng lực là hằng số trong `client/src/movement.ts`.
 - **Giới hạn:** nhân vật không đi ra ngoài mép mặt đất.
 - **Bảng tên trên đầu** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Nhãn chữ trắng trên nền tối bo tròn, lơ lửng trên đầu nhân vật, luôn quay về phía camera.
   - Ở gần giữ kích thước cố định theo thế giới; khi camera ở xa thì nhãn to dần (tối đa khoảng 2,2 lần) để vẫn đọc được.
   - Chưa có đăng nhập nên tạm hiện tên **"Người chơi"** (một hằng số trong code).
   - Định dạng sau này: **"Tên - MSV"** (ví dụ "Hà Duy - B21DCCN123"); mã SV chỉ hiện khi người xem cũng là sinh viên, người khác chỉ thấy tên. Hàm định dạng đã sẵn sàng nhưng chưa dùng vai trò vì chưa có đăng nhập.
-- Chưa có: chạy, nhảy, va chạm với vật thể (chưa có vật thể).
+- Chưa có: va chạm với vật thể (chưa có vật thể).
 
 ## Đề xuất (chưa duyệt)
 
-- **Nhân vật:** động tác chạy/nhảy.
 - **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.
 - **Lọc từ cấm:** xử lý trên server; chuẩn hóa trước khi so khớp (hoa/thường, có/không dấu, ký tự thay thế như `0`→`o`, khoảng trắng chen giữa).
 - **Emote** (vẫy tay, ngồi…).
@@ -184,4 +188,4 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
-12. Các mục trong phần **Đề xuất** ở trên (chạy/nhảy, chat, emote…) có được duyệt không?
+12. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?

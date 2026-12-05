@@ -3,6 +3,9 @@ export interface MoveInput {
   x: number;
   /** Forward axis, -1 (back) to 1 (forward). */
   y: number;
+  run: boolean;
+  /** True once per press; cleared after it is read. */
+  jump: boolean;
 }
 
 const KEYS: Record<string, [number, number]> = {
@@ -15,15 +18,27 @@ const KEYS: Record<string, [number, number]> = {
   KeyD: [1, 0],
   ArrowRight: [1, 0],
 };
+const RUN_KEYS = new Set(["ShiftLeft", "ShiftRight"]);
+const JUMP_KEY = "Space";
 
 const JOYSTICK_RADIUS = 50;
+/** Pushing the joystick this far (0–1) toward its edge switches from walking to running. */
+export const JOYSTICK_RUN_THRESHOLD = 0.85;
 
-/** Combines keyboard (WASD / arrows) and an on-screen joystick for touch devices. */
-export function createInput(showJoystick: boolean): { read(): MoveInput } {
+/**
+ * Keyboard (WASD / arrows, Shift to run, Space to jump) plus, on touch
+ * devices, an on-screen joystick and jump button.
+ */
+export function createInput(touchControls: boolean): { read(): MoveInput } {
   const held = new Set<string>();
+  let jumpQueued = false;
+
   addEventListener("keydown", (e) => {
-    if (e.code in KEYS) {
+    if (e.code in KEYS || RUN_KEYS.has(e.code)) {
       held.add(e.code);
+      e.preventDefault();
+    } else if (e.code === JUMP_KEY) {
+      if (!e.repeat) jumpQueued = true;
       e.preventDefault();
     }
   });
@@ -31,17 +46,31 @@ export function createInput(showJoystick: boolean): { read(): MoveInput } {
   addEventListener("blur", () => held.clear());
 
   const stick = { x: 0, y: 0 };
-  if (showJoystick) mountJoystick(stick);
+  if (touchControls) {
+    mountJoystick(stick);
+    mountJumpButton(() => (jumpQueued = true));
+  }
 
   return {
     read() {
       let x = stick.x;
       let y = stick.y;
       for (const code of held) {
-        x += KEYS[code][0];
-        y += KEYS[code][1];
+        if (code in KEYS) {
+          x += KEYS[code][0];
+          y += KEYS[code][1];
+        }
       }
-      return { x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) };
+      const keyRun = held.has("ShiftLeft") || held.has("ShiftRight");
+      const stickRun = Math.hypot(stick.x, stick.y) >= JOYSTICK_RUN_THRESHOLD;
+      const jump = jumpQueued;
+      jumpQueued = false;
+      return {
+        x: Math.max(-1, Math.min(1, x)),
+        y: Math.max(-1, Math.min(1, y)),
+        run: keyRun || stickRun,
+        jump,
+      };
     },
   };
 }
@@ -69,6 +98,7 @@ function mountJoystick(stick: { x: number; y: number }) {
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
     stick.x = dx / JOYSTICK_RADIUS;
     stick.y = -dy / JOYSTICK_RADIUS;
+    base.classList.toggle("running", Math.hypot(stick.x, stick.y) >= JOYSTICK_RUN_THRESHOLD);
   };
   const release = (e: PointerEvent) => {
     if (e.pointerId !== pointerId) return;
@@ -76,6 +106,7 @@ function mountJoystick(stick: { x: number; y: number }) {
     stick.x = 0;
     stick.y = 0;
     knob.style.transform = "";
+    base.classList.remove("running");
   };
 
   base.addEventListener("pointerdown", (e) => {
@@ -93,4 +124,17 @@ function mountJoystick(stick: { x: number; y: number }) {
   });
   base.addEventListener("pointerup", release);
   base.addEventListener("pointercancel", release);
+}
+
+function mountJumpButton(onJump: () => void) {
+  const button = document.createElement("button");
+  button.className = "jump-button";
+  button.type = "button";
+  button.textContent = "Nhảy";
+  button.setAttribute("aria-label", "Nhảy");
+  button.addEventListener("pointerdown", (e) => {
+    onJump();
+    e.preventDefault();
+  });
+  document.body.appendChild(button);
 }

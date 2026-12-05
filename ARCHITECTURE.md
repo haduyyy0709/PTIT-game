@@ -42,8 +42,8 @@
         ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera, vòng lặp game
         ├── ground.ts   Mặt đất voxel (InstancedMesh)
         ├── avatar.ts   Nhân vật khối hộp, hoạt ảnh vung tay chân
-        ├── input.ts    Bàn phím (WASD/mũi tên) + joystick ảo cho cảm ứng
-        ├── movement.ts Di chuyển theo hướng camera, giới hạn trong mặt đất
+        ├── input.ts    Bàn phím (WASD/mũi tên, Shift, Space) + joystick và nút nhảy cho cảm ứng
+        ├── movement.ts Đi/chạy theo hướng camera, nhảy theo trọng lực, giới hạn trong mặt đất
         └── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)
 ```
 

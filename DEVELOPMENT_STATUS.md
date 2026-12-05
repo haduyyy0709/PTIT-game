@@ -43,13 +43,21 @@ Cập nhật lần cuối: 2026-12-05
   - Không đi ra ngoài mép mặt đất.
   - Không thêm thư viện mới.
 
-## Đang làm
-
-- **Bảng tên trên đầu nhân vật** (PR #4, **đang chờ review, chưa merge**):
+- **Bảng tên trên đầu nhân vật** ([PR #4](https://github.com/haduyyy0709/PTIT-game/pull/4), **đã merge**):
   - Nhãn tên luôn quay về phía camera, to dần khi camera ở xa để vẫn đọc được; vẽ bằng một sprite và một texture nhỏ nên nhẹ trên điện thoại.
   - Tạm hiện "Người chơi" vì chưa có đăng nhập.
   - Đã chuẩn bị định dạng "Tên - MSV" (mã SV chỉ sinh viên khác thấy) để dùng khi có đăng nhập.
   - Không thêm thư viện mới.
+
+- **Chạy và nhảy** ([PR #5](https://github.com/haduyyy0709/PTIT-game/pull/5), **đã merge**):
+  - Máy tính: giữ Shift để chạy, Space để nhảy. Cảm ứng: đẩy joystick sát mép để chạy, nút "Nhảy" góc dưới bên phải.
+  - Đi 3,5 m/s, chạy 7 m/s; nhảy cao khoảng 1 m theo trọng lực; tay chân vung nhanh hơn khi chạy; nhún nhẹ khi chạm đất; camera theo độ cao mượt.
+  - Sửa lỗi người dùng báo: giữ Shift (chạy) thì kéo chuột không xoay được camera (OrbitControls coi Shift + kéo là "pan", mà pan đang tắt). Giờ vừa chạy vừa xoay camera được.
+  - Chưa có va chạm (chưa có vật thể). Không thêm thư viện mới.
+
+## Đang làm
+
+- Chưa có. Đang chờ người dùng chọn bước tiếp theo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
