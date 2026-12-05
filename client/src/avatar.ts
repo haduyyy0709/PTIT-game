@@ -10,18 +10,21 @@ const PANTS = 0x3c4a64;
 const SHOE = 0x3b2f29;
 const FACE_DARK = 0x2b211c;
 
-/** How far the moving leg swings, in radians. The other leg stays straight so its foot stays down. */
-const WALK_LEG = 1.4;
-const RUN_LEG = 1.75;
-/** Arms swing this far forward and back, and also open out from the body. */
-const WALK_ARM = 1.55;
-const RUN_ARM = 1.95;
-const ARM_OUT = 0.9;
+/** Forward step, in radians. Short chibi legs read a modest angle as a clear step. */
+const WALK_LEG = 0.72;
+const RUN_LEG = 0.95;
+/** Arms swing both ways, opposite the same-side leg. */
+const WALK_ARM = 0.8;
+const RUN_ARM = 1.05;
+/** Trailing foot only takes this fraction of the forward step, so it stays planted. */
+const PLANT = 0.32;
 /** Speed (m/s) at or above which the run swing amplitude is used. */
 const RUN_SWING_FROM = 5;
-const JUMP_LEG = 1.5;
-const JUMP_ARM_LIFT = 1.35;
-const JUMP_ARM_OUT = 1.15;
+/** A small hop: one knee forward, the other foot still trailing, arms a little back. */
+const JUMP_LEG_FRONT = 0.42;
+const JUMP_LEG_BACK = -0.22;
+const JUMP_ARM = -0.55;
+const JUMP_ARM_OUT = 0.16;
 /** Full limb-swing cycles per metre travelled; short chibi legs step quickly. */
 const CYCLES_PER_METRE = 0.8;
 const LANDING_SQUASH = 0.14;
@@ -170,6 +173,7 @@ export function createAvatar(): Avatar {
 
   let phase = 0;
   let swing = 0;
+  let air = 0;
   let landTimer = 0;
 
   return {
@@ -184,31 +188,27 @@ export function createAvatar(): Avatar {
       // The ring stays on the ground under the feet. The body does not rise with it.
       shadowMat.opacity = airborne ? Math.max(0.2, 0.45 - height * 0.15) : 0.45;
 
-      if (airborne) {
-        swing = 0;
-        legL.rotation.x = JUMP_LEG;
-        legR.rotation.x = -JUMP_LEG;
-        armL.rotation.set(-JUMP_ARM_LIFT, 0, -JUMP_ARM_OUT);
-        armR.rotation.set(-JUMP_ARM_LIFT, 0, JUMP_ARM_OUT);
-      } else {
-        const running = speed >= RUN_SWING_FROM;
-        const legAmp = speed < 0.01 ? 0 : running ? RUN_LEG : WALK_LEG;
-        const armAmp = speed < 0.01 ? 0 : running ? RUN_ARM : WALK_ARM;
-        swing += ((speed < 0.01 ? 0 : 1) - swing) * Math.min(1, dt * 10);
-        phase += speed * dt * CYCLES_PER_METRE * Math.PI * 2;
-        const wave = Math.sin(phase);
-        // One leg sweeps a full step, back then forward, while the other stays straight on the ground.
-        const cycle = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const leftStep = cycle < Math.PI;
-        const t = leftStep ? cycle / Math.PI : (cycle - Math.PI) / Math.PI;
-        const step = -Math.sin(t * Math.PI * 2) * legAmp * swing;
-        legL.rotation.x = leftStep ? step : 0;
-        legR.rotation.x = leftStep ? 0 : step;
-        const arm = wave * armAmp * swing;
-        const out = Math.abs(wave) * ARM_OUT * swing;
-        armL.rotation.set(-arm, 0, -out);
-        armR.rotation.set(arm, 0, out);
-      }
+      const running = speed >= RUN_SWING_FROM;
+      const legAmp = speed < 0.01 ? 0 : running ? RUN_LEG : WALK_LEG;
+      const armAmp = speed < 0.01 ? 0 : running ? RUN_ARM : WALK_ARM;
+      const ease = Math.min(1, dt * 8);
+      swing += ((airborne || speed < 0.01 ? 0 : 1) - swing) * ease;
+      air += ((airborne ? 1 : 0) - air) * ease;
+      if (speed >= 0.01) phase += speed * dt * CYCLES_PER_METRE * Math.PI * 2;
+      const wave = Math.sin(phase);
+      // Opposite arm and leg. The trailing foot only tips back a little, so it stays on the ground.
+      const stride = (side: number, amp: number) => {
+        const s = side * wave;
+        return (Math.max(s, 0) + Math.min(s, 0) * PLANT) * amp * swing;
+      };
+      const walkLegL = stride(1, legAmp);
+      const walkLegR = stride(-1, legAmp);
+      const walkArmL = -wave * armAmp * swing;
+      const walkArmR = wave * armAmp * swing;
+      legL.rotation.x = walkLegL + (JUMP_LEG_FRONT - walkLegL) * air;
+      legR.rotation.x = walkLegR + (JUMP_LEG_BACK - walkLegR) * air;
+      armL.rotation.set(walkArmL + (JUMP_ARM - walkArmL) * air, 0, -JUMP_ARM_OUT * air);
+      armR.rotation.set(walkArmR + (JUMP_ARM - walkArmR) * air, 0, JUMP_ARM_OUT * air);
 
       body.position.y = 0;
 

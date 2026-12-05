@@ -149,7 +149,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 > Người dùng đã duyệt bước này (avatar đi lại). **Mô tả ban đầu, có thể chỉnh sửa.**
 
-- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao **1,7 m (đã chốt: cùng tỉ lệ người thật cạnh công trình đúng kích thước)**: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn gắn vào thân. Cả người quay mượt theo hướng đang đi, gồm thẳng, ngang và chéo (W+A, W+D, S+A, S+D), rồi bước về hướng đó. Khi đi và chạy, tay vung rộng phía trước và sau, chân bước dài; chân trụ vẫn chạm đất. Khi nhảy, tay dạng ra và hai chân dạng rộng. Vòng dưới chân nằm trên mặt đất; thân không nhấc lên khỏi vòng khi không nhảy.
+- **Nhân vật:** một avatar **chibi low-poly** theo ảnh tham khảo (mục "Phong cách hình ảnh"), cao **1,7 m (đã chốt: cùng tỉ lệ người thật cạnh công trình đúng kích thước)**: đầu to vát cạnh gần bằng nửa chiều cao, tóc nâu sẫm có mái và tóc mai, mặt đơn giản (lông mày, mắt, miệng), áo xám xanh với áo khoác màu ô liu, tay chân ngắn gắn vào thân. Cả người quay mượt theo hướng đang đi, gồm thẳng, ngang và chéo (W+A, W+D, S+A, S+D), rồi bước về hướng đó. Khi đi và chạy, tay và chân đối nhau vung vừa phải, vào nhịp mượt; chân trụ vẫn chạm đất. Khi nhảy, gối và tay chỉ nhích nhẹ. Vòng dưới chân nằm trên mặt đất; thân không nhấc lên khỏi vòng khi không nhảy.
 - **Điều khiển:**
   - Máy tính: **WASD** hoặc **phím mũi tên** để đi; giữ **Shift** để chạy; **Space** để nhảy.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
@@ -158,7 +158,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ (khoảng cách camera khoảng 4–90 m, đủ để nhìn cả khu cổng chính). Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
   - Camera giữ nguyên chỗ người chơi đã đặt. WASD không xoay camera và không kéo camera về sau lưng. Nhân vật vẫn ở trong khung vì camera đi theo vị trí, không đổi góc. Góc chỉ đổi khi người chơi kéo.
 - **Chạy và nhảy** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
-  - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh hơn và rộng hơn lúc đi. Chân trụ vẫn chạm đất khi không nhảy.
+  - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh hơn và rộng hơn lúc đi, vẫn là bước ngắn của người chibi, không vung hết vòng. Chân trụ vẫn chạm đất khi không nhảy.
   - Nhảy theo trọng lực đơn giản, cao khoảng 1 m so với mặt sàn ngay dưới chân (sân, bậc hoặc mặt cầu); trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Vòng dưới chân ở lại trên mặt sàn, không bay theo người.
   - Camera đi theo độ cao khi nhảy một cách mượt (theo một nửa độ cao).
   - Các tốc độ, độ cao nhảy, trọng lực là hằng số trong `client/src/movement.ts`.
