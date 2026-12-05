@@ -24,6 +24,7 @@ Game thiên về giải trí; yêu cầu đồ họa và hệ thống ở mức 
 ## Bối cảnh
 
 - Tái hiện **bố cục thật** của campus PTIT Hà Đông (vị trí, kích thước, tỷ lệ tòa nhà, đường đi, sân, cổng).
+- Khu chơi được đầu tiên, đang là khối thô: cổng chính, Sân A2, tòa A1, tòa A2, Hội trường A2 và cầu kính giữa chúng. Các khu còn lại chưa dựng.
 - Chi tiết bề mặt được cách điệu theo phong cách low-poly. Cách hiểu "chính xác 100%" vẫn đang chờ người dùng xác nhận (xem `GAME_DESIGN.md`).
 
 ## Lối chơi

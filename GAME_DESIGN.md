@@ -22,8 +22,14 @@
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
-- **Thứ tự phát triển:** làm tư liệu và sơ đồ campus PTIT trước; **nhiều người chơi và chat để gần cuối giai đoạn phát triển, làm cùng nhau**. Trong lúc đó game chạy một người chơi.
+- **Thứ tự phát triển:** tư liệu campus làm trước; **nhiều người chơi và chat để gần cuối giai đoạn phát triển, làm cùng nhau**. Trong lúc đó game chạy một người chơi.
 - **Chiều cao nhân vật:** **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Tỷ lệ chibi (đầu to, tay chân ngắn) chỉ là hình dáng, không thu nhỏ cả người.
+- **Khu chơi được đầu tiên (đã chốt cho khối thô):** cổng chính, Sân A2, tòa A1, tòa A2, Hội trường A2 và cầu kính nối A1 với mặt nam hội trường. Các tòa khác chưa dựng.
+- **Đi trong khu này:** sân, lối đi, bậc thang ngoài trời và cầu kính đi được. Công trình là khối đặc, không đi xuyên tường. Hai đầu cầu có sảnh bậc để bước từ sân lên mặt cầu. Chưa vào được phòng bên trong.
+- **Cao độ cầu kính:** A2 có tầng trệt và 10 tầng phía trên. A1 bắt đầu từ tầng 1. Cầu đi ngang từ tầng 2 của A2/Hội trường A2 sang tầng 3 của A1. Ở mỗi đầu, mặt cầu cao hơn sàn tòa nhà 0,5 m (hai bậc 0,25 m). Nhịp phía A1 bám Hội trường A2, không bám tháp A2.
+- **Hội trường A2:** 3 tầng kể cả tầng trệt. Tầng trệt là hầm xe. Hai tầng trên có lối nối sang tháp A2; trên khối thô mới là dấu hiệu nhìn thấy, chưa đi được.
+- **Tạm, chưa chốt:** P Coffee là ki-ốt riêng, đang đặt phía tây Hội trường A2. Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu. Cả hai có nhãn "(tạm)".
+- **Cổng chính:** kích thước là **ước lượng** (chưa có số đo). Chưa gắn chữ hay logo PTIT vì quyền sử dụng chưa chốt.
 
 ## Phong cách hình ảnh
 
@@ -39,7 +45,7 @@
 - **Tỷ lệ:** như ảnh: đầu khoảng một nửa tổng chiều cao, thân khối chắc, tay chân ngắn, mặt to và đơn giản.
 - **Màu sắc:** tự nhiên, gần thực tế; **không** neon, **không** pastel. Bảng màu trong game được chỉnh **sáng và đậm hơn** so với bản đầu (cỏ, lối đi, đất, da, áo, tóc), kèm trời sáng hơn, đèn trời mạnh hơn, nắng hơi ấm và sương mờ bắt đầu xa hơn để cảnh không bị tối.
 - **Ánh sáng và đường viền:** như ảnh: ánh sáng mềm, khối low-poly vát cạnh, **không** viền đen đậm.
-- **Công trình, cảnh vật:** cùng phong cách low-poly (khối đơn giản, vát cạnh, màu tự nhiên). Quy tắc "1 khối voxel = 0,25 m" trước đây **không còn dùng**.
+- **Công trình, cảnh vật:** cùng phong cách low-poly (khối đơn giản, vát cạnh, màu tự nhiên), kích thước theo mét thật của campus, không theo lưới voxel. Quy tắc "1 khối voxel = 0,25 m" trước đây **không còn dùng**. Ánh sáng khối thô giữ cùng đèn với nhân vật chibi.
 - **Chiều cao so với công trình (đã chốt 2026-12-05):** nhân vật cao **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình campus đúng kích thước thật.
 
 ## Cấp quyền người chơi
@@ -148,21 +154,19 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   - Điện thoại/máy cảm ứng: **joystick ảo** ở góc dưới bên trái; đẩy joystick gần sát mép (từ 85% bán kính) thì **chạy** (joystick đổi màu vàng). Nút **"Nhảy"** ở góc dưới bên phải. Hai điều khiển này chỉ hiện trên thiết bị cảm ứng.
   - Hướng đi tính theo hướng camera ("lên" là đi ra xa camera).
 - **Camera góc thứ ba:** đi theo sau nhân vật.
-  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ. Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
+  - Kéo chuột / kéo một ngón ở vùng màn hình ngoài joystick để xoay camera; lăn chuột / chụm hai ngón để phóng to, thu nhỏ (khoảng cách camera khoảng 4–90 m, đủ để nhìn cả khu cổng chính). Vừa giữ Shift chạy vừa kéo chuột vẫn xoay được camera; trên cảm ứng, một ngón giữ joystick, ngón kia kéo để xoay.
   - Khi đi tới, camera tự xoay dần về phía sau lưng nhân vật (tạm dừng 1,5 giây sau khi người chơi tự xoay camera).
 - **Chạy và nhảy** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Tốc độ đi 3,5 m/s, chạy 7 m/s; khi chạy tay chân vung nhanh và rộng hơn.
-  - Nhảy theo trọng lực đơn giản trên mặt đất phẳng, cao khoảng 1 m; trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Bóng dưới chân nằm yên trên mặt đất và nhỏ lại khi nhảy cao.
+  - Nhảy theo trọng lực đơn giản, cao khoảng 1 m so với mặt sàn ngay dưới chân (sân, bậc hoặc mặt cầu); trên không vẫn điều khiển hướng được; chạm đất có hiệu ứng nhún nhẹ. Bóng dưới chân nằm trên mặt sàn đó và nhỏ lại khi nhảy cao.
   - Camera đi theo độ cao khi nhảy một cách mượt (theo một nửa độ cao).
   - Các tốc độ, độ cao nhảy, trọng lực là hằng số trong `client/src/movement.ts`.
-- **Giới hạn:** nhân vật không đi ra ngoài mép mặt đất.
+- **Giới hạn và va chạm:** nhân vật không ra ngoài biên khu cổng chính. Không đi xuyên tường, cột, ô tô hay thân cầu. Bậc cao tối đa 0,3 m thì bước lên (bậc lên cầu cao 0,25 m); chỗ thấp hơn thì rơi. Nếu hướng đi bị chặn, nhân vật trượt dọc theo tường.
 - **Bảng tên trên đầu** (người dùng đã duyệt; mô tả ban đầu, có thể chỉnh sửa):
   - Nhãn chữ trắng trên nền tối bo tròn, lơ lửng trên đầu nhân vật, luôn quay về phía camera.
   - Ở gần giữ kích thước cố định theo thế giới; khi camera ở xa thì nhãn to dần (tối đa khoảng 2,2 lần) để vẫn đọc được.
   - Chưa có đăng nhập nên tạm hiện tên **"Người chơi"** (một hằng số trong code).
   - Định dạng sau này: **"Tên - MSV"** (ví dụ "Hà Duy - B21DCCN123"); mã SV chỉ hiện khi người xem cũng là sinh viên, người khác chỉ thấy tên. Hàm định dạng đã sẵn sàng nhưng chưa dùng vai trò vì chưa có đăng nhập.
-- Chưa có: va chạm với vật thể (chưa có vật thể).
-
 ## Đề xuất (chưa duyệt)
 
 - **Chat:** chat văn bản công khai, bong bóng chat trên đầu, chống spam (giới hạn tần suất), báo cáo/chặn người chơi.
@@ -195,15 +199,16 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 ## Câu hỏi mở
 
-1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
-2. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
-3. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu low-poly?
-4. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
-5. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
-6. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
-7. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
-8. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
-9. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
-10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
-11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
-12. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
+1. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu low-poly?
+2. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
+3. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
+4. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
+5. **Tùy biến avatar:** vài mẫu có sẵn hay tùy chỉnh chi tiết? Có đồng phục PTIT không?
+6. **Ngôn ngữ giao diện:** chỉ tiếng Việt hay thêm tiếng Anh?
+7. **Kiếm tiền:** ngoài nạp tiền vào ví (mục "Dự định tương lai"), còn hình thức kiếm tiền nào khác không?
+8. **Thiết bị yếu nhất** cần hỗ trợ là gì?
+9. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
+10. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
+11. **Phần campus còn lại** (thư viện, căng tin, các tòa khác) dựng theo thứ tự nào? Vào phòng bên trong các tòa có làm không, và tòa nào trước?
+12. **P Coffee và hành lang bắc A1:** đặt phía nào, dài bao nhiêu? (Khối thô đang để P Coffee phía tây hội trường và hành lang khoảng 17 m về phía đông, cả hai đều tạm.)
+13. **Kích thước cổng chính** đo được là bao nhiêu? (Khối thô đang ước lượng lỗ rộng 12 m.)

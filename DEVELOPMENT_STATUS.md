@@ -66,20 +66,31 @@ Cập nhật lần cuối: 2026-12-05
   - Người dùng đã duyệt màu sáng hơn: tăng độ sáng và độ đậm của bảng màu nhân vật và mặt đất, tăng đèn trời, nắng hơi ấm hơn, sương mờ ít làm tối cảnh hơn; vẫn giữ màu tự nhiên (không neon, không pastel).
   - Người dùng đã chốt và đã duyệt (2026-12-05): chiều cao nhân vật giữ **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Đã ghi vào `GAME_DESIGN.md` (mục Đã chốt và Phong cách hình ảnh) và gỡ câu hỏi mở về tỷ lệ nhân vật.
 
+- **Khối thô khu cổng chính** (PR này):
+  - Phạm vi chỉ: cổng chính, Sân A2, tòa A1, tòa A2, Hội trường A2 và cầu kính nối A1 với hội trường. Nhân vật 1,7 m đi được trên sân, lối đi, bậc thang và mặt cầu. Không có multiplayer, chat, đăng nhập, hay tòa khác.
+  - Kích thước theo mét thật, low-poly, màu tự nhiên, cùng đèn với client chibi (PR #8). Không dùng voxel. Không thêm thư viện.
+  - Dấu chân lấy khung chữ nhật từ OpenStreetMap sau khi xoay trục dài A1 theo +X (khoảng 43° so với hướng đông). +X là đông trên sơ đồ, +Z là nam về phía cổng, +Y hướng lên. Dữ liệu bản đồ: © OpenStreetMap contributors, ODbL 1.0. Không chép ảnh hay tài sản của trường.
+  - A1 khoảng 66×18 m, 5 tầng bắt đầu từ tầng 1, mái khoảng 18,9 m. Tháp A2 khoảng 28×30 m: tầng trệt cao khoảng 4,5 m cộng 10 tầng khoảng 3,6 m, tường đến khoảng 40,5 m. Hội trường khoảng 45,5×35 m (chữ nhật ước lượng; đa giác OSM gộp với tháp), 3 tầng kể cả G; G là hầm xe, có cửa hầm mặt bắc. Hai tầng trên có dấu lối nối sang tháp A2, chỉ là hình, chưa đi được.
+  - Cầu kính đi ngang: tầng 2 của A2/hội trường trùng tầng 3 của A1 (sàn khoảng 8,1 m). Mặt cầu cao hơn sàn 0,5 m (hai bậc 0,25 m mỗi đầu), ở cao 8,6 m. Nhịp phía A1 bám mặt nam Hội trường A2, không bám tháp A2; khoảng trống khoảng 14,5 m. Hai sảnh bậc (30 bậc, mỗi bậc cao 0,27 m) đưa nhân vật từ sân lên sàn rồi ra cầu.
+  - Sân A2 khoảng 42×39 m, có vạch đỗ và vài ô tô chặn đường. Nhân vật xuất hiện ngay trong cổng, nhìn vào campus.
+  - **Ước lượng:** kích thước cổng chưa có số đo. Khối thô dùng lỗ rộng 12 m, trụ 1,7×5,4 m, dầm cao 4,15 m. Chưa gắn chữ hay logo PTIT (quyền dùng chưa chốt); tháp A2 chỉ có một hình tròn tối, không phải logo.
+  - **Tạm, chưa chốt:** P Coffee là ki-ốt riêng, đang đặt phía tây Hội trường A2 (cách tường 1,4 m) và ghi nhãn "(tạm)". Hành lang bắc A1 chạy về phía đông khoảng 17 m từ cầu và cũng ghi nhãn "(tạm)". Phía đặt và chiều dài hai hạng mục này có thể đổi.
+  - Sương mù bắt đầu từ 150 m (trước là 60 m trên sân 48 m) và camera kéo xa tới 90 m để cả khu khoảng 150 m vẫn đọc được. Va chạm: không xuyên tường; bậc cao tối đa 0,3 m thì bước lên.
+
 ## Đang làm
 
-- Tư liệu campus và sơ đồ mặt bằng đang được nghiên cứu ngoài repo. Chưa dựng khối thô (blockout) trong game.
+- Không có việc đang dở. Khối thô khu cổng chính nằm trong PR này.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
 Người dùng đã chốt (2026-12-05):
-- **Bước tiếp theo:** tư liệu campus PTIT Hà Đông và sơ đồ mặt bằng. Phần nghiên cứu tạm làm **ngoài repo**; khi có kết quả được duyệt mới đưa vào repo.
+- Tư liệu campus PTIT Hà Đông làm trước, nghiên cứu tạm **ngoài repo**. Bản nháp đó đã đủ để dựng khối thô khu cổng chính trong PR này. Phần campus còn lại vẫn ở ngoài repo cho đến khi được duyệt.
 - **Nhiều người chơi (multiplayer) và chat để gần cuối giai đoạn phát triển**, làm cùng nhau (chat cần server).
 
-Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2–4 và thứ tự giữa chúng chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2 của khu cổng chính xong trong PR này. Bước 3–4 và các tòa còn lại chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
 
-1. **Tư liệu campus PTIT và sơ đồ mặt bằng** (đã chọn là bước tiếp theo; nghiên cứu ngoài repo).
-2. Dựng khối thô (blockout) campus trong game theo sơ đồ đã duyệt.
+1. **Tư liệu campus PTIT và sơ đồ mặt bằng** — bản nháp ngoài repo đã đủ để dựng khu cổng chính. Phần campus còn lại chưa đưa vào game.
+2. **Khối thô khu cổng chính** — xong trong PR này (cổng, Sân A2, A1, A2, hội trường, cầu kính). Các tòa khác chờ duyệt riêng, không gộp vào bước này.
 3. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
 5. **Gần cuối (đã chốt):** server Colyseus + nhiều người chơi thấy nhau di chuyển; chat công khai + lọc từ cấm thay bằng `*` trên server.
@@ -90,4 +101,4 @@ Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt;
 - Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
-- Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).
+- Tư liệu campus cho phần còn lại, ngoài khu cổng chính đã dựng: danh sách tòa, ảnh, số đo. Kích thước cổng trong khối thô là ước lượng. Vị trí P Coffee và chiều hành lang bắc A1 là tạm.
