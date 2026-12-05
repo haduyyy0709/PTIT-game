@@ -1,19 +1,13 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { createAvatar } from "./avatar";
-import { createGround } from "./ground";
+import { SPAWN, WALK_BOUNDS, createCampus, sampleCampus } from "./campus";
 import { createInput } from "./input";
 import { stepMovement, stepVertical, type VerticalState } from "./movement";
 import { PLACEHOLDER_NAME, createNameTag, formatName } from "./nameTag";
-
-const GROUND_SIZE = 48;
-/** Keeps the avatar's body fully on the ground blocks. */
-const WALK_LIMIT = GROUND_SIZE / 2 - 0.5;
 const CAMERA_TARGET_HEIGHT = 1.3;
-/** Seconds after a manual camera drag before the camera swings back behind the avatar. */
-const AUTO_FOLLOW_DELAY = 1.5;
-const AUTO_FOLLOW_RATE = 2.5;
-const TURN_RATE = 12;
+/** How fast the avatar turns toward the movement direction, radians per second. */
+const TURN_RATE = 10;
 const NAME_TAG_HEIGHT = 1.88;
 /** Fraction of the jump height the camera follows, and how fast it catches up (per second). */
 const CAMERA_JUMP_FOLLOW = 0.5;
@@ -28,32 +22,35 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
-scene.fog = new THREE.Fog(SKY, 60, 140);
+// Same sky and lights as the chibi client. Fog starts further out so the
+// campus blockout (about 150 m across) stays readable.
+scene.fog = new THREE.Fog(SKY, 150, 380);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a5a, 2.2));
 const sun = new THREE.DirectionalLight(0xffe8c4, 1.9);
 sun.position.set(20, 30, 12);
 scene.add(sun);
 
-scene.add(createGround(GROUND_SIZE));
+scene.add(createCampus());
 
 const avatar = createAvatar();
-avatar.root.rotation.y = Math.PI;
+avatar.root.position.set(SPAWN.x, 0, SPAWN.z);
+avatar.root.rotation.y = SPAWN.facing;
 scene.add(avatar.root);
 
 const nameTag = createNameTag(formatName({ displayName: PLACEHOLDER_NAME }, false));
 nameTag.sprite.position.y = NAME_TAG_HEIGHT;
 avatar.lift.add(nameTag.sprite);
 
-const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
-camera.position.set(0, CAMERA_TARGET_HEIGHT + 3.2, 7);
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
+camera.position.set(SPAWN.x, CAMERA_TARGET_HEIGHT + 4.2, SPAWN.z + 9);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, CAMERA_TARGET_HEIGHT, 0);
+controls.target.set(SPAWN.x, CAMERA_TARGET_HEIGHT, SPAWN.z);
 controls.enableDamping = true;
 controls.enablePan = false;
 controls.minDistance = 4;
-controls.maxDistance = 16;
+controls.maxDistance = 90;
 controls.minPolarAngle = Math.PI * 0.15;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.update();
@@ -71,21 +68,10 @@ renderer.domElement.addEventListener(
   { capture: true },
 );
 
-let dragging = false;
-let sinceDrag = Infinity;
-controls.addEventListener("start", () => (dragging = true));
-controls.addEventListener("end", () => {
-  dragging = false;
-  sinceDrag = 0;
-});
-
 const input = createInput(isTouch);
 
 let vertical: VerticalState = { height: 0, velocity: 0, grounded: true };
 let cameraLift = 0;
-
-const offset = new THREE.Vector3();
-const yAxis = new THREE.Vector3(0, 1, 0);
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -98,39 +84,49 @@ const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (dt <= 0) return;
-  sinceDrag += dt;
 
   const move = input.read();
   const pos = avatar.root.position;
-  const result = stepMovement({ x: pos.x, z: pos.z }, move, controls.getAzimuthalAngle(), dt, WALK_LIMIT);
-  const dx = result.position.x - pos.x;
-  const dz = result.position.z - pos.z;
-  pos.x = result.position.x;
-  pos.z = result.position.z;
+  const result = stepMovement({ x: pos.x, z: pos.z }, move, controls.getAzimuthalAngle(), dt, WALK_BOUNDS);
+  let nx = result.position.x;
+  let nz = result.position.z;
+  let probe = sampleCampus(nx, nz, vertical.height);
+  if (probe.blocked) {
+    const alongX = sampleCampus(nx, pos.z, vertical.height);
+    const alongZ = sampleCampus(pos.x, nz, vertical.height);
+    if (!alongX.blocked) nz = pos.z;
+    else if (!alongZ.blocked) nx = pos.x;
+    else {
+      nx = pos.x;
+      nz = pos.z;
+    }
+    probe = sampleCampus(nx, nz, vertical.height);
+  }
+  const dx = nx - pos.x;
+  const dz = nz - pos.z;
+  pos.x = nx;
+  pos.z = nz;
 
   if (result.heading !== null) {
     avatar.root.rotation.y = turnToward(avatar.root.rotation.y, result.heading, TURN_RATE * dt);
   }
 
-  const v = stepVertical(vertical, move.jump, dt);
+  const v = stepVertical(vertical, move.jump, dt, probe.floor);
   vertical = v.state;
   if (v.landed) avatar.land();
-  avatar.animate({ speed: Math.hypot(dx, dz) / dt, height: vertical.height, airborne: !vertical.grounded }, dt);
+  const above = Math.max(0, vertical.height - probe.floor);
+  pos.y = probe.floor;
+  avatar.animate({ speed: Math.hypot(dx, dz) / dt, height: above, airborne: !vertical.grounded }, dt);
 
-  const lift = (vertical.height * CAMERA_JUMP_FOLLOW - cameraLift) * Math.min(1, CAMERA_JUMP_SMOOTHING * dt);
+  // Follow the avatar's position. The orbit angle stays put until the player drags;
+  // walking, strafing and diagonals do not rotate the camera.
+  const desiredLift = probe.floor + above * (vertical.grounded ? 1 : CAMERA_JUMP_FOLLOW);
+  const lift = (desiredLift - cameraLift) * Math.min(1, CAMERA_JUMP_SMOOTHING * dt);
   cameraLift += lift;
   camera.position.x += dx;
   camera.position.y += lift;
   camera.position.z += dz;
   controls.target.set(pos.x, CAMERA_TARGET_HEIGHT + cameraLift, pos.z);
-
-  // Swing the camera behind the avatar while walking forward, unless the player recently dragged it.
-  if (move.y > 0.1 && !dragging && sinceDrag > AUTO_FOLLOW_DELAY) {
-    const behind = avatar.root.rotation.y + Math.PI;
-    const delta = wrapAngle(behind - controls.getAzimuthalAngle()) * Math.min(1, AUTO_FOLLOW_RATE * dt);
-    offset.subVectors(camera.position, controls.target).applyAxisAngle(yAxis, delta);
-    camera.position.copy(controls.target).add(offset);
-  }
 
   controls.update();
   nameTag.update(camera);

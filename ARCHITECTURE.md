@@ -11,7 +11,7 @@
 | Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến; người dùng chốt làm **gần cuối giai đoạn phát triển** |
 | Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
 | Asset 3D | **Blender** (mô hình low-poly, nhân vật chibi) → glTF (.glb) | Dự kiến; thay cho MagicaVoxel / Blockbench (phong cách mới) |
-| Dữ liệu bản đồ | Footprint OpenStreetMap + ảnh thực tế | Dự kiến |
+| Dữ liệu bản đồ | Khung footprint OpenStreetMap, ghi thành hình chữ nhật trong `client/src/campus.ts` | Đã dùng cho khối thô khu cổng chính. Ảnh thực tế chưa dùng. © OpenStreetMap contributors, ODbL 1.0 |
 | Hosting | Client trên Cloudflare Pages; game server ở Việt Nam hoặc Singapore | Dự kiến, chưa chọn nhà cung cấp |
 
 ### Lý do chọn (tóm tắt từ kế hoạch)
@@ -40,10 +40,11 @@
     ├── tsconfig.json
     └── src/
         ├── main.ts     Khởi tạo renderer, cảnh, ánh sáng, camera, vòng lặp game
-        ├── ground.ts   Mặt đất low-poly (một mesh, flat shading, màu theo đỉnh)
+        ├── campus.ts   Khối thô khu cổng chính (cổng, Sân A2, A1, A2, hội trường, cầu kính) và va chạm
+        ├── ground.ts   Mặt cỏ low-poly (một mesh); lối đi, sân và đường để phẳng
         ├── avatar.ts   Nhân vật chibi low-poly (RoundedBoxGeometry), hoạt ảnh đi/chạy/nhảy
         ├── input.ts    Bàn phím (WASD/mũi tên, Shift, Space) + joystick và nút nhảy cho cảm ứng
-        ├── movement.ts Đi/chạy theo hướng camera, nhảy theo trọng lực, giới hạn trong mặt đất
+        ├── movement.ts Đi/chạy theo hướng camera, nhảy theo mặt sàn, bước bậc tới 0,3 m
         └── nameTag.ts  Bảng tên trên đầu (sprite + canvas texture)
 ```
 

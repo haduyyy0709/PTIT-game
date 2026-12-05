@@ -2,7 +2,7 @@
 
 Game campus 3D low-poly phong cách chibi, nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
 
-Hiện tại: một mặt đất low-poly và **một nhân vật chibi low-poly đi, chạy, nhảy được** (bàn phím hoặc joystick cảm ứng) có bảng tên trên đầu, camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
+Hiện tại: khối thô khu cổng chính (cổng, Sân A2, tòa A1, tòa A2, Hội trường A2, cầu kính) và **một nhân vật chibi low-poly đi, chạy, nhảy được** trong khu đó (bàn phím hoặc joystick cảm ứng), có bảng tên trên đầu, camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
 
 Tài liệu dự án: `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`. AI agent phải đọc `AGENTS.md` trước khi làm việc.
 
@@ -44,9 +44,10 @@ Muốn thử trên điện thoại: điện thoại và máy tính dùng chung m
 client/            Giao diện game (Three.js + TypeScript + Vite)
   index.html
   src/main.ts      Khởi tạo cảnh, ánh sáng, camera, vòng lặp game
-  src/ground.ts    Mặt đất low-poly
+  src/campus.ts    Khối thô khu cổng chính và va chạm
+  src/ground.ts    Mặt cỏ low-poly; lối đi và sân để phẳng
   src/avatar.ts    Nhân vật chibi low-poly và hoạt ảnh
   src/input.ts     Bàn phím, joystick và nút nhảy cảm ứng
-  src/movement.ts  Đi, chạy, nhảy (tốc độ, trọng lực), giới hạn trong mặt đất
+  src/movement.ts  Đi, chạy, nhảy theo mặt sàn, bước bậc tới 0,3 m
   src/nameTag.ts   Bảng tên trên đầu nhân vật
 ```

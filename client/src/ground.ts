@@ -1,57 +1,78 @@
 import * as THREE from "three";
 
-// Natural grass, path and soil colours, kept brighter than the first pass (not neon, not pastel).
+// Natural grass and soil, same palette as the chibi ground (brighter, not neon, not pastel).
 const GRASS = [0x7fb34f, 0x89bd57, 0x76a948, 0x93c460].map((c) => new THREE.Color(c));
-const PATH = [0xd6c39b, 0xcdb990, 0xdccaa4].map((c) => new THREE.Color(c));
 const SOIL = 0x8a6544;
-/** Ground cells per metre side; 1 m facets read as low-poly from the follow camera. */
-const CELL = 1;
-/** Max random height of grass vertices, small enough that feet still look planted at y = 0. */
-const BUMP = 0.06;
-const PATH_HALF_WIDTH = 1.5;
+/** Target grass facet size. Low-poly, and coarse enough for a campus-sized mesh. */
+const CELL = 2;
+/** Max random height of grass vertices. Flat zones (paths, court, road) stay at 0. */
+const BUMP = 0.05;
+
+export interface GroundBounds {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
+
+export interface FlatRect {
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
 
 /**
- * Flat-shaded low-poly ground: one mesh (one draw call) whose grass vertices
- * are nudged up slightly so each triangle catches the light differently. A
- * beveled soil slab underneath gives the map a chunky edge.
+ * Low-poly grass over a rectangular zone: one flat-shaded mesh, plus a soil
+ * slab so the edge reads as a chunk of ground. `flat` rectangles (pavement,
+ * the court, the road) are left smooth so overlays don't fight the bumps.
  */
-export function createGround(size: number): THREE.Group {
+export function createGround(bounds: GroundBounds, flat: FlatRect[]): THREE.Group {
   const group = new THREE.Group();
-  const half = size / 2;
-  const n = Math.round(size / CELL);
+  const sizeX = bounds.maxX - bounds.minX;
+  const sizeZ = bounds.maxZ - bounds.minZ;
+  const nx = Math.max(1, Math.round(sizeX / CELL));
+  const nz = Math.max(1, Math.round(sizeZ / CELL));
+  const cellX = sizeX / nx;
+  const cellZ = sizeZ / nz;
+
+  const smooth = (x: number, z: number) =>
+    flat.some((r) => x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ);
 
   const heightAt = (x: number, z: number) => {
-    const onEdge = Math.abs(x) >= half - 0.001 || Math.abs(z) >= half - 0.001;
-    if (onEdge || isPath(x, z)) return 0;
+    const onEdge = x <= bounds.minX + 0.001 || x >= bounds.maxX - 0.001 || z <= bounds.minZ + 0.001 || z >= bounds.maxZ - 0.001;
+    if (onEdge || smooth(x, z)) return 0;
     return (hash(Math.round(x * 10), Math.round(z * 10)) % 1000) / 1000 * BUMP;
   };
 
   const positions: number[] = [];
   const colors: number[] = [];
   const tri = (ax: number, az: number, bx: number, bz: number, cx: number, cz: number, color: THREE.Color) => {
-    for (const [x, z] of [[ax, az], [bx, bz], [cx, cz]]) {
+    for (const [x, z] of [
+      [ax, az],
+      [bx, bz],
+      [cx, cz],
+    ] as const) {
       positions.push(x, heightAt(x, z), z);
       colors.push(color.r, color.g, color.b);
     }
   };
 
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      const x0 = -half + i * CELL;
-      const z0 = -half + j * CELL;
-      const x1 = x0 + CELL;
-      const z1 = z0 + CELL;
-      const cx = x0 + CELL / 2;
-      const cz = z0 + CELL / 2;
-      const palette = isPath(cx, cz) ? PATH : GRASS;
+  for (let i = 0; i < nx; i++) {
+    for (let j = 0; j < nz; j++) {
+      const x0 = bounds.minX + i * cellX;
+      const z0 = bounds.minZ + j * cellZ;
+      const x1 = x0 + cellX;
+      const z1 = z0 + cellZ;
       const h = hash(i, j);
-      // Alternate the diagonal so the facets don't line up into stripes.
+      const color = GRASS[h % GRASS.length];
+      const alt = GRASS[(h >>> 3) % GRASS.length];
       if (h & 1) {
-        tri(x0, z0, x0, z1, x1, z0, palette[h % palette.length]);
-        tri(x1, z0, x0, z1, x1, z1, palette[(h >>> 3) % palette.length]);
+        tri(x0, z0, x0, z1, x1, z0, color);
+        tri(x1, z0, x0, z1, x1, z1, alt);
       } else {
-        tri(x0, z0, x0, z1, x1, z1, palette[h % palette.length]);
-        tri(x0, z0, x1, z1, x1, z0, palette[(h >>> 3) % palette.length]);
+        tri(x0, z0, x0, z1, x1, z1, color);
+        tri(x0, z0, x1, z1, x1, z0, alt);
       }
     }
   }
@@ -60,22 +81,16 @@ export function createGround(size: number): THREE.Group {
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
-  const surface = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-  group.add(surface);
+  group.add(new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })));
 
   const slab = new THREE.Mesh(
-    new THREE.BoxGeometry(size, 1.2, size),
+    new THREE.BoxGeometry(sizeX + 3, 1.3, sizeZ + 3),
     new THREE.MeshLambertMaterial({ color: SOIL, flatShading: true }),
   );
-  // Kept just below y = 0 so its top doesn't z-fight with the flat path triangles.
-  slab.position.y = -0.61;
+  slab.position.set((bounds.minX + bounds.maxX) / 2, -0.68, (bounds.minZ + bounds.maxZ) / 2);
   group.add(slab);
 
   return group;
-}
-
-function isPath(x: number, z: number) {
-  return Math.abs(x) < PATH_HALF_WIDTH || Math.abs(z) < PATH_HALF_WIDTH;
 }
 
 function hash(x: number, z: number): number {

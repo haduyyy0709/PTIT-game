@@ -10,10 +10,21 @@ const PANTS = 0x3c4a64;
 const SHOE = 0x3b2f29;
 const FACE_DARK = 0x2b211c;
 
-const WALK_SWING = 0.6;
-const RUN_SWING = 0.95;
+/** Forward step, in radians. Short chibi legs read a modest angle as a clear step. */
+const WALK_LEG = 0.72;
+const RUN_LEG = 0.95;
+/** Arms swing both ways, opposite the same-side leg. */
+const WALK_ARM = 0.8;
+const RUN_ARM = 1.05;
+/** Trailing foot only takes this fraction of the forward step, so it stays planted. */
+const PLANT = 0.32;
 /** Speed (m/s) at or above which the run swing amplitude is used. */
 const RUN_SWING_FROM = 5;
+/** A small hop: one knee forward, the other foot still trailing, arms a little back. */
+const JUMP_LEG_FRONT = 0.42;
+const JUMP_LEG_BACK = -0.22;
+const JUMP_ARM = -0.55;
+const JUMP_ARM_OUT = 0.16;
 /** Full limb-swing cycles per metre travelled; short chibi legs step quickly. */
 const CYCLES_PER_METRE = 0.8;
 const LANDING_SQUASH = 0.14;
@@ -148,14 +159,21 @@ export function createAvatar(): Avatar {
   const legL = limb(-0.14, 0.4, 0.2, 0.3, 0.22, PANTS, { color: SHOE, h: 0.11, dz: 0.06 });
   const legR = limb(0.14, 0.4, 0.2, 0.3, 0.22, PANTS, { color: SHOE, h: 0.11, dz: 0.06 });
 
-  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false });
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.48, 16), shadowMat);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: 0x1c2416,
+    transparent: true,
+    opacity: 0.45,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const shadow = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.52, 28), shadowMat);
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.02;
+  shadow.position.y = 0.025;
   root.add(shadow);
 
   let phase = 0;
   let swing = 0;
+  let air = 0;
   let landTimer = 0;
 
   return {
@@ -167,30 +185,32 @@ export function createAvatar(): Avatar {
     animate({ speed, height, airborne }, dt) {
       lift.position.y = height;
 
-      // The shadow stays on the ground and shrinks/fades as the avatar rises.
-      const k = 1 / (1 + height * 0.8);
-      shadow.scale.setScalar(k);
-      shadowMat.opacity = 0.22 * k;
+      // The ring stays on the ground under the feet. The body does not rise with it.
+      shadowMat.opacity = airborne ? Math.max(0.2, 0.45 - height * 0.15) : 0.45;
 
-      if (airborne) {
-        swing = 0;
-        legL.rotation.x = 0.4;
-        legR.rotation.x = -0.3;
-        armL.rotation.set(-0.5, 0, -0.6);
-        armR.rotation.set(0.4, 0, 0.6);
-      } else {
-        const amp = speed < 0.01 ? 0 : speed >= RUN_SWING_FROM ? RUN_SWING : WALK_SWING;
-        swing += (amp - swing) * Math.min(1, dt * 10);
-        phase += speed * dt * CYCLES_PER_METRE * Math.PI * 2;
-        const s = Math.sin(phase) * swing;
-        legL.rotation.x = s;
-        legR.rotation.x = -s;
-        armL.rotation.set(-s, 0, 0);
-        armR.rotation.set(s, 0, 0);
-      }
+      const running = speed >= RUN_SWING_FROM;
+      const legAmp = speed < 0.01 ? 0 : running ? RUN_LEG : WALK_LEG;
+      const armAmp = speed < 0.01 ? 0 : running ? RUN_ARM : WALK_ARM;
+      const ease = Math.min(1, dt * 8);
+      swing += ((airborne || speed < 0.01 ? 0 : 1) - swing) * ease;
+      air += ((airborne ? 1 : 0) - air) * ease;
+      if (speed >= 0.01) phase += speed * dt * CYCLES_PER_METRE * Math.PI * 2;
+      const wave = Math.sin(phase);
+      // Opposite arm and leg. The trailing foot only tips back a little, so it stays on the ground.
+      const stride = (side: number, amp: number) => {
+        const s = side * wave;
+        return (Math.max(s, 0) + Math.min(s, 0) * PLANT) * amp * swing;
+      };
+      const walkLegL = stride(1, legAmp);
+      const walkLegR = stride(-1, legAmp);
+      const walkArmL = -wave * armAmp * swing;
+      const walkArmR = wave * armAmp * swing;
+      legL.rotation.x = walkLegL + (JUMP_LEG_FRONT - walkLegL) * air;
+      legR.rotation.x = walkLegR + (JUMP_LEG_BACK - walkLegR) * air;
+      armL.rotation.set(walkArmL + (JUMP_ARM - walkArmL) * air, 0, -JUMP_ARM_OUT * air);
+      armR.rotation.set(walkArmR + (JUMP_ARM - walkArmR) * air, 0, JUMP_ARM_OUT * air);
 
-      // A small bob while moving keeps the short-legged gait lively.
-      body.position.y = swing > 0.01 && !airborne ? Math.abs(Math.sin(phase)) * 0.03 * (swing / RUN_SWING) : 0;
+      body.position.y = 0;
 
       if (landTimer > 0) {
         landTimer = Math.max(0, landTimer - dt);
