@@ -17,6 +17,7 @@
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
   - Tên hiển thị tách riêng với tên đăng nhập, tối đa 24 ký tự, không cần duy nhất (được trùng).
+  - Tên hiện trên đầu của sinh viên = **tên hiển thị + mã SV** (cách hiển thị chi tiết: xem câu hỏi mở).
   - *Thay đổi so với trước:* thêm đăng nhập Outlook (Microsoft); "email + mật khẩu" được thay bằng "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt).
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
@@ -80,10 +81,27 @@ Cửa sổ đăng nhập gồm:
 #### Tạo tài khoản bằng tên đăng nhập + mật khẩu
 
 1. Nhập **tên đăng nhập** (tối đa 24 ký tự, không được trùng) và **mật khẩu** (ít nhất 6 ký tự).
-2. Nhập **email** (bắt buộc; người dùng nêu ví dụ là Gmail). Email dùng để khôi phục mật khẩu ("Quên mật khẩu").
-3. Hệ thống gửi **mã xác minh** tới email đó; nhập mã để hoàn tất đăng ký.
+2. Nhập **email** (bắt buộc; **nhà cung cấp nào cũng được**). Email dùng để khôi phục mật khẩu ("Quên mật khẩu").
+3. Hệ thống **tự động** gửi **mã xác minh** tới email đó; nhập mã để hoàn tất đăng ký.
 4. Nếu email có đuôi `@stu.ptit.edu.vn`: mã được gửi về hộp thư Outlook của trường, và xác minh xong thì tài khoản là **sinh viên PTIT ngay**.
 5. Xác nhận đủ 16 tuổi.
+
+#### Quy tắc tên (tên đăng nhập và tên hiển thị)
+
+- Tối đa 24 ký tự.
+- Được dùng **chữ tiếng Việt có dấu** và **dấu cách**.
+- **Không** được để trống hoặc chỉ toàn dấu cách.
+- **Không** dùng ký tự đặc biệt.
+- **Lọc từ cấm**: tên chứa từ cấm thì không được chấp nhận hoặc bị thay `*` (cách xử lý cụ thể sẽ đề xuất khi làm).
+
+#### Xác nhận 16+
+
+- Chỉ là **ô tích** "Tôi đủ 16 tuổi", không hỏi ngày sinh.
+- Hiện khi đăng ký và khi bấm "Chơi với tư cách khách".
+
+#### Nhập thông tin sinh viên
+
+- Mọi sinh viên (là sinh viên ngay khi đăng ký, hoặc xác minh sau) nhập **mã SV, khoa, lớp** ở **lần đầu vào game** với vai trò sinh viên.
 
 ### Xác minh sinh viên (trong game)
 
@@ -93,7 +111,7 @@ Dành cho người chưa là sinh viên lúc đăng ký. Trong hồ sơ người
 2. Nhập email `@stu.ptit.edu.vn`.
 3. Nhận **mã xác minh** gửi về hộp thư trường.
 4. Nhập mã để xác nhận → vai trò thành **sinh viên PTIT**.
-5. Nhập **mã SV, khoa, lớp**.
+5. Ở lần vào game tiếp theo (lần đầu với vai trò sinh viên), nhập **mã SV, khoa, lớp**.
 
 Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
@@ -124,6 +142,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   - Nạp được bằng tiền thật.
   - **Không bao giờ rút ra** thành tiền thật.
 - Nhận **một lần khi đăng ký**: **người ngoài 10k**, **sinh viên PTIT 20k**.
+- Người ngoài sau đó xác minh sinh viên được **cộng thêm 10k** (tổng cộng 20k).
 - Sau này có thể thêm **thưởng đăng nhập hằng ngày**.
 - Dùng để mua đồng phục, trang phục, đồ ăn… trong game.
 - Câu hỏi mở (trả lời sau, khi làm tính năng này):
@@ -131,7 +150,6 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
   2. Tỷ giá quy đổi tiền thật sang tiền ảo là bao nhiêu?
   3. Khách có được nhận gì không?
   4. Thưởng đăng nhập hằng ngày: có làm không, thưởng bao nhiêu?
-  5. Vì ai cũng bắt đầu là người ngoài: người xác minh sinh viên sau khi đăng ký có được nhận thêm 10k (cho đủ 20k) không?
 
 ### Minigame
 
@@ -152,6 +170,5 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
 13. **Đăng nhập / đăng ký** (mô tả ban đầu ở mục "Luồng đăng nhập / đăng ký"):
-    - Tạo tài khoản bằng tên đăng nhập: chỉ chấp nhận Gmail, hay mọi nhà cung cấp email?
-    - Sinh viên trở thành sinh viên ngay lúc đăng ký (Outlook `@stu.ptit.edu.vn` hoặc email `@stu.ptit.edu.vn`) nhập mã SV, khoa, lớp lúc nào (ngay sau đăng ký hay sau trong hồ sơ)?
-    - Ký tự nào được phép trong tên đăng nhập và tên hiển thị? Có lọc từ cấm trong tên không?
+    - Giới hạn 24 ký tự chỉ áp dụng cho phần tên, còn mã SV được nối thêm phía sau?
+    - Mã SV có hiện cho mọi người chơi thấy không?

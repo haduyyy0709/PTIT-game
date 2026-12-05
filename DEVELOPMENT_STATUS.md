@@ -23,6 +23,9 @@ Cập nhật lần cuối: 2026-12-05
     - Đăng ký không hỏi tư cách sinh viên; ai cũng bắt đầu là người ngoài. Xác minh sinh viên bằng nút "Xác minh sinh viên" trong hồ sơ (dùng bất cứ lúc nào). Ngoại lệ: Outlook `@stu.ptit.edu.vn` là sinh viên ngay.
     - Tạo tài khoản bằng tên đăng nhập: bắt buộc email, xác minh bằng mã (email `@stu.ptit.edu.vn` → sinh viên ngay); tên đăng nhập ≤ 24 ký tự, mật khẩu ≥ 6 ký tự.
     - Tên hiển thị tách riêng, ≤ 24 ký tự, được trùng. Xác nhận 16+ khi đăng ký và khi chơi khách. Một email sinh viên một tài khoản. Có ô "Ghi nhớ đăng nhập".
+    - Email đăng ký: nhà cung cấp nào cũng được, mã gửi tự động. Xác nhận 16+ chỉ là ô tích.
+    - Quy tắc tên: có dấu tiếng Việt và dấu cách, không trống, không ký tự đặc biệt, lọc từ cấm.
+    - Sinh viên nhập mã SV/khoa/lớp ở lần đầu vào game; tên hiện = tên hiển thị + mã SV.
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
     - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.
@@ -31,7 +34,7 @@ Cập nhật lần cuối: 2026-12-05
       - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
       - Khách có thời gian chờ chat khoảng 45 giây.
     - Ghi chú "Dự định tương lai" (ngoài phạm vi hiện tại):
-      - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k).
+      - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k); xác minh sinh viên sau được +10k.
       - Minigame: người dùng sẽ mô tả khi bắt đầu làm.
       - Sinh viên có khu riêng và trang phục đặc biệt.
     - Tên hiển thị được trùng.
@@ -50,7 +53,7 @@ Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ v�
 ## Câu hỏi mở
 
 - Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
-- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: chỉ Gmail hay mọi email khi tạo tài khoản, lúc nào nhập mã SV/khoa/lớp với người là sinh viên ngay khi đăng ký, ví +10k khi xác minh sinh viên sau; mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, độ dài tên, cách xác nhận 16+, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: giới hạn 24 ký tự có tính cả mã SV không, mã SV có hiện cho mọi người không; mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
 - Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).
