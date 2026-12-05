@@ -25,7 +25,7 @@ Cập nhật lần cuối: 2026-12-05
     - Tên hiển thị tách riêng, ≤ 24 ký tự, được trùng. Xác nhận 16+ khi đăng ký và khi chơi khách. Một email sinh viên một tài khoản. Có ô "Ghi nhớ đăng nhập".
     - Email đăng ký: nhà cung cấp nào cũng được, mã gửi tự động. Xác nhận 16+ chỉ là ô tích.
     - Quy tắc tên: có dấu tiếng Việt và dấu cách, không trống, không ký tự đặc biệt, lọc từ cấm.
-    - Sinh viên nhập mã SV/khoa/lớp ở lần đầu vào game; tên hiện = tên hiển thị + mã SV.
+    - Sinh viên nhập mã SV/khoa/lớp ở lần đầu vào game; tên hiện = tên hiển thị + mã SV (vd. "Hà Duy - B21DCCN123"; 24 ký tự chỉ tính phần tên; mã SV chỉ sinh viên khác thấy).
     - Dữ liệu khách tạm thời, chuyển sang tài khoản khi đăng ký.
     - Chat lưu 1 ngày, cấu hình được (có thể giảm còn 2 giờ).
     - Admin/mod làm sau.
@@ -53,7 +53,7 @@ Thứ tự dưới đây chỉ là gợi ý; mỗi bước là một PR nhỏ v�
 ## Câu hỏi mở
 
 - Gameplay: xem phần "Câu hỏi mở" trong `GAME_DESIGN.md`.
-- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: giới hạn 24 ký tự có tính cả mã SV không, mã SV có hiện cho mọi người không; mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
+- Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
 - Tư liệu campus: sơ đồ, danh sách tòa nhà, ảnh, số đo (xem kế hoạch, mục 5.3).

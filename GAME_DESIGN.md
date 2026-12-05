@@ -17,7 +17,7 @@
   - Dữ liệu khách là tạm thời và được chuyển sang tài khoản khi đăng ký.
   - Tài khoản lưu tên hiển thị, ngoại hình avatar, thông tin sinh viên (mã SV, khoa, lớp). Tạm thời không lưu vị trí cuối, điểm minigame, bạn bè (chi tiết trong `DATABASE.md`).
   - Tên hiển thị tách riêng với tên đăng nhập, tối đa 24 ký tự, không cần duy nhất (được trùng).
-  - Tên hiện trên đầu của sinh viên = **tên hiển thị + mã SV** (cách hiển thị chi tiết: xem câu hỏi mở).
+  - Tên hiện trên đầu của sinh viên = **tên hiển thị + mã SV**: giới hạn 24 ký tự chỉ tính phần tên, mã SV nối thêm phía sau (ví dụ "Hà Duy - B21DCCN123"); **mã SV chỉ sinh viên khác nhìn thấy**, khách và người ngoài chỉ thấy tên.
   - *Thay đổi so với trước:* thêm đăng nhập Outlook (Microsoft); "email + mật khẩu" được thay bằng "tên đăng nhập + mật khẩu" (có còn cần email cá nhân không: chưa chốt).
 - **Ba cấp quyền: khách < người ngoài < sinh viên PTIT** (xem bảng quyền bên dưới).
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
@@ -169,6 +169,3 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 12. Các mục trong phần **Đề xuất** ở trên (điều khiển, camera, chat, emote) có được duyệt không?
-13. **Đăng nhập / đăng ký** (mô tả ban đầu ở mục "Luồng đăng nhập / đăng ký"):
-    - Giới hạn 24 ký tự chỉ áp dụng cho phần tên, còn mã SV được nối thêm phía sau?
-    - Mã SV có hiện cho mọi người chơi thấy không?
