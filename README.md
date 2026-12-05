@@ -26,6 +26,8 @@ Muốn thử trên điện thoại: điện thoại và máy tính dùng chung m
 | | Máy tính | Điện thoại |
 |---|---|---|
 | Đi lại | `W` `A` `S` `D` hoặc phím mũi tên | Joystick ảo ở góc dưới bên trái |
+| Chạy | Giữ `Shift` khi đi | Đẩy joystick sát mép |
+| Nhảy | `Space` | Nút "Nhảy" ở góc dưới bên phải |
 | Xoay camera | Kéo chuột | Kéo một ngón (ngoài joystick) |
 | Phóng to/thu nhỏ | Lăn chuột | Chụm/mở hai ngón |
 
@@ -44,7 +46,7 @@ client/            Giao diện game (Three.js + TypeScript + Vite)
   src/main.ts      Khởi tạo cảnh, ánh sáng, camera, vòng lặp game
   src/ground.ts    Mặt đất voxel
   src/avatar.ts    Nhân vật khối hộp và hoạt ảnh đi
-  src/input.ts     Bàn phím và joystick cảm ứng
-  src/movement.ts  Di chuyển theo hướng camera, giới hạn trong mặt đất
+  src/input.ts     Bàn phím, joystick và nút nhảy cảm ứng
+  src/movement.ts  Đi, chạy, nhảy (tốc độ, trọng lực), giới hạn trong mặt đất
   src/nameTag.ts   Bảng tên trên đầu nhân vật
 ```
