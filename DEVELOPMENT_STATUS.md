@@ -84,13 +84,14 @@ Cập nhật lần cuối: 2026-12-05
   - **Sảnh tầng 1 A2 (chưa dựng):** ảnh để dành khi thiết kế bên trong. Đàn ở bên trái cửa chính vào. Không dựng nội thất trong PR này.
   - **Đế xám A2 (2026-12-06):** mái phẳng phủ cả cầu thang dài lên tầng 1. Hai cột tròn trên chiếu nghỉ. Cửa kính hai bên hiên. Tháp be, dải kính xanh, mái đỏ. Biển "A2" cánh trái. Ki-ốt trước mặt đã gỡ. Không đổi cách đi hay camera.
   - **Sàn tầng 1 (đã chốt, 2026-12-06):** sàn tầng 1 của Hội trường A2 và sàn sảnh A2 cùng cao 4,5 m, một tầng dưới sàn tầng 2 (8,1 m). Hai khối xám vẫn cùng cao. Cầu thang A2 dài, từ Sân A2 lên đúng cao độ đó, mái đế xám phủ hết bậc. Cầu thang hồng tách đôi của hội trường cũng lên đúng 4,5 m, không cao hơn sảnh A2. Không đổi cách đi hay camera.
+  - **Mái và khối theo ảnh vệ tinh (đã chốt, 2026-12-06):** A1 là dải dài mái phẳng trắng, sát đường. Tháp A2 mái hip đỏ phủ mặt bằng tháp, dừng trước đầu hồi chữ PTIT. Hội trường giữ tường xám cùng cao đế, thêm mái hip nâu đỏ thấp hơn tháp. A3 là khối dài trơn phía bắc tháp, mái hip đỏ; chưa có ảnh mặt đứng nên không có cửa sổ. Nhà ăn là khối thấp mái hip xám nhạt, phía tây bắc trong khoảng cây, không dính hội trường. Số mét là ước lượng. Sàn tầng 1 vẫn 4,5 m. Không đổi cách đi hay camera.
   - **P Coffee (đã chốt vị trí, 2026-12-05; mặt, 2026-12-06):** không còn là ki-ốt riêng phía tây. Nằm trong góc trái chân Hội trường A2. Hai mặt và kính góc; mặt nam hướng về A1.
   - **Sơ đồ lễ tốt nghiệp 2026:** dùng để đối chiếu vị trí. Cổng mở vào Sân A2. Sân nằm trước tháp A2. A1 ở phía tây hội trường. Hội trường dính tháp. Nhà xe sinh viên vẫn chưa dựng.
   - **Ảnh ngoại thất còn lại (2026-12-06), cùng PR, số đo là ước lượng:**
     - Cổng, phía phải: chữ đỏ trên dầm, mái nhà bảo vệ xanh, hàng rào trên bệ bê tông, cột đèn, cờ đơn giản. Không chép logo.
     - Mặt trước A1 khi đứng ở cổng: vườn, lối đi cong, cây thân trắng, biển xanh. Góc phải A1: lam ngang, chữ "A1" đỏ, dải xanh, bậc hồng, khối xám phụ. Cửa đông nhìn ra bãi bê tông, bậc ngắn. Chữ I / trái tim / PTIT ở sân trước đã gỡ.
     - Sân bóng đá có khung thành và nhãn "Sân bóng" phía tây A1 đã gỡ. Sân bóng đá và nhà xe chưa thuộc PR này.
-    - **Sơ đồ cơ sở Hà Nội, ảnh vệ tinh và sơ đồ Open Day 2026 (2026-12-06):** hai sơ đồ khớp nhau về hướng. Cổng chính phía nam. Sân A2 nằm trước tháp A2. A1 ở tây nam. Hội trường A2 dính sườn tây tháp A2. A3 sát mặt bắc tháp. Hội trường A1 là khối đơn giản phía tây, bắc A1 và tây Hội trường A2. Nhà ăn ở phía bắc A1, cùng dải bắc với A3, không nằm sau tháp. Sân bóng chuyền và sân bóng rổ ở phía tây, cạnh Hội trường A1. Lối hẹp và cửa cuốn từng dựng ở phía đông đế xám đã gỡ vì đặt A3 sai chỗ. B9, B14, B16 và KTX B5 không dựng. Sân bóng đá và nhà xe chưa thuộc PR này. Hai sơ đồ không có thước, nên mét của Hội trường A1, A3, nhà ăn và hai sân là ước lượng. Không dựng nội thất.
+    - **Sơ đồ cơ sở Hà Nội, ảnh vệ tinh và sơ đồ Open Day 2026 (2026-12-06):** hai sơ đồ khớp nhau về hướng. Cổng chính phía nam. Sân A2 nằm trước tháp A2. A1 ở tây nam. Hội trường A2 dính sườn tây tháp A2. A3 sát mặt bắc tháp. Hội trường A1 là khối đơn giản phía tây, bắc A1 và tây Hội trường A2. Nhà ăn ở phía tây bắc, trong khoảng cây, không dính hội trường và không nằm sau tháp. Sân bóng chuyền và sân bóng rổ ở phía tây, cạnh Hội trường A1. Lối hẹp và cửa cuốn từng dựng ở phía đông đế xám đã gỡ vì đặt A3 sai chỗ. B9, B14, B16 và KTX B5 không dựng. Sân bóng đá và nhà xe chưa thuộc PR này. Hai sơ đồ không có thước, nên mét của Hội trường A1, A3, nhà ăn và hai sân là ước lượng. Không dựng nội thất.
     - Cửa hội trường, P Coffee hai mặt, công viên sau A1, cầu thang và mái phẳng phần xám A2: xem các mục cùng ngày ở trên. Ki-ốt trước mặt A2 đã gỡ.
     - Sảnh tầng 1 A2 chỉ ghi chú, không dựng.
   - **Ước lượng:** ảnh không có số đo. Lỗ cổng vẫn rộng 12 m, trụ cao khoảng 4,9 m. Chữ "PTIT" trên biển và đầu hồi là chữ khối đơn giản, không chép file logo. Quyền dùng tên và logo vẫn chưa chốt.
@@ -107,7 +108,7 @@ Cập nhật lần cuối: 2026-12-05
     - Mặt bắc A1: kính và mái hiên. Vườn Thượng Uyển có lối gạch, cỏ, chậu, cây, biển gỗ và chữ I / trái tim / PTIT. Hành lang trên cao phía đông cầu không có trong ảnh nên đã gỡ.
     - Cầu kính: cao độ cũ, vòm hổ phách, lan can kính suốt nhịp.
     - Sân bóng chuyền: nền xanh, viền xanh dương, vạch trắng, lưới và hai cột. Vị trí ở phía tây theo sơ đồ, không ở sau tháp.
-    - A3, Hội trường A1 và nhà ăn chỉ có trên sơ đồ, không có ảnh mặt đứng, nên chỉ là khối trơn và nhãn. Sân bóng rổ chỉ là mặt sân. Sân bóng đá, nhà xe, KTX B5, B9, B14, B16 không dựng. Sảnh tầng 1 A2 chỉ ghi chú.
+    - A3 và nhà ăn lấy hình mái từ ảnh vệ tinh; tường vẫn trơn vì chưa có ảnh mặt đứng. Hội trường A1 chỉ là khối trơn và nhãn. Sân bóng rổ chỉ là mặt sân. Sân bóng đá, nhà xe, KTX B5, B9, B14, B16 không dựng. Sảnh tầng 1 A2 chỉ ghi chú.
   - Sương mù bắt đầu từ 150 m (trước là 60 m trên sân 48 m) và camera kéo xa tới 90 m để cả khu khoảng 150 m vẫn đọc được. Va chạm: không xuyên tường; bậc cao tối đa 0,3 m thì bước lên.
 
 ## Đang làm
@@ -134,4 +135,4 @@ Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt;
 - Dữ liệu: xem phần "Câu hỏi mở về dữ liệu" trong `DATABASE.md` (còn mở: mã SV tự khai hay có kiểm tra, hạn chế cụ thể của khách, khu nào bị hạn chế, thời hạn mã xác minh, thời hạn dữ liệu khách, lưu chat bản gốc hay đã lọc, ai sửa từ cấm, quyền riêng tư).
 - Công nghệ: duyệt chính thức stack server (Colyseus), Supabase và nơi đặt hosting (Việt Nam hay Singapore).
 - Hạ tầng: số người chơi dự kiến lúc ra mắt và ngân sách hosting hàng tháng.
-- Tư liệu campus cho phần còn lại, ngoài khu cổng chính đã dựng: danh sách tòa, ảnh, số đo. Kích thước cổng trong khối thô là ước lượng. A3, Hội trường A1 và nhà ăn chưa có ảnh mặt đứng. P Coffee đã chốt ở góc trái tầng trệt hội trường.
+- Tư liệu campus cho phần còn lại, ngoài khu cổng chính đã dựng: danh sách tòa, ảnh, số đo. Kích thước cổng trong khối thô là ước lượng. A3 và nhà ăn đã có hình mái trên ảnh vệ tinh, chưa có ảnh mặt đứng. Hội trường A1 chưa có ảnh mặt đứng. P Coffee đã chốt ở góc trái tầng trệt hội trường.

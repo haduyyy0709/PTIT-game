@@ -15,12 +15,13 @@ import { MAX_STEP } from "./movement";
  * P Coffee is the hall's left ground corner: two faces, corner glass, the
  * south face toward A1. The one-stop office rooms are not built, and the
  * grey kiosk that stood in front of A2 has been removed.
- * The gate is south. Sân A2 sits in front of the A2 tower. A1 is southwest.
- * Hội trường A2 is attached to the tower's west side. Hội trường A1 is the
- * west block, north of A1. The canteen is north of A1 and west of A3.
- * A3 sits against the north face of the tower. Volleyball and basketball
- * stay on that west side. The football pitch, the student garage, KTX B5,
- * and blocks B9, B14 and B16 are not in this blockout.
+ * The gate is south. Sân A2 sits in front of the A2 tower. A1 is the long
+ * flat-roofed bar along the road. Hội trường A2 is attached to the tower's
+ * west side, grey walls the same height as the podium, with a low brown
+ * hip roof. A3 is the long red-hip block north of the tower. The canteen
+ * is the low block northwest, in the trees. Volleyball and basketball stay
+ * on the west side. The football pitch, the student garage, KTX B5, and
+ * blocks B9, B14 and B16 are not in this blockout.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
  * two beige piers, red letters, a blue-green guard roof, a fence on a
  * concrete plinth; a beige tower with a green glass center, a red hip roof,
@@ -263,6 +264,54 @@ function wall(minX: number, minY: number, minZ: number, w: number, h: number, d:
   solid(minX, minY, minZ, w, h, d);
 }
 
+/** Hip roof over a rectangular plan. `x,z` is the southwest-min corner of the walls. */
+function addHipRoof(x: number, y: number, z: number, w: number, d: number, rise: number, color: number, overhang = 0.55) {
+  const x0 = x - overhang;
+  const z0 = z - overhang;
+  const x1 = x + w + overhang;
+  const z1 = z + d + overhang;
+  const W = x1 - x0;
+  const D = z1 - z0;
+  const inset = Math.min(W, D) / 2;
+  const yc = y + rise;
+  const positions: number[] = [];
+  const tri = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number) => {
+    positions.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+  };
+  const trap = (
+    ax: number, ay: number, az: number,
+    bx: number, by: number, bz: number,
+    cx: number, cy: number, cz: number,
+    dx: number, dy: number, dz: number,
+  ) => {
+    tri(ax, ay, az, bx, by, bz, cx, cy, cz);
+    tri(ax, ay, az, cx, cy, cz, dx, dy, dz);
+  };
+  if (W >= D) {
+    const rx0 = x0 + inset;
+    const rx1 = x1 - inset;
+    const rz = (z0 + z1) / 2;
+    trap(x0, y, z1, x1, y, z1, rx1, yc, rz, rx0, yc, rz);
+    trap(x1, y, z0, x0, y, z0, rx0, yc, rz, rx1, yc, rz);
+    tri(x1, y, z1, x1, y, z0, rx1, yc, rz);
+    tri(x0, y, z0, x0, y, z1, rx0, yc, rz);
+  } else {
+    const rz0 = z0 + inset;
+    const rz1 = z1 - inset;
+    const rx = (x0 + x1) / 2;
+    trap(x1, y, z1, x1, y, z0, rx, yc, rz0, rx, yc, rz1);
+    trap(x0, y, z0, x0, y, z1, rx, yc, rz1, rx, yc, rz0);
+    tri(x0, y, z1, x1, y, z1, rx, yc, rz1);
+    tri(x1, y, z0, x0, y, z0, rx, yc, rz0);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.computeVertexNormals();
+  const material = mat(color).clone();
+  material.side = THREE.DoubleSide;
+  group.add(new THREE.Mesh(geometry, material));
+}
+
 function plate(minX: number, maxX: number, minZ: number, maxZ: number, y: number) {
   plates.push({ minX, maxX, minZ, maxZ, y });
 }
@@ -352,6 +401,8 @@ function addA1() {
   const capY = G + 2 * TYP;
   // Top two floors are one mass so the bay below can stay open.
   wall(x, capY, z, w, roof - capY, d, C.a1, 0.18);
+  // Flat white roof, the long bar seen from above along Trần Phú.
+  box(x - 0.4, roof, z - 0.35, w + 0.8, 0.42, d + 0.7, 0xf4f6f8);
   // Floors 2–3, split around the north lobby bay.
   const bayX0 = -16.5;
   const bayX1 = 3;
@@ -643,7 +694,8 @@ function addTower() {
   wall(podX, 0, podZ, podW, podH, HALL_SOUTH - podZ, C.a2Podium, 0.06);
   wall(lobbyX, 0, HALL_SOUTH, podX + podW - lobbyX, podH, lobbyZ - HALL_SOUTH, C.a2Podium, 0.06);
   wall(x + 0.4, podH, z + 0.4, w - 0.8, roofY - podH, d - 0.8, C.a2, 0.1);
-  box(x + 1.1, roofY, z + 1.1, w - 2.2, 0.55, d - 3.4, C.a2Roof, 0.05);
+  // Hip stops short of the south pediment so the PTIT gable stays in front.
+  addHipRoof(x, roofY, z, w, d - 2.8, 7, C.a2Roof, 0.85);
 
   const south = z + d - 0.22;
   const glassW = 7.4;
@@ -691,11 +743,6 @@ function addTower() {
   const mark = textPlane("PTIT", "#d3262a", 5.4, 1.35);
   mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
   group.add(mark);
-  const hip = new THREE.Mesh(new THREE.ConeGeometry(15.2, 7.2, 4), mat(C.a2Roof));
-  hip.rotation.y = Math.PI / 4;
-  hip.position.set(x + w / 2, roofY + 3.7, z + d / 2 - 0.4);
-  group.add(hip);
-
   // North face of the tower, toward A3. Plain letters, not a logo file.
   const northMark = textPlane("PTIT", "#d3262a", 4.4, 1.05);
   northMark.rotation.y = Math.PI;
@@ -740,7 +787,7 @@ function addTower() {
   }
   addStair(PODIUM_STAIR, 0xd08a78);
 
-  addLabel("A2", x + w / 2, roofY + 5.2, z + d / 2, 2.6);
+  addLabel("A2", x + w / 2, roofY + 8.6, z + d / 2, 2.6);
 }
 
 function addHall() {
@@ -764,7 +811,8 @@ function addHall() {
     const zSouth = HALL_SOUTH + ((xa - wingX1) / run) * drop;
     wall(xa, 0, bayZ0, run / 6 + 0.08, roofY, Math.max(0.3, zSouth - bayZ0), C.a2Podium);
   }
-  box(x - 0.12, roofY, z - 0.12, w + 0.24, 0.7, d + 0.28, C.hallDark, 0.06);
+  // Low weathered hip, under the tower's red hip. Grey walls stay at GREY.
+  addHipRoof(x, roofY, z, w, d, 5, 0xb4623c, 0.45);
 
   // Upper lobby floor west of the stair, level with floor 2, open to the bridge.
   // The slab stops at the top of the stair so the stair is the way down.
@@ -782,7 +830,7 @@ function addHall() {
   box(30.2, G + 0.45, HALL_SOUTH + 0.05, 3.2, 2.3, 0.1, C.passage);
   box(30.2, F2 + 0.4, HALL_SOUTH + 0.05, 3.2, 2.2, 0.1, C.passage);
 
-  // Garage door on the north face, toward the canteen.
+  // Garage door on the north face.
   box(x + w * 0.35, 0.12, z - 0.12, 9, 3.3, 0.14, C.garage);
 
   // Grey stone around the lobby, then the wide split pink stair, glass and cyan truss.
@@ -1118,7 +1166,7 @@ function addHallA1() {
 
 /**
  * Volleyball and basketball west of Hội trường A1.
- * The canteen is north of A1, in the same northern band as A3, not behind the tower.
+ * The canteen is the low block northwest of A2, in the trees.
  * Metres are an estimate: neither map has a scale.
  */
 function addWestCourts() {
@@ -1150,17 +1198,18 @@ function addWestCourts() {
     box(vx + (vWid * i) / 8, 1.15, netZ - 0.02, 0.02, 1.02, 0.02, 0xf7f7f7);
   }
 
-  const cx = -8;
-  const cz = -32;
-  const cw = 18;
-  const cd = 12;
-  wall(cx, 0, cz, cw, 4.2, cd, 0xe4e0d6);
-  box(cx - 0.2, 4.15, cz - 0.15, cw + 0.4, 0.18, cd + 0.3, 0xcfcabf);
+  const cx = -34;
+  const cz = -52;
+  const cw = 26;
+  const cd = 14;
+  const ch = 4.2;
+  wall(cx, 0, cz, cw, ch, cd, 0xe4e0d6);
+  addHipRoof(cx, ch, cz, cw, cd, 1.7, 0xc5c8c2, 0.45);
   pane(cx + 7, 0.15, cz + cd - 0.02, 3.2, 2.4, 0.06, 0x163238, 0.86);
   const canteen = textPlane("NHÀ ĂN", "#d3262a", 3.4, 0.55, 64);
   canteen.position.set(cx + 9, 3.35, cz + cd + 0.08);
   group.add(canteen);
-  addLabel("Nhà ăn", cx + cw / 2, 5.6, cz + cd / 2, 1.2);
+  addLabel("Nhà ăn", cx + cw / 2, ch + 3.4, cz + cd / 2, 1.2);
 
   const bx = -68;
   const bz = -16;
@@ -1172,18 +1221,18 @@ function addWestCourts() {
 }
 
 /**
- * A3 against the north face of the A2 tower, matching the campus map.
- * A plain block. No interior. B9, B14 and B16 are not built.
+ * A3 north of the A2 tower: a long plain block under a red hip, as on the
+ * satellite. No facade photo, so the walls stay blank. B9, B14 and B16 are not built.
  */
 function addA3() {
-  const gap = 2;
-  const a3w = TOWER.w;
-  const a3d = 18;
-  const a3h = 16.2;
-  const a3x = TOWER.x;
+  const gap = 3;
+  const a3w = 22;
+  const a3d = 46;
+  const a3h = 14.4;
+  const a3x = TOWER.x + (TOWER.w - a3w) / 2;
   const a3z = TOWER.z - gap - a3d;
 
   wall(a3x, 0, a3z, a3w, a3h, a3d, 0xe7e2d6, 0.08);
-  box(a3x - 0.08, a3h, a3z - 0.1, a3w + 0.16, 0.35, a3d + 0.2, 0xd5d0c4);
-  addLabel("A3", a3x + a3w / 2, a3h + 2.2, a3z + a3d / 2, 1.8);
+  addHipRoof(a3x, a3h, a3z, a3w, a3d, 4.6, C.a2Roof, 0.7);
+  addLabel("A3", a3x + a3w / 2, a3h + 6.2, a3z + a3d / 2, 1.8);
 }
