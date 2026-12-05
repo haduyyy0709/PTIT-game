@@ -4,6 +4,8 @@ Game campus voxel nhiều người chơi, chơi trực tiếp trên trình duy�
 
 Hiện tại mới là **khung dự án cơ bản**: một mặt đất khối vuông (voxel) phẳng, có ánh sáng và camera xoay quanh. Chưa có nhân vật, điều khiển, server hay chat.
 
+Tài liệu dự án: `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md`. AI agent phải đọc `AGENTS.md` trước khi làm việc.
+
 ## Yêu cầu
 
 - Node.js 20 trở lên (kèm npm)

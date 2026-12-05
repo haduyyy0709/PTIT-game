@@ -7,14 +7,12 @@ Cập nhật lần cuối: 2026-12-05
 ## Đã xong
 
 - **Kế hoạch kỹ thuật** và đề xuất công nghệ (lưu ngoài repo, đang chờ duyệt chính thức).
-- **Khung dự án client cơ bản** ([PR #1](https://github.com/haduyyy0709/PTIT-game/pull/1), **đang chờ review, chưa merge**):
+- **Khung dự án client cơ bản** ([PR #1](https://github.com/haduyyy0709/PTIT-game/pull/1), **đã merge**):
   - Three.js + TypeScript + Vite trong thư mục `client/`.
   - Mặt đất voxel phẳng 48×48 ô, ánh sáng cơ bản, camera xoay quanh (chuột/cảm ứng), tự co giãn theo màn hình.
   - README tiếng Việt hướng dẫn cài đặt và chạy.
 
-## Đang làm
-
-- Bộ tài liệu dự án: `AGENTS.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md` và mẫu PR `.github/pull_request_template.md` có checklist "Đã cập nhật tài liệu" (PR này).
+- **Bộ tài liệu dự án** ([PR #2](https://github.com/haduyyy0709/PTIT-game/pull/2), **đã merge**): `AGENTS.md`, `PROJECT_OVERVIEW.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md`, `DATABASE.md`, `DEVELOPMENT_STATUS.md` và mẫu PR `.github/pull_request_template.md` có checklist "Đã cập nhật tài liệu".
   - Quy tắc bắt buộc: tài liệu được cập nhật liên tục; PR thiếu cập nhật tài liệu là chưa hoàn thành.
   - Đã ghi các quyết định về dữ liệu (2026-12-05):
     - Tài khoản lưu tên, ngoại hình, mã SV/khoa/lớp.
@@ -33,11 +31,14 @@ Cập nhật lần cuối: 2026-12-05
       - Sinh viên xác minh email `@stu.ptit.edu.vn` bằng mã gửi về hộp thư trường.
       - Người ngoài có thời gian chờ chat khoảng 30 giây và không vào được một số khu.
       - Khách có thời gian chờ chat khoảng 45 giây.
+      - Sinh viên có khu riêng và trang phục đặc biệt.
     - Ghi chú "Dự định tương lai" (ngoài phạm vi hiện tại):
       - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k); xác minh sinh viên sau được +10k.
       - Minigame: người dùng sẽ mô tả khi bắt đầu làm.
-      - Sinh viên có khu riêng và trang phục đặc biệt.
-    - Tên hiển thị được trùng.
+
+## Đang làm
+
+- Chưa có. Đang chờ người dùng duyệt bước tiếp theo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 

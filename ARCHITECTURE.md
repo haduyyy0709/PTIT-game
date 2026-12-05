@@ -6,7 +6,7 @@
 
 | Phần | Công nghệ | Trạng thái |
 |---|---|---|
-| Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đang chờ review) |
+| Client 3D | **Three.js** + **TypeScript** + **Vite** | Đã dùng (PR #1, đã merge) |
 | Giao diện menu, chat | HTML/CSS overlay (thuần hoặc Preact) | Dự kiến |
 | Server realtime | **Colyseus** (Node.js, TypeScript) qua WebSocket | Dự kiến |
 | Tài khoản và cơ sở dữ liệu | **Supabase** (Postgres + Auth; đăng nhập Google, Azure/Microsoft, ẩn danh cho khách) | Dự kiến |
@@ -25,8 +25,6 @@
 ## Cấu trúc thư mục
 
 ### Hiện tại
-
-Sau khi PR #1 được merge (hiện `main` mới chỉ có `README.md`):
 
 ```
 /
