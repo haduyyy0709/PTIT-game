@@ -36,14 +36,16 @@ Cập nhật lần cuối: 2026-12-05
       - Ví tiền ảo: nạp bằng tiền thật, không rút được; nhận một lần khi đăng ký (người ngoài 10k, sinh viên 20k); xác minh sinh viên sau được +10k.
       - Minigame: người dùng sẽ mô tả khi bắt đầu làm.
 
-## Đang làm
-
-- **Nhân vật đi lại** (PR #3, **đang chờ review, chưa merge**):
+- **Nhân vật đi lại** ([PR #3](https://github.com/haduyyy0709/PTIT-game/pull/3), **đã merge**):
   - Một avatar khối hộp trên mặt đất; quay mặt theo hướng đi, vung tay chân khi đi.
   - Máy tính: WASD hoặc phím mũi tên. Thiết bị cảm ứng: joystick ảo góc dưới bên trái.
   - Camera góc thứ ba đi theo sau, vẫn kéo để xoay và lăn/chụm để phóng to; tự xoay về sau lưng khi đi tới.
   - Không đi ra ngoài mép mặt đất.
   - Không thêm thư viện mới.
+
+## Đang làm
+
+- Chưa có. Đang chờ người dùng chọn bước tiếp theo.
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
