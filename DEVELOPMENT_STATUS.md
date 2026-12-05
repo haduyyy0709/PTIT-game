@@ -66,7 +66,7 @@ Cập nhật lần cuối: 2026-12-05
   - Người dùng đã duyệt màu sáng hơn: tăng độ sáng và độ đậm của bảng màu nhân vật và mặt đất, tăng đèn trời, nắng hơi ấm hơn, sương mờ ít làm tối cảnh hơn; vẫn giữ màu tự nhiên (không neon, không pastel).
   - Người dùng đã chốt và đã duyệt (2026-12-05): chiều cao nhân vật giữ **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Đã ghi vào `GAME_DESIGN.md` (mục Đã chốt và Phong cách hình ảnh) và gỡ câu hỏi mở về tỷ lệ nhân vật.
 
-- **Khối thô khu cổng chính** (PR này):
+- **Khối thô khu cổng chính** ([PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9)):
   - Phạm vi chỉ: cổng chính, Sân A2, tòa A1, tòa A2, Hội trường A2 và cầu kính nối A1 với hội trường. Nhân vật 1,7 m đi được trên sân, lối đi, bậc thang và mặt cầu. Không có multiplayer, chat, đăng nhập, hay tòa khác.
   - Kích thước theo mét thật, low-poly, màu tự nhiên, cùng đèn với client chibi (PR #8). Không dùng voxel. Không thêm thư viện.
   - Dấu chân lấy khung chữ nhật từ OpenStreetMap sau khi xoay trục dài A1 theo +X (khoảng 43° so với hướng đông). +X là đông trên sơ đồ, +Z là nam về phía cổng, +Y hướng lên. Dữ liệu bản đồ: © OpenStreetMap contributors, ODbL 1.0. Không chép ảnh hay tài sản của trường.
@@ -79,18 +79,18 @@ Cập nhật lần cuối: 2026-12-05
 
 ## Đang làm
 
-- Không có việc đang dở. Khối thô khu cổng chính nằm trong PR này.
+- Không có việc đang dở. Khối thô khu cổng chính nằm trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9).
 
 ## Bước tiếp theo đề xuất (chờ người dùng duyệt từng bước)
 
 Người dùng đã chốt (2026-12-05):
-- Tư liệu campus PTIT Hà Đông làm trước, nghiên cứu tạm **ngoài repo**. Bản nháp đó đã đủ để dựng khối thô khu cổng chính trong PR này. Phần campus còn lại vẫn ở ngoài repo cho đến khi được duyệt.
+- Tư liệu campus PTIT Hà Đông làm trước, nghiên cứu tạm **ngoài repo**. Bản nháp đó đã đủ để dựng khối thô khu cổng chính trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9). Phần campus còn lại vẫn ở ngoài repo cho đến khi được duyệt.
 - **Nhiều người chơi (multiplayer) và chat để gần cuối giai đoạn phát triển**, làm cùng nhau (chat cần server).
 
-Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2 của khu cổng chính xong trong PR này. Bước 3–4 và các tòa còn lại chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
+Bước 1 và bước 5 (vị trí cuối của multiplayer + chat) đã chốt; bước 2 của khu cổng chính xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9). Bước 3–4 và các tòa còn lại chỉ là gợi ý. Mỗi bước là một PR nhỏ và chỉ làm khi người dùng đồng ý.
 
 1. **Tư liệu campus PTIT và sơ đồ mặt bằng** — bản nháp ngoài repo đã đủ để dựng khu cổng chính. Phần campus còn lại chưa đưa vào game.
-2. **Khối thô khu cổng chính** — xong trong PR này (cổng, Sân A2, A1, A2, hội trường, cầu kính). Các tòa khác chờ duyệt riêng, không gộp vào bước này.
+2. **Khối thô khu cổng chính** — xong trong [PR #9](https://github.com/haduyyy0709/PTIT-game/pull/9) (cổng, Sân A2, A1, A2, hội trường, cầu kính). Các tòa khác chờ duyệt riêng, không gộp vào bước này.
 3. Màn hình đăng nhập (theo luồng trong `GAME_DESIGN.md`); bảng tên hiện tên thật.
 4. Lint, test và CI cơ bản (cần thêm thư viện như ESLint, Vitest: chờ người dùng duyệt).
 5. **Gần cuối (đã chốt):** server Colyseus + nhiều người chơi thấy nhau di chuyển; chat công khai + lọc từ cấm thay bằng `*` trên server.
