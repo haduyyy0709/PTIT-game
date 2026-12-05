@@ -26,11 +26,12 @@
 - **Chiều cao nhân vật:** **1,7 m**, cùng tỉ lệ người thật đứng cạnh công trình đúng kích thước thật. Tỷ lệ chibi (đầu to, tay chân ngắn) chỉ là hình dáng, không thu nhỏ cả người.
 - **Khu chơi được đầu tiên (đã chốt cho khối thô):** cổng chính, Sân A2, tòa A1, tòa A2, Hội trường A2 và cầu kính nối A1 với mặt nam hội trường. Các tòa khác chưa dựng.
 - **Đi trong khu này:** sân, lối đi, bậc thang ngoài trời và cầu kính đi được. Công trình là khối đặc, không đi xuyên tường. Hai đầu cầu có sảnh bậc để bước từ sân lên mặt cầu. Chưa vào được phòng bên trong.
-- **Cao độ cầu kính:** A2 có tầng trệt và 10 tầng phía trên. A1 bắt đầu từ tầng 1. Cầu đi ngang từ tầng 2 của A2/Hội trường A2 sang tầng 3 của A1. Ở mỗi đầu, mặt cầu cao hơn sàn tòa nhà 0,5 m (hai bậc 0,25 m). Nhịp phía A1 bám Hội trường A2, không bám tháp A2.
-- **Hội trường A2:** 3 tầng kể cả tầng trệt. Tầng trệt là hầm xe. Hai tầng trên có lối nối sang tháp A2; trên khối thô mới là dấu hiệu nhìn thấy, chưa đi được.
-- **Tạm, chưa chốt:** P Coffee là ki-ốt riêng, đang đặt phía tây Hội trường A2. Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu. Cả hai có nhãn "(tạm)".
-- **Cổng chính:** hình theo ảnh ngoại thất — biển rộng trên hai trụ màu be, nhà bảo vệ bên trái (nhìn từ đường vào), hàng rào bên phải. Kích thước mét vẫn là **ước lượng** (lỗ rộng 12 m).
-- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám. Lối vào có bốn cột tròn, bậc ngoài trời ở giữa, hai cờ khối đơn giản hai bên bậc, và biển chữ "A2" trên cánh trái. Ảnh mới hơn này thay cho ảnh cận trước (hai cột và biển lab). Chữ và cờ là khối đơn giản, không chép logo hay họa tiết. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
+- **Cao độ cầu kính:** A2 có tầng trệt và 10 tầng phía trên. A1 bắt đầu từ tầng 1. Cầu đi ngang từ tầng 2 của A2/Hội trường A2 sang tầng 3 của A1. Ở mỗi đầu, mặt cầu cao hơn sàn tòa nhà 0,5 m (hai bậc 0,25 m). Nhịp phía A1 bám Hội trường A2, không bám tháp A2. Mặt cầu rộng khoảng 3,4 m, đủ hai người đi ngang. Lan can khoảng 1,15 m (ngang eo đến ngực của người cao 1,7 m). Hình cầu là đường hầm vòm: mái tấm hổ phách, sườn xám, đỉnh vòm khoảng 3,4 m trên mặt cầu, lan can kính, sàn sáng. Cao độ mặt cầu không đổi.
+- **Hội trường A2:** 3 tầng kể cả tầng trệt. Tầng trệt là hầm xe. Hai tầng trên có lối nối sang tháp A2; trên khối thô mới là dấu hiệu nhìn thấy, chưa đi được. Mặt nam lối vào là đá xám, bậc đá hồng tách thành hai vế, cửa kính dưới mái kim loại xanh lơ. Khác với hiên tháp A2. P Coffee nằm ở góc trái tầng trệt (mặt tây, phía nam), trong khối hội trường: mặt nan gỗ tối, cửa kính, biển chữ "P.COFFEE", cây phía trước. Vị trí này đã chốt, không còn là ki-ốt riêng.
+- **Tạm, chưa chốt:** Hành lang bắc A1 đang chạy về phía đông khoảng 17 m kể từ cầu và ghi nhãn "(tạm)". Chiều dài có thể đổi.
+- **Cổng chính:** hình theo ảnh ngoại thất — biển rộng trên hai trụ màu be, nhà bảo vệ bên trái (nhìn từ đường vào), hàng rào bên phải. Cổng mở vào Sân A2. Kích thước mét vẫn là **ước lượng** (lỗ rộng 12 m).
+- **Bố cục khu cổng (đã đối chiếu sơ đồ lễ tốt nghiệp 2026):** cổng ở phía nam, Sân A2 nằm trước tháp A2, A1 ở phía tây Hội trường A2, hội trường dính tháp A2. Sân bóng và nhà xe sinh viên nằm xa hơn, không thuộc khối thô này.
+- **Mặt đứng A2:** tháp màu be, dải kính xanh ở giữa, chữ "PTIT" trên đầu hồi, đế xám, biển chữ "A2" trên cánh trái. Hiên lối vào (ảnh riêng, khác hội trường) là mái đua sâu, hai cột tròn cao, cửa kính trong hõm, bậc hồng rộng. Phòng kính tối bên trái đế, phía trái hai cột, là văn phòng một cửa. Chữ là khối đơn giản, không chép logo. Quyền sử dụng tên và logo vẫn chưa chốt. Không dựng phòng bên trong.
 
 ## Phong cách hình ảnh
 
@@ -211,5 +212,5 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 9. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 10. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
 11. **Phần campus còn lại** (thư viện, căng tin, các tòa khác) dựng theo thứ tự nào? Vào phòng bên trong các tòa có làm không, và tòa nào trước?
-12. **P Coffee và hành lang bắc A1:** đặt phía nào, dài bao nhiêu? (Khối thô đang để P Coffee phía tây hội trường và hành lang khoảng 17 m về phía đông, cả hai đều tạm.)
+12. **Hành lang bắc A1:** dài bao nhiêu? (Khối thô đang để khoảng 17 m về phía đông, vẫn tạm. Vị trí P Coffee đã chốt: góc trái tầng trệt Hội trường A2.)
 13. **Kích thước cổng chính** đo được là bao nhiêu? (Hình đã theo ảnh ngoại thất; lỗ rộng 12 m vẫn là ước lượng.)

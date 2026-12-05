@@ -12,12 +12,16 @@ import { MAX_STEP } from "./movement";
  * toward the main gate, +Y is up.
  * Map data: © OpenStreetMap contributors, ODbL 1.0.
  *
- * P Coffee (west of the hall) and the A1 north gallery (17 m east of the
- * bridge) are labeled placeholders — side and length are not confirmed.
+ * P Coffee is the ground-floor corner of the hall (west face, south end).
+ * The A1 north gallery (17 m east of the bridge) is still a placeholder.
+ * The gate opens onto Sân A2, which sits in front of the A2 tower. A1 is
+ * west of the hall; the hall meets the tower. The football field and the
+ * student garage are outside this blockout.
  * The gate and the A2 exterior follow the outdoor photos: a wide sign on
  * two beige piers, a guard house and a fence; a beige tower with a green
- * glass center, a PTIT pediment, and a grey podium with four columns,
- * stairs, simple flags and an A2 sign on the left wing. Metres for the
+ * glass center, a PTIT pediment, and a grey podium with a deep porch,
+ * two columns and pink stairs. The hall entrance has split pink stairs
+ * and a cyan canopy. The skybridge is an amber arched walkway. Metres for the
  * gate are still an estimate. No interiors.
  */
 
@@ -38,8 +42,8 @@ const A1_NORTH = A1.z;
 const A1_SOUTH = A1.z + A1.d;
 const TOWER_SOUTH = TOWER.z + TOWER.d;
 
-/** Walkable width of the bridge, centred on the span between A1 and the hall. */
-const BR = { x0: -2.85, x1: -0.15, z0: HALL_SOUTH, z1: A1_NORTH };
+/** Walkable deck, about 3.4 m clear so two people fit side by side. */
+const BR = { x0: -3.2, x1: 0.2, z0: HALL_SOUTH, z1: A1_NORTH };
 const STEP = 0.25;
 const STEP_RUN = 0.36;
 
@@ -54,8 +58,8 @@ export const WALK_BOUNDS = {
   minZ: CAMPUS_BOUNDS.minZ + 0.8,
   maxZ: CAMPUS_BOUNDS.maxZ - 0.8,
 };
-/** Just inside the gate, facing into the campus (-Z). */
-export const SPAWN = { x: 20.6, z: 78, facing: Math.PI };
+/** Just inside the gate, facing Sân A2 and the A2 porch (-Z). */
+export const SPAWN = { x: 52, z: 78, facing: Math.PI };
 
 const C = {
   a1: 0xe4e0d6,
@@ -76,8 +80,11 @@ const C = {
   guardRoof: 0xe3dfd6,
   fence: 0xb9bec4,
   hall: 0xc4c1ba,
+  hallStone: 0xb4b2ab,
   hallDark: 0x9a9790,
   hallGlass: 0x7f9c88,
+  hallPink: 0xd29184,
+  canopy: 0x2a9aaf,
   stairRed: 0xd08980,
   garage: 0x2a2e32,
   passage: 0x3a4044,
@@ -92,8 +99,6 @@ const C = {
   path: 0xd4c6a6,
   road: 0x6a6e6c,
   roadLine: 0xd8d2b0,
-  coffee: 0x6e4630,
-  coffeeGlass: 0x243038,
   lobby: 0xc8c2b6,
   carGlass: 0xd5e2e8,
 };
@@ -145,23 +150,33 @@ const HALL_STAIR: Stair = {
   rise: LOBBY_RISE,
   along: "x",
 };
-const RED_STAIR: Stair = {
-  x0: 18,
-  x1: 34,
-  z0: HALL_SOUTH + 6.6,
-  z1: HALL_SOUTH,
-  steps: 18,
-  rise: G,
+/** Split pink stair up to the hall lobby. Two flights, same rise, gap in the middle. */
+const HALL_ENTRY_L: Stair = {
+  x0: 17.6,
+  x1: 24.4,
+  z0: HALL_SOUTH + 7.6,
+  z1: HALL_SOUTH + 0.45,
+  steps: 16,
+  rise: 3.3,
   along: "z",
 };
-/** Outdoor steps in front of the four A2 columns. The door behind them stays solid. */
+const HALL_ENTRY_R: Stair = {
+  x0: 26.0,
+  x1: 32.8,
+  z0: HALL_SOUTH + 7.6,
+  z1: HALL_SOUTH + 0.45,
+  steps: 16,
+  rise: 3.3,
+  along: "z",
+};
+/** Wide pink steps up to the A2 porch. The door behind the columns stays solid. */
 const PODIUM_STAIR: Stair = {
-  x0: 51.5,
-  x1: 57.5,
-  z0: 23.4,
-  z1: 19.55,
-  steps: 8,
-  rise: 1.28,
+  x0: 50.3,
+  x1: 59.1,
+  z0: 25.6,
+  z1: 21.2,
+  steps: 12,
+  rise: 1.55,
   along: "z",
 };
 
@@ -437,39 +452,38 @@ function addTower() {
   mark.position.set(x + w / 2, roofY + 1.15, z + d + 0.02);
   group.add(mark);
 
-  // Four round columns across the entrance. The door behind them stays closed.
+  // Deep porch: two tall columns under the podium overhang, glass doors in the recess.
   const faceZ = z + d + podSouth;
-  const colY = 7.55;
-  for (const cx of [50.15, 52.95, 55.85, 58.65]) {
-    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, colY, 10), mat(C.a2Column));
-    column.position.set(cx, colY / 2, faceZ + 0.5);
+  const porchY = 7.15;
+  box(49.4, porchY, faceZ - 0.08, 10.6, 0.42, 3.55, C.a2Podium);
+  for (const cx of [51.15, 58.25]) {
+    const column = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.56, porchY, 12), mat(C.a2Column));
+    column.position.set(cx, porchY / 2, faceZ + 2.35);
     group.add(column);
-    solid(cx - 0.48, 0, faceZ + 0.02, 0.96, colY, 0.96);
+    solid(cx - 0.56, 0, faceZ + 1.79, 1.12, porchY, 1.12);
   }
-  box(49.4, colY, faceZ + 0.08, 10.0, 0.42, 1.25, C.a2Podium);
-  box(51.2, 1.05, faceZ + 0.04, 6.5, 4.5, 0.08, 0x163c44);
-  // Left wing of the podium, as seen from the court: a plain "A2" board, not a copied logo.
-  box(41.5, 2.15, faceZ + 0.04, 1.55, 1.25, 0.06, C.a2Win);
-  box(41.5, 5.15, faceZ + 0.04, 1.55, 1.15, 0.06, C.a2Win);
-  box(44.15, 3.25, faceZ + 0.05, 2.7, 1.45, 0.07, 0xe4e7eb);
+  box(52.15, 1.2, faceZ - 0.04, 5.1, 4.85, 0.16, 0x1c3034);
+  pane(52.4, 1.4, faceZ + 0.1, 2.05, 4.35, 0.05, 0x2f6f6c, 0.82);
+  pane(54.7, 1.4, faceZ + 0.1, 2.05, 4.35, 0.05, 0x2f6f6c, 0.82);
+  for (const mx of [52.3, 54.5, 56.8]) box(mx, 1.3, faceZ + 0.14, 0.1, 4.55, 0.07, 0xd7dbdf);
+  box(52.3, 3.45, faceZ + 0.14, 4.6, 0.08, 0.07, 0xd7dbdf);
+  // One-stop office: the dark glass room left of the columns. Not an interior.
+  const officeX = 40.85;
+  const officeW = 8.6;
+  box(officeX, 0.12, faceZ - 0.02, officeW, 3.5, 0.22, 0x1a3036);
+  pane(officeX + 0.12, 0.28, faceZ + 0.18, officeW - 0.24, 3.15, 0.05, 0x102e34, 0.78);
+  for (let i = 0; i <= 4; i++) {
+    box(officeX + (officeW / 4) * i - 0.04, 0.22, faceZ + 0.22, 0.08, 3.25, 0.05, 0xd5d8dc);
+  }
+  box(officeX, 1.8, faceZ + 0.22, officeW, 0.07, 0.05, 0xd5d8dc);
+  addLabel("Văn phòng một cửa", officeX + officeW / 2, 4.7, faceZ + 0.8, 1.25);
   const a2mark = textPlane("A2", "#e06a1a", 2.2, 1.05);
-  a2mark.position.set(45.5, 3.97, faceZ + 0.12);
+  a2mark.position.set(officeX + 1.5, 6.05, faceZ + 0.16);
   group.add(a2mark);
-  // Two plain flags beside the stair. No emblem or copied flag artwork.
-  const addFlag = (fx: number, fz: number, cloth: number) => {
-    const poleH = 5.2;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, poleH, 6), mat(0xc5c8cc));
-    pole.position.set(fx, poleH / 2, fz);
-    group.add(pole);
-    solid(fx - 0.08, 0, fz - 0.08, 0.16, poleH, 0.16);
-    box(fx + 0.05, poleH - 0.82, fz, 1.05, 0.64, 0.04, cloth);
-  };
-  addFlag(48.7, 22.7, 0xc4322a);
-  addFlag(60.1, 22.7, 0xd8a23a);
   for (let i = 0; i < 2; i++) {
     box(x + w + podEast - 0.08, 1.8 + i * 2.4, z + d + 1.2, 0.08, 1.2, 1.6, C.a2Win);
   }
-  addStair(PODIUM_STAIR, 0xb5523e);
+  addStair(PODIUM_STAIR, 0xd08a78);
 
   addLabel("A2", x + w / 2, roofY + 5.2, z + d / 2, 2.6);
 }
@@ -494,7 +508,7 @@ function addHall() {
   addStair(HALL_STAIR, C.lobby);
 
   strip(x + 1, G + 0.7, HALL_SOUTH + 0.08, 14, 1.7, 0.08, C.hallGlass);
-  strip(16, G + 0.7, HALL_SOUTH + 0.08, 22, 1.7, 0.08, C.hallGlass);
+  strip(34.8, G + 0.7, HALL_SOUTH + 0.08, 5.2, 1.7, 0.08, C.hallGlass);
   strip(x + 1, F2 + 0.55, HALL_SOUTH + 0.08, bayX0 - x - 0.5, 1.5, 0.08, C.hallGlass);
   strip(bayX1 + 0.4, F2 + 0.55, HALL_SOUTH + 0.08, x + w - bayX1 - 1, 1.5, 0.08, C.hallGlass);
 
@@ -505,65 +519,84 @@ function addHall() {
   // Garage door on the north face, toward the canteen.
   box(x + w * 0.35, 0.12, z - 0.12, 9, 3.3, 0.14, C.garage);
 
-  addStair(RED_STAIR, C.stairRed);
-  const rx0 = Math.min(RED_STAIR.x0, RED_STAIR.x1);
-  const rx1 = Math.max(RED_STAIR.x0, RED_STAIR.x1);
-  const rz0 = Math.min(RED_STAIR.z0, RED_STAIR.z1);
-  const rz1 = Math.max(RED_STAIR.z0, RED_STAIR.z1);
-  wall(rx0 - 0.35, 0, rz0, 0.3, G + 1.05, rz1 - rz0, C.stairRed);
-  wall(rx1, 0, rz0, 0.3, G + 1.05, rz1 - rz0, C.stairRed);
+  // Grey stone around the lobby, then the split pink stair, glass doors and cyan canopy.
+  box(16.8, 0, HALL_SOUTH - 0.08, 16.8, 8.6, 0.22, C.hallStone);
+  addStair(HALL_ENTRY_L, C.hallPink);
+  addStair(HALL_ENTRY_R, C.hallPink);
+  const entryZ0 = Math.min(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
+  const entryZ1 = Math.max(HALL_ENTRY_L.z0, HALL_ENTRY_L.z1);
+  wall(HALL_ENTRY_L.x0 - 0.28, 0, entryZ0, 0.28, 4.15, entryZ1 - entryZ0, C.hallPink);
+  wall(HALL_ENTRY_R.x1, 0, entryZ0, 0.28, 4.15, entryZ1 - entryZ0, C.hallPink);
+  const sill = HALL_ENTRY_L.rise;
+  const doorX = 18.4;
+  const doorW = 13.6;
+  pane(doorX, sill, HALL_SOUTH + 0.12, doorW, 2.55, 0.07, 0x9ed4d8, 0.78);
+  for (let i = 0; i <= 4; i++) {
+    box(doorX + (doorW / 4) * i - 0.04, sill, HALL_SOUTH + 0.16, 0.08, 2.55, 0.05, 0xd5d8dc);
+  }
+  box(doorX, sill + 1.22, HALL_SOUTH + 0.16, doorW, 0.07, 0.05, 0xd5d8dc);
+  box(doorX - 0.35, sill + 2.5, HALL_SOUTH + 0.1, doorW + 0.7, 0.14, 4.4, C.canopy);
+  box(doorX - 0.35, sill + 2.15, HALL_SOUTH + 0.1, 0.1, 0.48, 4.4, 0x1f7c8e);
+  box(doorX + doorW + 0.25, sill + 2.15, HALL_SOUTH + 0.1, 0.1, 0.48, 4.4, 0x1f7c8e);
+  pane(doorX, sill + 2.28, HALL_SOUTH + 0.28, doorW, 0.05, 4.0, 0x8fd8e6, 0.5);
 
   addLabel("Hội trường A2", x + 8, roofY + 2.6, z + d * 0.45, 2.2);
 }
 
 function addBridge() {
   const xBeam0 = BR.x0 - 0.45;
-  const width = BR.x1 + 0.45 - xBeam0;
   // Deck and the two 25 cm steps at each building. The first tread up is a
   // step; from there the deck itself is the 8.6 m walk surface.
-  box(BR.x0, DECK - 0.3, BR.z0 + STEP_RUN, BR.x1 - BR.x0, 0.3, BR.z1 - BR.z0 - STEP_RUN * 3, C.deck);
-  box(BR.x0, F2 + STEP - 0.22, BR.z0, BR.x1 - BR.x0, 0.22, STEP_RUN, C.deckEdge);
-  box(BR.x0, F2 - 0.16, BR.z1 - STEP_RUN, BR.x1 - BR.x0, 0.16, STEP_RUN, C.deckEdge);
-  box(BR.x0, F2 + STEP - 0.22, BR.z1 - STEP_RUN * 2, BR.x1 - BR.x0, 0.22, STEP_RUN, C.deckEdge);
+  const bridgeFloor = 0xf4efe6;
+  box(BR.x0, DECK - 0.3, BR.z0 + STEP_RUN, BR.x1 - BR.x0, 0.3, BR.z1 - BR.z0 - STEP_RUN * 3, bridgeFloor);
+  box(BR.x0, F2 + STEP - 0.22, BR.z0, BR.x1 - BR.x0, 0.22, STEP_RUN, bridgeFloor);
+  box(BR.x0, F2 - 0.16, BR.z1 - STEP_RUN, BR.x1 - BR.x0, 0.16, STEP_RUN, bridgeFloor);
+  box(BR.x0, F2 + STEP - 0.22, BR.z1 - STEP_RUN * 2, BR.x1 - BR.x0, 0.22, STEP_RUN, bridgeFloor);
   // Side beams.
   box(xBeam0, DECK - 0.95, BR.z0, 0.42, 0.95, BR.z1 - BR.z0, C.beam);
   box(BR.x1 + 0.03, DECK - 0.95, BR.z0, 0.42, 0.95, BR.z1 - BR.z0, C.beam);
-  // Rails. The east rail stops where the temporary gallery continues.
+  // Glass rails. A low curb stays solid so the walk does not leave the deck.
+  // The east rail stops where the temporary gallery continues.
   const galleryZ = 30.9;
-  wall(xBeam0, DECK, BR.z0, 0.22, 1.15, BR.z1 - BR.z0, C.rail);
-  wall(BR.x1 + 0.12, DECK, BR.z0, 0.22, 1.15, galleryZ - BR.z0, C.rail);
-  pane(xBeam0 + 0.22, DECK + 0.15, BR.z0, 0.05, 0.95, BR.z1 - BR.z0, 0xc5ddd8, 0.28);
-  pane(BR.x1 + 0.02, DECK + 0.15, BR.z0, 0.05, 0.95, galleryZ - BR.z0, 0xc5ddd8, 0.28);
+  const railTop = 1.15;
+  wall(xBeam0, DECK, BR.z0, 0.16, 0.42, BR.z1 - BR.z0, C.rail);
+  wall(BR.x1 + 0.16, DECK, BR.z0, 0.16, 0.42, galleryZ - BR.z0, C.rail);
+  pane(xBeam0 + 0.16, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, BR.z1 - BR.z0, 0xd7f0ec, 0.32);
+  pane(BR.x1 + 0.08, DECK + 0.18, BR.z0, 0.05, railTop - 0.18, galleryZ - BR.z0, 0xd7f0ec, 0.32);
+  box(xBeam0 + 0.1, DECK + railTop, BR.z0, 0.07, 0.07, BR.z1 - BR.z0, 0x9aa0a4);
+  box(BR.x1 + 0.12, DECK + railTop, BR.z0, 0.07, 0.07, galleryZ - BR.z0, 0x9aa0a4);
 
-  const archMat = mat(C.arch);
-  const shellMat = mat(C.copper, 0.42);
+  // Amber barrel. Crown is about 3.4 m above the deck, clear of a 1.7 m head.
+  const amber = mat(0xe09740, 0.55);
+  const ribMat = mat(0x8e9498);
   const span = BR.z1 - STEP_RUN * 2 - (BR.z0 + STEP_RUN * 2);
   const zShell = BR.z0 + STEP_RUN * 2;
-  const shell = new THREE.Mesh(new THREE.BoxGeometry(width - 0.2, 0.08, span), shellMat);
-  shell.position.set((xBeam0 + BR.x1 + 0.45) / 2, DECK + 2.55, zShell + span / 2);
-  group.add(shell);
-  const slopeL = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, span), shellMat);
-  slopeL.position.set(-2.55, DECK + 1.85, zShell + span / 2);
-  slopeL.rotation.z = 0.45;
-  group.add(slopeL);
-  const slopeR = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, span), shellMat);
-  slopeR.position.set(-0.45, DECK + 1.85, zShell + span / 2);
-  slopeR.rotation.z = -0.45;
-  group.add(slopeR);
-
-  for (let z = zShell + 0.6; z < zShell + span; z += 1.75) {
+  const midX = (BR.x0 + BR.x1) / 2;
+  const zMid = zShell + span / 2;
+  const radius = 2.25;
+  const lift = 1.2;
+  const bands: number[] = [];
+  for (let a = -0.76; a <= 0.761; a += 0.19) bands.push(a);
+  for (const angle of bands) {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.055, span), amber);
+    panel.position.set(midX + Math.sin(angle) * radius, DECK + lift + Math.cos(angle) * radius, zMid);
+    panel.rotation.z = angle;
+    group.add(panel);
+  }
+  const halfW = (BR.x1 - BR.x0) / 2;
+  for (let z = zShell + 0.4; z < zShell + span; z += 1.45) {
     const rib = new THREE.Group();
-    const leg = (px: number, rz: number) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.55, 0.1), archMat);
-      m.position.set(px, DECK + 1.7, z);
-      m.rotation.z = rz;
-      rib.add(m);
-    };
-    leg(-2.35, 0.5);
-    leg(-0.65, -0.5);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 0.1), archMat);
-    top.position.set(-1.5, DECK + 2.55, z);
-    rib.add(top);
+    for (const angle of bands) {
+      const piece = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.05, 0.05), ribMat);
+      piece.position.set(midX + Math.sin(angle) * radius, DECK + lift + Math.cos(angle) * radius, z);
+      piece.rotation.z = angle;
+      rib.add(piece);
+    }
+    for (const side of [-1, 1]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.4, 0.07), ribMat);
+      post.position.set(midX + side * (halfW - 0.12), DECK + 1.75, z);
+      rib.add(post);
+    }
     group.add(rib);
   }
 
@@ -585,15 +618,32 @@ function addBridge() {
 }
 
 function addCoffee() {
-  // Separate kiosk, 1.4 m off the hall's west wall. Side is not confirmed.
-  const x = HALL.x - 1.4 - 4.8;
-  const z = 7.2;
-  const w = 4.8;
-  const d = 8.6;
-  const h = 4.3;
-  wall(x, 0, z, w, h, d, C.coffee, 0.1);
-  box(x - 0.06, 1.3, z + 1.4, 0.08, 2.1, d - 2.8, C.coffeeGlass);
-  addLabel("P Coffee (tạm)", x + w / 2, h + 1.8, z + d / 2, 1.45, true);
+  // Ground floor of the hall's left corner (west face, south end), under the
+  // floors above. Not a separate building.
+  const faceX = HALL.x;
+  const z0 = 12.2;
+  const depth = HALL_SOUTH - 0.2 - z0;
+  const wood = 0x3d2c22;
+  const slat = 0x2a2018;
+  box(faceX - 0.2, 0, z0, 0.2, 3.55, depth, wood);
+  for (let z = z0 + 0.12; z < z0 + depth - 0.15; z += 0.36) {
+    box(faceX - 0.28, 0.12, z, 0.08, 3.2, 0.07, slat);
+  }
+  box(faceX, 0, HALL_SOUTH, 1.65, 3.55, 0.18, wood);
+  const doorZ = z0 + depth * 0.38;
+  pane(faceX - 0.32, 0.1, doorZ, 0.05, 2.4, 1.65, 0x163238, 0.82);
+  box(faceX - 0.36, 0.08, doorZ, 0.05, 2.45, 0.07, 0xd7dbdf);
+  box(faceX - 0.36, 0.08, doorZ + 1.58, 0.05, 2.45, 0.07, 0xd7dbdf);
+  box(faceX - 0.36, 1.25, doorZ, 0.05, 0.07, 1.65, 0xd7dbdf);
+  const sign = textPlane("P.COFFEE", "#f4f1ea", 3.3, 0.62);
+  sign.position.set(faceX - 0.42, 3.05, z0 + depth * 0.62);
+  sign.rotation.y = -Math.PI / 2;
+  group.add(sign);
+  for (const pz of [z0 + 0.7, z0 + 2.3, doorZ + 2.15, z0 + depth - 0.7]) {
+    box(faceX - 1.7, 0, pz, 0.85, 0.28, 0.7, 0x8d7350);
+    box(faceX - 1.5, 0.22, pz + 0.1, 0.5, 0.65, 0.45, 0x2c6b3c);
+  }
+  addLabel("P Coffee", faceX - 1.1, 5.1, z0 + depth * 0.5, 1.3);
 }
 
 function addFence(x0: number, x1: number, z: number) {
@@ -655,7 +705,7 @@ function addGate() {
   roof.rotation.y = Math.PI / 4;
   roof.position.set(hx + 2.25, 2.65 + 0.6, hz + 1.75);
   group.add(roof);
-  wall(1.2, 0, gz - 0.05, hx - 1.4, 1.65, 0.28, C.gatePillar);
+  wall(hx - 5.4, 0, gz - 0.05, 5.2, 1.65, 0.28, C.gatePillar);
 
   addFence(cx + open / 2 + pierW + 0.3, cx + open / 2 + pierW + 18, gz + 0.15);
   addLabel("Cổng chính", cx, pierH + 3.4, gz - 2.2, 1.8);
@@ -728,7 +778,8 @@ export function sampleCampus(x: number, z: number, feetY: number): { floor: numb
   consider(bridgeY(x, z));
   consider(stairHeight(A1_STAIR, x, z));
   consider(stairHeight(HALL_STAIR, x, z));
-  consider(stairHeight(RED_STAIR, x, z));
+  consider(stairHeight(HALL_ENTRY_L, x, z));
+  consider(stairHeight(HALL_ENTRY_R, x, z));
   consider(stairHeight(PODIUM_STAIR, x, z));
 
   const body0 = feetY + 0.25;
@@ -759,9 +810,8 @@ export function createCampus(): THREE.Group {
     flat.push(rect);
     pavements.push(rect);
   };
-  // Approach from the gate, forecourt under the bridge, A1's south pavement, a strip of Trần Phú.
-  remember(11, 69, 20, 23);
-  remember(12, 59, 10, 10);
+  // Approach from the gate onto Sân A2, forecourt under the bridge, A1's south pavement, a strip of Trần Phú.
+  remember(44, 69, 16, 24);
   remember(A1.x, A1_SOUTH, A1.w, 7);
   remember(-10, HALL_SOUTH, 38.5, 30 - HALL_SOUTH);
   remember(-10, 30, 38.5, A1_NORTH - 30);
