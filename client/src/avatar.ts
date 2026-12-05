@@ -10,10 +10,18 @@ const PANTS = 0x3c4a64;
 const SHOE = 0x3b2f29;
 const FACE_DARK = 0x2b211c;
 
-const WALK_SWING = 0.28;
-const RUN_SWING = 0.42;
+/** How far the moving leg swings, in radians. The other leg stays straight so its foot stays down. */
+const WALK_LEG = 1.4;
+const RUN_LEG = 1.75;
+/** Arms swing this far forward and back, and also open out from the body. */
+const WALK_ARM = 1.55;
+const RUN_ARM = 1.95;
+const ARM_OUT = 0.9;
 /** Speed (m/s) at or above which the run swing amplitude is used. */
 const RUN_SWING_FROM = 5;
+const JUMP_LEG = 1.5;
+const JUMP_ARM_LIFT = 1.35;
+const JUMP_ARM_OUT = 1.15;
 /** Full limb-swing cycles per metre travelled; short chibi legs step quickly. */
 const CYCLES_PER_METRE = 0.8;
 const LANDING_SQUASH = 0.14;
@@ -178,19 +186,28 @@ export function createAvatar(): Avatar {
 
       if (airborne) {
         swing = 0;
-        legL.rotation.x = 0.15;
-        legR.rotation.x = -0.1;
-        armL.rotation.set(-0.2, 0, 0);
-        armR.rotation.set(0.15, 0, 0);
+        legL.rotation.x = JUMP_LEG;
+        legR.rotation.x = -JUMP_LEG;
+        armL.rotation.set(-JUMP_ARM_LIFT, 0, -JUMP_ARM_OUT);
+        armR.rotation.set(-JUMP_ARM_LIFT, 0, JUMP_ARM_OUT);
       } else {
-        const amp = speed < 0.01 ? 0 : speed >= RUN_SWING_FROM ? RUN_SWING : WALK_SWING;
-        swing += (amp - swing) * Math.min(1, dt * 10);
+        const running = speed >= RUN_SWING_FROM;
+        const legAmp = speed < 0.01 ? 0 : running ? RUN_LEG : WALK_LEG;
+        const armAmp = speed < 0.01 ? 0 : running ? RUN_ARM : WALK_ARM;
+        swing += ((speed < 0.01 ? 0 : 1) - swing) * Math.min(1, dt * 10);
         phase += speed * dt * CYCLES_PER_METRE * Math.PI * 2;
-        const s = Math.sin(phase) * swing;
-        legL.rotation.x = s;
-        legR.rotation.x = -s;
-        armL.rotation.set(-s * 0.8, 0, 0);
-        armR.rotation.set(s * 0.8, 0, 0);
+        const wave = Math.sin(phase);
+        // One leg sweeps a full step, back then forward, while the other stays straight on the ground.
+        const cycle = ((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const leftStep = cycle < Math.PI;
+        const t = leftStep ? cycle / Math.PI : (cycle - Math.PI) / Math.PI;
+        const step = -Math.sin(t * Math.PI * 2) * legAmp * swing;
+        legL.rotation.x = leftStep ? step : 0;
+        legR.rotation.x = leftStep ? 0 : step;
+        const arm = wave * armAmp * swing;
+        const out = Math.abs(wave) * ARM_OUT * swing;
+        armL.rotation.set(-arm, 0, -out);
+        armR.rotation.set(arm, 0, out);
       }
 
       body.position.y = 0;
