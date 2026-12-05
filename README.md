@@ -1,6 +1,6 @@
 # PTIT Campus Game
 
-Game campus voxel nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
+Game campus 3D low-poly phong cách chibi, nhiều người chơi, chơi trực tiếp trên trình duyệt (điện thoại và máy tính).
 
 Hiện tại: một mặt đất khối vuông (voxel) phẳng và **một nhân vật khối hộp đi lại được** (bàn phím hoặc joystick cảm ứng) có bảng tên trên đầu, camera góc thứ ba đi theo sau. Chưa có nhiều người chơi, đăng nhập, server hay chat.
 

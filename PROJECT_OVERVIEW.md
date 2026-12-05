@@ -18,12 +18,13 @@ Game thiên về giải trí; yêu cầu đồ họa và hệ thống ở mức 
 
 ## Phong cách
 
-- Voxel / khối hộp 3D / low-poly cách điệu.
+- **Stylized 3D Low-poly kết hợp Cartoon / Chibi** (người dùng chốt ngày 2026-12-05, thay cho phong cách Voxel / khối hộp trước đây).
+- Nhân vật chibi đầu to, thân khối chắc, tay chân ngắn; màu tự nhiên; ánh sáng mềm, khối low-poly vát cạnh, không viền đen đậm. Chi tiết trong `GAME_DESIGN.md`, mục "Phong cách hình ảnh".
 
 ## Bối cảnh
 
 - Tái hiện **bố cục thật** của campus PTIT Hà Đông (vị trí, kích thước, tỷ lệ tòa nhà, đường đi, sân, cổng).
-- Chi tiết bề mặt được cách điệu theo phong cách voxel. Cách hiểu "chính xác 100%" vẫn đang chờ người dùng xác nhận (xem `GAME_DESIGN.md`).
+- Chi tiết bề mặt được cách điệu theo phong cách low-poly. Cách hiểu "chính xác 100%" vẫn đang chờ người dùng xác nhận (xem `GAME_DESIGN.md`).
 
 ## Lối chơi
 

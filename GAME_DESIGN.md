@@ -10,7 +10,7 @@
 - **Người chơi 16+.**
 - **Chat:** từ cấm được thay bằng dấu `*`. Danh sách từ cấm phải cấu hình được; người dùng sẽ cung cấp sau.
 - **Chơi trên trình duyệt**, không tải về; hỗ trợ điện thoại và máy tính.
-- **Phong cách:** voxel / low-poly.
+- **Phong cách:** **Stylized 3D Low-poly kết hợp Cartoon / Chibi** (thay cho Voxel / khối hộp). Chi tiết ở mục "Phong cách hình ảnh".
 - **Quy mô:** hơn 100 người đồng thời mỗi thế giới.
 - **Tài khoản:** có chơi khách (chỉ nhập tên) và tài khoản tùy chọn để lưu tiến trình.
   - Đăng nhập bằng tên đăng nhập + mật khẩu, Google, hoặc Outlook (Microsoft). Chi tiết ở mục "Luồng đăng nhập / đăng ký".
@@ -23,6 +23,23 @@
 - **Lịch sử chat:** lưu 1 ngày; có thể giảm còn 2 giờ nếu tải nặng (cấu hình được).
 - **Vai trò admin/mod:** làm sau.
 - **Thứ tự phát triển:** làm tư liệu và sơ đồ campus PTIT trước; **nhiều người chơi và chat để gần cuối giai đoạn phát triển, làm cùng nhau**. Trong lúc đó game chạy một người chơi.
+
+## Phong cách hình ảnh
+
+> Người dùng đã chốt ngày 2026-12-05. **Thay thế** phong cách Voxel / khối hộp trước đây.
+
+- **Phong cách:** Stylized 3D Low-poly kết hợp Cartoon / Chibi.
+- **Ảnh tham khảo:** nằm ngoài repo, trong bộ lưu trữ của dự án (`internal/style/chibi-reference.png`). Ảnh là một nhân vật chibi:
+  - đầu hình khối lớn, vát cạnh, chiếm khoảng một nửa chiều cao;
+  - tóc nâu sẫm dạng khối, có mái và tóc mai;
+  - mặt to, đơn giản: lông mày đậm, mắt nhỏ, miệng nhỏ;
+  - thân hình hộp chắc, áo màu xám xanh, có chi tiết áo khoác/viền màu vàng ô liu;
+  - tay chân ngắn, bàn tay màu da.
+- **Tỷ lệ:** như ảnh: đầu khoảng một nửa tổng chiều cao, thân khối chắc, tay chân ngắn, mặt to và đơn giản.
+- **Màu sắc:** tự nhiên, gần thực tế; **không** neon, **không** pastel.
+- **Ánh sáng và đường viền:** như ảnh: ánh sáng mềm, khối low-poly vát cạnh, **không** viền đen đậm.
+- **Công trình, cảnh vật:** cùng phong cách low-poly (khối đơn giản, vát cạnh, màu tự nhiên). Quy tắc "1 khối voxel = 0,25 m" trước đây **không còn dùng**.
+- Chưa chốt: chiều cao nhân vật so với công trình (tỷ lệ chibi trong campus đúng kích thước thật); hiện trong game tạm giữ nhân vật cao khoảng 1,7 m.
 
 ## Cấp quyền người chơi
 
@@ -151,7 +168,6 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 - **Lọc từ cấm:** xử lý trên server; chuẩn hóa trước khi so khớp (hoa/thường, có/không dấu, ký tự thay thế như `0`→`o`, khoảng trắng chen giữa).
 - **Emote** (vẫy tay, ngồi…).
 - **Khu minigame:** đi vào vùng → hiện nút tham gia → hàng chờ → phiên chơi.
-- **Tỷ lệ:** 1 khối voxel chi tiết = 0,25 m cho công trình; avatar cao khoảng 1,7 m.
 
 ## Dự định tương lai (ngoài phạm vi hiện tại)
 
@@ -180,7 +196,7 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 
 1. **Khu bắt đầu cho MVP:** cổng + sân chính, tòa nhà chính, thư viện, căng tin hay khu thể thao?
 2. **Vào trong nhà:** chỉ khuôn viên ngoài trời, hay vào được một số tòa (sảnh, giảng đường, thư viện)?
-3. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu voxel?
+3. **"Chính xác 100%":** có phải là đúng bố cục + tỷ lệ + hình dáng, còn chi tiết bề mặt cách điệu low-poly?
 4. **Quyền sử dụng:** dự án có được PTIT cho phép/phối hợp không? Có được dùng tên, logo, biển hiệu và xin sơ đồ khuôn viên không?
 5. **Tương tác với thế giới** nào quan trọng nhất (ngồi, mở cửa, chơi bóng, mua đồ căng tin…)?
 6. **Tương tác giữa người chơi:** chỉ chat công khai + emote, hay cả nhắn riêng, lập nhóm, voice chat? (Danh sách bạn bè tạm thời không lưu.)
@@ -190,3 +206,4 @@ Một email sinh viên chỉ được liên kết với **một tài khoản**.
 10. **Thiết bị yếu nhất** cần hỗ trợ là gì?
 11. **Cấp quyền:** những khu nào bị hạn chế với người ngoài, khu nào là khu riêng của sinh viên? Khách bị hạn chế thêm những gì so với người ngoài? Thời gian chờ chat của sinh viên là bao nhiêu (hay không có)?
 12. Các mục trong phần **Đề xuất** ở trên (chat, emote…) có được duyệt không?
+13. **Tỷ lệ nhân vật chibi so với công trình:** nhân vật cao bao nhiêu so với cửa, tầng nhà trong campus đúng kích thước thật? (Hiện tạm 1,7 m.)
